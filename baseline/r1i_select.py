@@ -155,6 +155,14 @@ def write_step2(out, runs4, step1_json):
         res = "**No variant improves on R1-b.** No cell is eligible on both folds. Step 3 is NOT run."
     L += ["", res, ""]
     open(os.path.join(out, "selection_fold4.md"), "w").write("\n".join(L) + "\n")
+    E = ["### Fold 4, every epoch of the trained configurations (context only; the decision uses the pre-registered cells of selection_fold4.md)", "",
+         "| configuration | epoch | val pAUC@1e-2 (mean ± SD) | per-seed pAUC | AUC (min) | TPR@1e-2 | R20 | R100 |", "|---|---|---|---|---|---|---|---|"]
+    for cfg in sorted({c["cfg"] for c in step1_json["top2"]} | {"b_lr1e-3"}):
+        d = load_cfg(runs4, cfg)
+        for e in EPOCHS:
+            st = stats(d[e])
+            E.append(f"| {cfg} | {e} | {st['pauc']:.4f} ± {st['sd']:.4f} | {', '.join(f'{v:.3f}' for v in d[e]['pauc'])} | {st['min_auc']:.4f} | {st['tpr01']:.3f} | {st['R20']:.3f} | {st['R100']:.3f} |")
+    open(os.path.join(out, "epochs_fold4.md"), "w").write("\n".join(E) + "\n")
     ch = {"rule": "NOTES.md section 6", "improvement": improvement, "chosen": chosen if improvement else None, "best_eligible_cell": chosen, "candidates": both,
           "reference": {"fold9": step1_json["reference"], "fold4": {k: ref_st[k] for k in ("pauc", "R20", "R100")}}, "result": res.replace("**", ""), "step3_run": improvement}
     json.dump(ch, open(os.path.join(out, "choice.json"), "w"), indent=1)

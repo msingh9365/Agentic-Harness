@@ -1,0 +1,56 @@
+{
+ "rule": "NOTES.md section 6",
+ "improvement": true,
+ "chosen": {
+  "cfg": "d_lr1e-3",
+  "epoch": 2,
+  "eligible_fold9": true,
+  "eligible_fold4": true,
+  "why_fold4": "eligible",
+  "pauc9": 0.61350498095424,
+  "pauc4": 0.6951325420335097,
+  "mean_pauc": 0.6543187614938748,
+  "gain9": 0.025928538554667147,
+  "gain4": 0.18678552078868027
+ },
+ "best_eligible_cell": {
+  "cfg": "d_lr1e-3",
+  "epoch": 2,
+  "eligible_fold9": true,
+  "eligible_fold4": true,
+  "why_fold4": "eligible",
+  "pauc9": 0.61350498095424,
+  "pauc4": 0.6951325420335097,
+  "mean_pauc": 0.6543187614938748,
+  "gain9": 0.025928538554667147,
+  "gain4": 0.18678552078868027
+ },
+ "candidates": [
+  {
+   "cfg": "d_lr1e-3",
+   "epoch": 2,
+   "eligible_fold9": true,
+   "eligible_fold4": true,
+   "why_fold4": "eligible",
+   "pauc9": 0.61350498095424,
+   "pauc4": 0.6951325420335097,
+   "mean_pauc": 0.6543187614938748,
+   "gain9": 0.025928538554667147,
+   "gain4": 0.18678552078868027
+  }
+ ],
+ "reference": {
+  "fold9": {
+   "pauc": 0.5875764423995729,
+   "R20": 0.6592286005638534,
+   "R100": 0.6024833543278748
+  },
+  "fold4": {
+   "pauc": 0.5083470212448294,
+   "R20": 0.7630843495934959,
+   "R100": 0.7217352642276422
+  }
+ },
+ "result": "Improvement found: d_lr1e-3 epoch 2 (gain over R1-b +0.0259 on fold 9 and +0.1868 on fold 4, both >= 0.02). Step 3 may run.",
+ "step3_run": true
+}

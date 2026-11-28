@@ -110,7 +110,7 @@ def first_rows(Wv, counts):
     return np.concatenate([[0], np.cumsum(counts)[:-1]])
 
 
-def setup(a):
+def setup(a, final=False):
     from baseline import callstore as CS, common as C, groupsplit, inmem_pad
     nb = C.setup_nebula(require_patched=True)
     tokens = a.tokens or C.find_dir_with("all.npz")
@@ -129,6 +129,9 @@ def setup(a):
     if a.fold == 9 and not a.limit:
         assert len(pool_rows) == 21507, len(pool_rows)
     pool_n = np.array([store.n_calls(int(r)) for r in pool_rows], dtype=np.int64)
+    if final:                                                                           # Step 3: train on ALL January reports; the padding pool stays the fold-9 TRAINING benign reports (as the final M3 and R1)
+        assert a.fold == 9 and len(trn) + len(val) == ntr
+        trn = np.arange(ntr)
     if a.limit:                                                                         # smoke test only
         rg = np.random.default_rng(0)
         trn, val = np.sort(rg.permutation(trn)[:a.limit]), np.sort(rg.permutation(val)[:max(60, a.limit // 4)])
@@ -141,7 +144,7 @@ def setup(a):
     if bad:
         open(os.path.join(a.out, "STOP.txt"), "w").write(f"first window != standard 512-token row for {len(bad)} of {len(chk)} validation reports (e.g. rows {bad[:5]})\n")
         raise SystemExit("STOP: windowing check failed")
-    rob = {k: R1.val_robust_windows(store, y_all, val, pool_rows, k) for k in (20, 100)}
+    rob = {} if final else {k: R1.val_robust_windows(store, y_all, val, pool_rows, k) for k in (20, 100)}
     return dict(nb=nb, store=store, y_all=y_all, vocab=vocab, trn=trn, val=val, pool_rows=pool_rows, pool_n=pool_n, Wv=Wv, cv_counts=cv_counts, rob=rob, yt=y_all[trn], yv=y_all[val], split_dir=sd, window_check=int(len(chk)))
 
 
@@ -251,6 +254,48 @@ def run_cfg(S, a, cfg, seed, init_state, dev):
                  "april": "no April number computed or stored"}, res_path)
 
 
+def run_final(a, cfg, seed):
+    """Step 3 (only after choice.json says improvement): variant d (or any cfg) on all 75,298 January reports; weights and the APRIL logits (pooled report logit) after the LAST epoch only, no April metric computed here"""
+    import torch
+    from baseline import common as C, pe
+    variant, lr = cfg.split(":")[0], float(cfg.split(":")[1])
+    assert variant in ("b", "d")
+    ch = json.load(open(a.choice)) if a.choice else None
+    if ch is not None:
+        assert ch["improvement"] and ch["chosen"]["cfg"] == f"{variant}_lr{cfg.split(':')[1]}" and ch["chosen"]["epoch"] == a.epochs, "final mode runs only the cell chosen in choice.json"
+    S = setup(a, final=True)
+    out_dir = os.path.join(a.out, a.tag)
+    os.makedirs(out_dir, exist_ok=True)
+    res_path = os.path.join(out_dir, f"seed{seed}.json")
+    if os.path.exists(res_path) and not a.force:
+        print(f"[{a.tag} seed {seed}] already done", flush=True)
+        return
+    ntr = int(len(S["y_all"]))
+    dev = a.device
+    C.set_seed(seed)
+    model = pe.build_chunks(len(S["vocab"]), dropout=RECIPE["dropout"], pe_mode="paper", pool_mode="attn").to(dev)
+    opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=RECIPE["wd"])
+    state, log, t0 = {"micro": 24}, [], time.time()
+    for ep in range(1, a.epochs + 1):
+        te = time.time()
+        W, owner = R1.build_epoch(S["store"], S["trn"], seed, ep, S["pool_rows"], S["pool_n"])
+        counts = np.bincount(owner, minlength=len(S["trn"]))
+        fn = train_epoch_lme if variant == "d" else R1.train_epoch_b
+        train_loss = fn(model, opt, W, owner, counts, S["yt"], seed, ep, dev, state)
+        n_win = int(len(W))
+        del W, owner
+        log.append({"epoch": ep, "train_loss": train_loss, "train_windows": n_win, "seconds_epoch": round(time.time() - te, 1)})
+        print(f"[{a.tag} seed {seed}] epoch {ep}: windows {n_win:,} train loss {train_loss:.4f} | {log[-1]['seconds_epoch']:.0f}s", flush=True)
+    rows = np.arange(ntr, ntr + (200 if a.limit else 17402))
+    Wt, ct = R1.windows_of_rows(S["store"], rows)
+    zt = pool_fn(variant)(R1.score_windows(model, Wt, dev), ct)
+    np.save(os.path.join(out_dir, f"seed{seed}_epoch{a.epochs}_test_logits.npy"), zt.astype(np.float32))
+    torch.save({k_: v_.detach().cpu() for k_, v_ in model.state_dict().items()}, os.path.join(out_dir, f"seed{seed}_epoch{a.epochs}_model.pt"))
+    C.dump_json({"tag": a.tag, "mode": "final", "variant": variant, "cfg": cfg, "lr": lr, "tau": TAU if variant == "d" else None, "seed": seed, "epochs": a.epochs, "recipe": {**RECIPE, "lr": lr}, "n_train": int(len(S["trn"])),
+                 "tokenizer": "bpe50k_fix", "split_hash_asserted": True, "pool_reports": int(len(S["pool_rows"])), "max_windows": MAXW, "per_epoch": log, "env": C.env_info(), "nebula": S["nb"], "train_seconds": round(time.time() - t0, 1),
+                 "april": "logits after the last epoch stored (final mode); not evaluated here"}, res_path)
+
+
 def run_unit(a, unit, seed):
     S = setup(a)
     dev = a.device
@@ -274,7 +319,7 @@ def plan(a):
                 u, s = jobs.pop(0)
                 lname = f"{a.tag}_{u.replace(':', '').replace(',', '_')}_seed{s}"
                 log = open(os.path.join(a.out, "logs", lname + ".log"), "a")
-                cmd = [sys.executable, "-m", "baseline.r1i", "--fold", str(a.fold), "--run", u, "--seed", str(s), "--epochs", str(a.epochs), "--out", a.out, "--tag", a.tag, "--device", a.device, "--store", a.store] + (["--limit", str(a.limit)] if a.limit else [])
+                cmd = [sys.executable, "-m", "baseline.r1i", "--fold", str(a.fold), "--run", u, "--seed", str(s), "--epochs", str(a.epochs), "--out", a.out, "--tag", a.tag, "--device", a.device, "--store", a.store] + (["--limit", str(a.limit)] if a.limit else []) + (["--final", "--choice", a.choice] if a.final else [])
                 running[g] = (subprocess.Popen(cmd, env=dict(os.environ, CUDA_VISIBLE_DEVICES=str(g)), stdout=log, stderr=subprocess.STDOUT), lname, log)
                 print(f"[{(time.time() - t0) / 60:.1f} min] GPU {g}: started {lname}", flush=True)
         for g, (p, name, log) in list(running.items()):
@@ -310,8 +355,12 @@ def main():
     ap.add_argument("--split-dir", default=None)
     ap.add_argument("--limit", type=int, default=0, help="smoke test only")
     ap.add_argument("--force", action="store_true")
+    ap.add_argument("--final", action="store_true", help="Step 3: train the chosen cell on all January reports (needs --choice results/groupsplit/r1_improve/choice.json), store the April logits after the last epoch")
+    ap.add_argument("--choice", default=None)
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
+    if a.run and a.final:
+        return run_final(a, a.run, a.seed)
     if a.run:
         return run_unit(a, a.run, a.seed)
     assert a.units, "give --units (plan) or --run"

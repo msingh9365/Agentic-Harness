@@ -93,6 +93,8 @@ def main():
     ap.add_argument("--m3e2-logits", default=None, help="NOTES 29: logits_m3e2.npz (key g3_test): M3 trained for 2 epochs (corrected tokenizer), added to the group `jan`; compared with the fixed-tokenizer M3 and M1 (needs --fixed-logits)")
     ap.add_argument("--c1-logits", default=None, help="NOTES 30.1: logits_c1.npz (key c1_test, one deterministic model): the LightGBM bag of API names, replicated 10x, added to the group `jan`; compared with the fixed-tokenizer M1 and M3 (needs --fixed-logits)")
     ap.add_argument("--r1-logits", default=None, help="NOTES 30.3: logits_r1.npz (key r1_test, [10, n]): the windowed M3, added to the group `jan`; compared with the fixed-tokenizer M3 and M4 (needs --fixed-logits)")
+    ap.add_argument("--r1d-logits", default=None, help="R1-improve (results/groupsplit/r1_improve): logits_r1d.npz (key r1d_test, [10, n]): the log-mean-exp windowed M3, added to the group `jan`; compared with the fixed-tokenizer M3 and with R1 (needs --fixed-logits and --r1-logits)")
+    ap.add_argument("--keep", nargs="*", default=None, help="restrict the models to these exact names (the output and the bootstrap then only cover them)")
     ap.add_argument("--groups", nargs="*", default=["jan", "gs", "old"])
     a = ap.parse_args()
     y = np.load(os.path.join(ROOT, "results", "logits", "labels.npz"))["y_test"].astype(int)
@@ -118,6 +120,12 @@ def main():
     R1M = "R1 windowed M3 (corrected tokenizer)"
     if a.r1_logits:
         models[R1M] = ("jan", np.load(a.r1_logits)["r1_test"].astype(np.float64))
+    R1D = "R1-improve d (log-mean-exp windowed M3, corrected tokenizer)"
+    if a.r1d_logits:
+        assert a.fixed_logits and a.r1_logits, "--r1d-logits needs --fixed-logits and --r1-logits"
+        models[R1D] = ("jan", np.load(a.r1d_logits)["r1d_test"].astype(np.float64))
+    if a.keep:
+        models = {k: v for k, v in models.items() if k in a.keep}
     C1 = "LightGBM bag of API names (single model)"
     if a.c1_logits:
         models[C1] = ("jan", np.tile(np.load(a.c1_logits)["c1_test"].astype(np.float64).reshape(1, -1), (10, 1)))
@@ -135,6 +143,8 @@ def main():
     if a.r1_logits:
         assert a.fixed_logits, "--r1-logits needs --fixed-logits"
         pair_defs["jan"] = pair_defs["jan"] + [(R1M, FIX["f3"]), (R1M, FIX["f4"]), (R1M, FIX["f1"])]
+    if a.r1d_logits:
+        pair_defs["jan"] = pair_defs["jan"] + [(R1D, FIX["f3"]), (R1D, R1M)]
     if a.c1_logits:
         assert a.fixed_logits, "--c1-logits needs --fixed-logits"
         pair_defs["jan"] = pair_defs["jan"] + [(C1, FIX["f3"]), (C1, FIX["f1"])]

@@ -14,12 +14,14 @@ import numpy as np
 from baseline import callstore as CS, common as C, gs_attack as GA, pe
 from baseline import twolevel_attack as TA
 from baseline.r1 import CUT, report_max, score_windows, windows_from
+from baseline.r1i import report_lme
 
 
 def main():
     import torch
     ap = argparse.ArgumentParser()
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--family", default="r1", choices=["r1", "r1d"], help="weights folder; r1d = R1-improve (log-mean-exp over windows)")
     ap.add_argument("--plan", action="store_true", help="run --seeds on the available GPUs, one process per GPU")
     ap.add_argument("--seeds", type=int, nargs="*", default=[0, 1, 2])
     ap.add_argument("--search", required=True)
@@ -38,15 +40,15 @@ def main():
         import sys
         import time
         n_gpu = max(1, torch.cuda.device_count())
-        jobs = [s for s in a.seeds if not os.path.exists(os.path.join(a.out, f"wb_r1_seed{s}.npz"))]
+        jobs = [s for s in a.seeds if not os.path.exists(os.path.join(a.out, f"wb_{a.family}_seed{s}.npz"))]
         running, t0 = {}, time.time()
         os.makedirs(os.path.join(a.out, "logs"), exist_ok=True)
         while jobs or running:
             for g in range(n_gpu):
                 if g not in running and jobs:
                     s_ = jobs.pop(0)
-                    log = open(os.path.join(a.out, "logs", f"wb_r1_seed{s_}.log"), "a")
-                    cmd = [sys.executable, "-m", "baseline.r1_wb", "--seed", str(s_), "--search", a.search, "--out", a.out, "--store", a.store, "--ranking", a.ranking, "--split-dir", a.split_dir, "--device", a.device, "--steps", str(a.steps), "--n-wb", str(a.n_wb), "--group", str(a.group)]
+                    log = open(os.path.join(a.out, "logs", f"wb_{a.family}_seed{s_}.log"), "a")
+                    cmd = [sys.executable, "-m", "baseline.r1_wb", "--seed", str(s_), "--family", a.family, "--search", a.search, "--out", a.out, "--store", a.store, "--ranking", a.ranking, "--split-dir", a.split_dir, "--device", a.device, "--steps", str(a.steps), "--n-wb", str(a.n_wb), "--group", str(a.group)]
                     running[g] = (subprocess.Popen(cmd, env=dict(os.environ, CUDA_VISIBLE_DEVICES=str(g)), stdout=log, stderr=subprocess.STDOUT), s_, log)
                     print(f"[{(time.time() - t0) / 60:.1f} min] GPU {g}: started white-box seed {s_}", flush=True)
             for g, (p_, s_, log) in list(running.items()):
@@ -66,9 +68,9 @@ def main():
     store, y_test, ntr, ranking, pool, pool_n = GA.inputs(a)
     tokens = a.tokens or C.find_dir_with("all.npz")
     vocab = json.load(open(os.path.join(tokens, "variants", "bpe50k_fix", "vocab.json")))
-    GA.find_file("r1", f"seed{a.seed}.pt", a.search)
+    GA.find_file(a.family, f"seed{a.seed}.pt", a.search)
     m = pe.build_chunks(len(vocab), pe_mode="paper", pool_mode="attn")
-    m.load_state_dict(torch.load(GA.find_file("r1", f"seed{a.seed}.pt", a.search), map_location="cpu", weights_only=True))
+    m.load_state_dict(torch.load(GA.find_file(a.family, f"seed{a.seed}.pt", a.search), map_location="cpu", weights_only=True))
     m = m.to(a.device).eval()
 
     def scorer(tok, tot):
@@ -78,11 +80,11 @@ def main():
             Ws.append(w)
             counts.append(len(w))
         W, counts = np.concatenate(Ws), np.asarray(counts)
-        return report_max(score_windows(m, W, a.device, bs=2048), counts)
-    out = TA.greedy(store, ntr, y_test, pool, scorer, CUT, n_wb=a.n_wb, steps=a.steps, group=a.group, label=f"r1 seed {a.seed}", log=lambda s: print(s, flush=True),
-                    check=lambda z0: GA.check_unedited("r1", a.seed, z0, a.search, log=lambda mm: print(mm, flush=True)))
+        return (report_lme if a.family == "r1d" else report_max)(score_windows(m, W, a.device, bs=2048), counts)
+    out = TA.greedy(store, ntr, y_test, pool, scorer, CUT, n_wb=a.n_wb, steps=a.steps, group=a.group, label=f"{a.family} seed {a.seed}", log=lambda s: print(s, flush=True),
+                    check=lambda z0: GA.check_unedited(a.family, a.seed, z0, a.search, log=lambda mm: print(mm, flush=True)))
     os.makedirs(a.out, exist_ok=True)
-    np.savez_compressed(os.path.join(a.out, f"wb_r1_seed{a.seed}.npz"), **out)
+    np.savez_compressed(os.path.join(a.out, f"wb_{a.family}_seed{a.seed}.npz"), **out)
 
 
 if __name__ == "__main__":

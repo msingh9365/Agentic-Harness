@@ -18,6 +18,7 @@ import numpy as np
 
 from baseline import callstore as CS, common as C, groupsplit as G, make_pad, pe
 from baseline.r1 import CHUNK, CUT, MAXW, report_max, score_windows, windows_from
+from baseline.r1i import report_lme
 
 SETS = [("unedited", "none", 0, None)] + [(f"random_{k}_prepend", "random", k, "prepend") for k in (20, 50, 60, 75, 100, 200)] + [(f"random_{k}_insert", "random", k, "insert") for k in (20, 50, 200)] + \
        [("lgbm_50_prepend", "lgbm", 50, "prepend"), ("lgbm_50_insert", "lgbm", 50, "insert"), ("adaptive_50_every_window", "adaptive", 50, None)]
@@ -74,7 +75,7 @@ def main():
     import torch
     ap = argparse.ArgumentParser()
     ap.add_argument("--search", required=True)
-    ap.add_argument("--family", default="r1", choices=["r1", "m3"], help="weights folder: r1 (the windowed models, report logit = max over windows) or m3 (the final M3: writes scores_m3_first.npz = first window only = the plain M3, and scores_m3_mw.npz = max over windows = the test-time multi-window baseline)")
+    ap.add_argument("--family", default="r1", choices=["r1", "m3", "r1d"], help="weights folder: r1d (R1-improve, report logit = log-mean-exp over windows, NOTES r1_improve), r1 (the windowed models, report logit = max over windows) or m3 (the final M3: writes scores_m3_first.npz = first window only = the plain M3, and scores_m3_mw.npz = max over windows = the test-time multi-window baseline)")
     ap.add_argument("--out", required=True)
     ap.add_argument("--seeds", type=int, nargs="*", default=list(range(10)))
     ap.add_argument("--store", default="all.npz")
@@ -125,7 +126,7 @@ def main():
             W, counts = np.concatenate(Ws), np.asarray(counts)
             for s in a.seeds:
                 z = score_windows(models[s], W, a.device, bs=2048)
-                res[s][j, c0:c0 + len(counts)] = report_max(z, counts)
+                res[s][j, c0:c0 + len(counts)] = (report_lme if a.family == "r1d" else report_max)(z, counts)
                 first[s][j, c0:c0 + len(counts)] = z[np.concatenate([[0], np.cumsum(counts)[:-1]])]
         print(f"set {j} {spec[0]} scored for {len(a.seeds)} seeds ({time.time() - t0:.0f}s)", flush=True)
     chk = {}
@@ -145,7 +146,7 @@ def main():
         np.savez_compressed(os.path.join(a.out, "scores_m3_first.npz"), names=names, tot=tot, **{f"seed{s}": first[s] for s in a.seeds})
         np.savez_compressed(os.path.join(a.out, "scores_m3_mw64.npz"), names=names, tot=tot, **{f"seed{s}": res[s] for s in a.seeds})
     else:
-        np.savez_compressed(os.path.join(a.out, "scores_r1.npz"), names=names, tot=tot, **{f"seed{s}": res[s] for s in a.seeds})
+        np.savez_compressed(os.path.join(a.out, f"scores_{a.family}.npz"), names=names, tot=tot, **{f"seed{s}": res[s] for s in a.seeds})
     json.dump({"family": a.family, "unedited_vs_stored_april_logits_max_abs_diff": chk, "n_sets": len(SETS)}, open(os.path.join(a.out, f"checks_{a.family}.json"), "w"), indent=1)
     print("done", json.dumps(chk), flush=True)
 

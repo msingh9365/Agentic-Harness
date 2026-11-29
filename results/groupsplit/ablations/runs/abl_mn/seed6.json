@@ -1,0 +1,79 @@
+{
+ "tag": "abl_mn",
+ "pe_mode": "paper",
+ "pooling": "mean",
+ "aug_dir": null,
+ "pad_store": false,
+ "pad_mode": "replace",
+ "pad_labels": "all",
+ "pad_stream": 7000,
+ "edited_rows_per_epoch": {},
+ "reports_per_epoch": {},
+ "pos_offset": 0,
+ "recipe": {
+  "lr": 0.001,
+  "clip": 0.5,
+  "dropout": 0.3,
+  "batch": 96,
+  "wd": 0.01,
+  "tok": "bpe50k"
+ },
+ "pad_prob": 0.5,
+ "pad_kind": "call",
+ "seed": 6,
+ "epochs": 1,
+ "batches_per_epoch": 785,
+ "n_train": 75298,
+ "n_val": 8718,
+ "n_val_benign": 3161,
+ "tokenizer": "bpe50k_fix",
+ "split_hash_asserted": true,
+ "env": {
+  "python": "3.13.16",
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "cpus": 4,
+  "torch": "2.11.0+cu130",
+  "cuda_available": true,
+  "gpu": "Tesla T4",
+  "gpu_count": 1,
+  "gpu_mem_gb": 14.6,
+  "numpy": "2.1.3",
+  "sklearn": "1.6.1",
+  "sentencepiece": "0.2.2",
+  "lightning": "2.6.6",
+  "torchmetrics": "1.9.0",
+  "pandas": "2.3.3"
+ },
+ "nebula": {
+  "nebula_root": "/tmp/nebula",
+  "nebula_commit": "1343ae170ef32b01a75d2dd5fb906b5541f073df",
+  "commit_is_pinned": true,
+  "patches_applied": true
+ },
+ "study": null,
+ "train_seconds": 55.1,
+ "per_epoch": [
+  {
+   "epoch": 1,
+   "batches": 785,
+   "seconds": 47.8,
+   "val_loss": 0.024333817641366308,
+   "val": {
+    "auc": 0.9995030649829209,
+    "f1@0.5": 0.9946043165467626,
+    "acc@0.5": 0.9931176875430144,
+    "pauc@0.01": 0.9799753234674645,
+    "pauc@0.001": 0.9100792983953877,
+    "tpr@0.0001": 0.8972467158538779,
+    "tpr@0.0003": 0.8972467158538779,
+    "tpr@0.001": 0.9211804930718013,
+    "tpr@0.003": 0.9874032751484614,
+    "tpr@0.01": 0.9951412632715494,
+    "tpr@0.03": 0.9964009357567033,
+    "tpr@0.1": 0.998920280727011
+   },
+   "val_n_tied_at_top": 1
+  }
+ ],
+ "april": "logits of the last epoch stored in seed<k>_epoch<e>_test_logits.npy; not evaluated by this script"
+}

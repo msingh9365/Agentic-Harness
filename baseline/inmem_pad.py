@@ -10,7 +10,7 @@ epoch_edits(...) returns, for one (seed, epoch), the edited reports of the train
 import numpy as np
 
 from baseline import callstore as CS
-from baseline.make_pad import apply_plan, plan_train_row
+from baseline.make_pad import apply_plan, plan_train_row, plan_train_row_natural
 
 
 def pool_rows_of(store, y, trn):
@@ -26,7 +26,7 @@ def edit_row(store, row, plan, pool_rows):
     return CS.build_tokens(store, int(row), order)
 
 
-def epoch_edits(store, y, trn, seed, epoch, pool_rows, stream=7000, labels="all", p_pad=0.5):
+def epoch_edits(store, y, trn, seed, epoch, pool_rows, stream=7000, labels="all", p_pad=0.5, kind="call"):
     """(rows [m] int64, tokens [m, 512] uint16) of the edited training reports of this (seed, epoch)."""
     pool_n = np.array([store.n_calls(int(r)) for r in pool_rows], dtype=np.int64)
     rows, toks = [], []
@@ -34,7 +34,7 @@ def epoch_edits(store, y, trn, seed, epoch, pool_rows, stream=7000, labels="all"
         r = int(r)
         if labels == "malware" and y[r] == 0:
             continue
-        plan = plan_train_row(r, seed, epoch, store.n_calls(r), pool_n, stream, p_pad)
+        plan = (plan_train_row_natural if kind == "natural" else plan_train_row)(r, seed, epoch, store.n_calls(r), pool_n, stream, p_pad)       # kind "natural": ABLATION B, contiguous runs of benign calls
         if plan is None:
             continue
         rows.append(r)

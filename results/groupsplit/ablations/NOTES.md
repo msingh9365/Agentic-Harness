@@ -73,5 +73,8 @@ Models in the tables: new `mn`, `mb`, `nat`; comparison rows `fn`, `an`, `fb`, `
 - The natural-order attack is built with the same rule as the natural-order training padding, so M3-natural is attacked with the distribution it was trained on; this makes the comparison on the natural sets a favourable one for it. I report it as such.
 - Order test: it measures sensitivity to the arrangement inside the first 512 tokens only.
 
-## Deviations
-(none so far)
+## Deviations (all of them; each written before the April scoring it concerns)
+
+1. **Stored 2x2 attack scores cover only 7 sets** (`unedited`, random 20 / 50 prepend, random 20 / 50 insert, LightGBM 50 prepend / insert; kernel `manishsinghxdev/nebula-fup-atk3`), so **`random_100_prepend` and `random_200_insert` do not exist for the four 2x2 cells**. All ten seeds of the four 2x2 cells and of the final M3 are therefore **re-scored** (`baseline/abl_attack.py`, the sampler and edits of `baseline/r1_attack.py`; same code for all models), and the re-scored arrays are the ones used in the tables. Check (stricter than the two seeds of section 4): on every set that is also stored (all four sets shared with the stored 2x2 scores: unedited, random 20 / 50 prepend, LightGBM 50 prepend; all six sets for the final M3, stored by `nebula-r1-m3score`) all 10 seeds of the re-score equal the stored arrays within 1e-4 (maximum absolute difference); the total token counts of the edits must be identical. A comparison row whose check fails is shown descriptively and is excluded from the contrasts.
+2. Attack scoring runs after all three new cells have finished training (the April rule of section 4 is kept for the new attack sets of the final M3 as well).
+3. The scoring script reads the first 512 tokens of the edited report directly (`callstore.build_fast` with cut 512), which is the first window of `baseline/r1_attack.py`; the unedited rows are checked against the stored April logits (tolerance 2e-3).

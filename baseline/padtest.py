@@ -20,6 +20,7 @@ KINDS = {"v2": ("released", "flatten"), "v2_pe": ("paper", "flatten"), "pebal": 
          "released": ("released", "flatten"),                                 # the released checkpoint (authors' code: released encoding, flatten)
          "attkeep": ("paper", "attn"), "pekeep": ("paper", "flatten"),         # balanced padding with the clean copies kept (REPORT 5.11)
          "attaug": ("paper", "attn"), "peaug": ("paper", "flatten"),
+         "meanbal": ("paper", "mean"),                                          # ablations (results/groupsplit/ablations): mean pooling
          "tuned": ("paper", "attn")}                                           # the candidate chosen in REPORT 5.12: folder TUNED_TAG, epoch TUNED_EPOCH (environment variables)          # padding of the malware training reports only (REPORT 5.11)
 TAGS = {"pebal": "pebal", "att": "att", "attbal": "attbal", "attkeep": "attkeep", "pekeep": "pekeep", "attaug": "attaug", "peaug": "peaug"}              # run tags of baseline/v2pe.py (the output folder name of the training kernel)
 

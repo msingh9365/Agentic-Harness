@@ -80,7 +80,14 @@ Chosen cell, 10 seeds (0-9), trained on all 75,298 January reports (for c the in
 
 ## 10. April evaluations in this job
 
-Steps 0, 1, 2: **none**. Step 3: one opening, for the chosen cell only, if reached. (To be filled in at the end: "none" or the list.)
+Steps 0, 1, 2: **none** (no April label, token array or logit was read; the call store file that holds the April rows was loaded only for its length, as in R1's selection).
+Step 3: **one opening** (2026-11-28 23:50 UTC), for the chosen cell only (d, lr 1e-3, epoch 2, 10 seeds): (a) the 10 clean April logit arrays of the new model (`r1i_eval.py`), evaluated once together with the stored logits of M3 (Stage I) and R1-b (`results/groupsplit/r1/logits_r1.npz`); (b) the attack scores of the new model on the 13 sets (`r1_attack.py --family r1d`; M3 and R1-b re-used from the earlier job's kernels `nebula-r1-m3score`, `nebula-r1-score-a/b`); (c) white-box greedy, seeds 0-2 (`r1_wb.py --family r1d`). choice.json was committed before any April number existed for the new model.
 
-## Deviations
-(none so far)
+## Deviations (all of them)
+
+1. **Step 1 produced one eligible cell, not two.** The rule says the eligible ones go forward; Step 2 trained d (lr 1e-3) and the reference.
+2. **Queue rule used** for the smoke kernels (copies pushed on `manishsinghxdev`, originals finished first, copies deleted) and for `nebula-r1i-f9-b` (copy pushed after 60 minutes, original finished first, copy deleted). The job therefore touched both accounts; it also READ two stored outputs of earlier jobs from `manishsinghxdev` (`nebula-es-a`, `nebula-r1-score-a`). All kernels of the job itself ran on `msingh9365`, except the queued copies that never ran.
+3. `epochs_fold4.md` (all epochs of the fold-4 runs, context only) was added after the fact; the decision uses only the pre-registered cells.
+4. `--r1d-logits` / `--keep` options were added to `baseline/gs_seen_unseen.py`, and `--family r1d` / `--pool` handling to `baseline/r1_attack.py` and `baseline/r1_wb.py` (defaults unchanged, so the earlier results are unchanged); the kernel code bundle of `baseline/kaggle/build_kernel.py` now also ships `r1i_choice.json`.
+5. The M3 white-box arrays were not re-assembled for Step 3; the M3 number quoted in the README comes from the R1 job.
+6. Step 0's M3 is the epoch-study M3 (see section 9), as announced.

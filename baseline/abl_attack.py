@@ -23,7 +23,8 @@ from baseline import callstore as CS, common as C, groupsplit as G, make_pad, pe
 STD = [("unedited", "none", 0, None), ("random_20_prepend", "random", 20, "prepend"), ("random_50_prepend", "random", 50, "prepend"), ("random_100_prepend", "random", 100, "prepend"),
        ("random_200_insert", "random", 200, "insert"), ("lgbm_50_prepend", "lgbm", 50, "prepend")]
 NAT = [("natural_20_prepend", "natural", 20, "prepend"), ("natural_50_prepend", "natural", 50, "prepend"), ("natural_20_insert", "natural", 20, "insert"), ("natural_50_insert", "natural", 50, "insert")]
-MODELS = {"x_fn": ("flatten", False), "x_an": ("attn", False), "x_fb": ("flatten", False), "x_ab": ("attn", False), "m3": ("attn", True), "abl_mn": ("mean", False), "abl_mb": ("mean", False), "abl_nat": ("attn", True)}
+MODELS = {"x_fn": ("flatten", False), "x_an": ("attn", False), "x_fb": ("flatten", False), "x_ab": ("attn", False), "m3": ("attn", True), "abl_mn": ("mean", False), "abl_mb": ("mean", False), "abl_nat": ("attn", True),
+          "t1": ("attn", True), "t2": ("attn", True)}                  # M3-T (results/timeline_model): the store of the representation is the one attached to the kernel
 GROUPS = [["m3", "abl_nat", "x_fn"], ["x_an", "x_fb", "x_ab", "abl_mn", "abl_mb"]]                    # two processes (one per GPU), about equal cost
 CUT = 512
 
@@ -129,7 +130,7 @@ def plan(a):
     import torch
     n_gpu = max(1, torch.cuda.device_count())
     groups = [[k for k in g if k in a.models] for g in GROUPS]
-    groups = [g for g in groups if g]
+    groups = [g for g in groups if g] or [list(a.models)]
     running, t0 = {}, time.time()
     os.makedirs(os.path.join(a.out, "logs"), exist_ok=True)
     jobs = list(enumerate(groups))

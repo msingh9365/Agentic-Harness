@@ -5,6 +5,7 @@ Kaggle job (NOTES 26, items 3 and 4): training of the cells of the 2 x 2 (head x
     python -m baseline.gs_2x2 --mode final --cells fn ab an fb --lr 1e-3 --epochs 2 --out /kaggle/working/out      # item 3 final: all 75,298 January reports, seeds 0-9, April logits and weights after the last epoch only
     python -m baseline.gs_2x2 --mode final --cells y_fm y_am --out /kaggle/working/out                             # item 4: malware-only padding with the final M1 and M3 settings (lr / epochs default per cell)
     python -m baseline.gs_2x2 --mode grid --cells fn ab an fb --dry-run                                            # prints the commands
+    python -m baseline.gs_2x2 --mode final --cells t1 --lr <chosen> --epochs <chosen> --out /kaggle/working/out    # M3-T: the representation is the dataset attached to the kernel (all.npz, variants/bpe50k_fix/x_train.npy, x_test.npy); tag tm_t1
     python -m baseline.gs_2x2 --mode final --cells mn mb nat --out /kaggle/working/out                             # ABLATIONS (results/groupsplit/ablations): mean pooling and natural-order padding, fixed settings, seeds 0-9
 
 Cells: fn = flatten head, no padding (M1 type); ab = attention head, balanced padding p 0.5 (M3 type); an = attention head, no padding; fb = flatten head, balanced padding p 0.5;
@@ -23,7 +24,8 @@ import time
 CELLS = {  # name: (pooling, padded labels or None, default lr, default epochs)
     "fn": ("flatten", None, 2e-3, 1), "ab": ("attn", "all", 1e-3, 3), "an": ("attn", None, 1e-3, 3), "fb": ("flatten", "all", 2e-3, 1),
     "y_fm": ("flatten", "malware", 2e-3, 1), "y_am": ("attn", "malware", 1e-3, 3),
-    "mn": ("mean", None, 1e-3, 1), "mb": ("mean", "all", 1e-3, 1), "nat": ("attn", "all", 1e-3, 3)}
+    "mn": ("mean", None, 1e-3, 1), "mb": ("mean", "all", 1e-3, 1), "nat": ("attn", "all", 1e-3, 3),
+    "t1": ("attn", "all", 1e-3, 3), "t2": ("attn", "all", 1e-3, 3)}                # M3-T (results/timeline_model): the final-M3 recipe on the timeline representations; lr and epochs from the committed choice (--lr, --epochs)
 FIXED = ("y_fm", "y_am", "mn", "mb", "nat")                      # cells with their own fixed settings (no --lr / --epochs)
 ABL = ("mn", "mb", "nat")
 GRID_LRS, GRID_EPOCHS, GRID_SEEDS = [1e-3, 2e-3], 3, [0, 1, 2, 3, 4]
@@ -32,6 +34,8 @@ GRID_LRS, GRID_EPOCHS, GRID_SEEDS = [1e-3, 2e-3], 3, [0, 1, 2, 3, 4]
 def tag_of(mode, cell, lr):
     if cell in ABL:
         return f"abl_{cell}"
+    if cell in ("t1", "t2"):
+        return f"tm_{cell}"
     return f"x2g_{cell}_lr{lr:.0e}".replace("e-0", "e-") if mode == "grid" else (f"x2m_{cell}" if cell.startswith("y_") else f"x2f_{cell}")
 
 

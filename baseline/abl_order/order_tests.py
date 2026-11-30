@@ -1,5 +1,5 @@
 """
-VENDORED for the ablations job (results/groupsplit/ablations) from branch `cpu-order-tests`, commit 4c153dc, results/order_tests/order_tests.py. Changes: the model key `mb` (mean pooling + balanced padding of the ablations:
+VENDORED for the ablations job (results/groupsplit/ablations) from branch `cpu-order-tests`, commit 4c153dc, results/order_tests/order_tests.py. Changes: the model keys `mb`, `t1`, `t2` (M3-T, results/timeline_model: the work folder holds the store of the representation) (mean pooling + balanced padding of the ablations:
 KIND "meanbal", folder `mb`, window 512, treated like m1 / m3 for the token-exact checks); nothing else.
 
 Order tests (NOTES_ORDER.md): shuffle test (Test 1) and shift / block-boundary test (Test 2) of the final corrected-tokenizer models M1..M4.   (CPU only, no training)
@@ -22,9 +22,9 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 sys.path.insert(0, ROOT)
 from baseline import callstore as CS, groupsplit as G  # noqa: E402
 
-KIND = {"m1": "v2_pe", "m3": "attbal", "mb": "meanbal"}            # one-chunk models (padtest kinds); m2, m4 are the two-level models
-FOLDER = {"m1": "m1/m1", "m2": "m2/m2", "m3": "m3/m3", "m4": "m4/m4", "mb": "mb"}
-WIN = {"m1": 512, "m3": 512, "mb": 512, "m2": 4096, "m4": 4096}
+KIND = {"m1": "v2_pe", "m3": "attbal", "mb": "meanbal", "t1": "attbal", "t2": "attbal"}            # one-chunk models (padtest kinds); m2, m4 are the two-level models
+FOLDER = {"m1": "m1/m1", "m2": "m2/m2", "m3": "m3/m3", "m4": "m4/m4", "mb": "mb", "t1": "t1", "t2": "t2"}
+WIN = {"m1": 512, "m3": 512, "mb": 512, "t1": 512, "t2": 512, "m2": 4096, "m4": 4096}
 TARGETS = [0, 8, 16, 24, 32, 40, 48, 56, 64]
 CTRL_T, CTRL_N = 32, 9
 VAR_ID = {"a": 1, "b": 2, "d": 4}
@@ -214,7 +214,7 @@ def load_scorer(model, seed, work, threads):
     torch.set_num_threads(threads)
     path = os.path.join(work, "in", FOLDER[model], f"seed{seed}.pt")
     sha = hashlib.sha256(open(path, "rb").read()).hexdigest()
-    if model in ("m1", "m3", "mb"):
+    if model in ("m1", "m3", "mb", "t1", "t2"):
         from baseline import padtest
         m = padtest.load_model(KIND[model], path, "cpu")
         return (lambda tok, tot: padtest.score(m, np.asarray(tok)[None], "cpu")[0]), sha
@@ -244,14 +244,14 @@ def run_score(a):
     os.makedirs(a.out, exist_ok=True)
     t0 = time.time()
     checks = {}
-    if a.model in ("m1", "m3", "mb"):                                    # C1 token-exact against the x_test rows
+    if a.model in ("m1", "m3", "mb", "t1", "t2"):                                    # C1 token-exact against the x_test rows
         xt = np.load(os.path.join(D.inp, "variants", "bpe50k_fix", "x_test.npy"), mmap_mode="r")
         assert xt.shape[0] == D.n
     if a.test == 1:
         S, bad_i, bad_v = test1_sets(D, W)
         if S is None:
             stop(a.out, f"C2 failed at April row {bad_i}, variant {bad_v}")
-        if a.model in ("m1", "m3", "mb"):
+        if a.model in ("m1", "m3", "mb", "t1", "t2"):
             nbad = int((np.asarray(xt)[:, :W] != S["tok"]["clean"]).any(axis=1).sum())
             if nbad:
                 stop(a.out, f"C1 failed: {nbad} rebuilt clean reports differ from x_test")
@@ -270,12 +270,12 @@ def run_score(a):
         np.savez_compressed(os.path.join(a.out, f"scores_test1_{a.model}.npz"), seeds=np.array(a.seeds), y=D.y, m=S["m"], n_calls=D.n_calls, total_tokens=D.total,
                             **{f"z_{nm}": Z[nm] for nm in names}, **{f"changed_{nm}": S["changed"][nm] for nm in names if nm != "clean"})
     else:
-        ctrl = a.model in ("m1", "m3", "mb")
+        ctrl = a.model in ("m1", "m3", "mb", "t1", "t2")
         tok, tot, s_exact = test2_sets(D, W, control=ctrl)
         nS = len(TARGETS)
         if not (s_exact[0] == 0).all():
             stop(a.out, "C3 failed: shift 0 has padding")
-        if a.model in ("m1", "m3", "mb"):
+        if a.model in ("m1", "m3", "mb", "t1", "t2"):
             nbad = int((np.asarray(xt)[:, :W] != tok[0]).any(axis=1).sum())
             if nbad:
                 stop(a.out, f"C1 failed: {nbad} reports of shift 0 differ from x_test")

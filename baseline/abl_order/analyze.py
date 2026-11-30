@@ -20,9 +20,9 @@ from baseline import common as C  # noqa: E402
 from baseline.twolevel_eval import april_meta  # noqa: E402
 from baseline.paper_figs import COL, NAME  # noqa: E402
 
-MK = {"m1": "M1", "m2": "M2", "m3": "M3", "m4": "M4", "mb": "MB"}
-NAME = dict(NAME, MB="Mean-bal (ablation)")
-COL = dict(COL, MB="#7a3d9a")
+MK = {"m1": "M1", "m2": "M2", "m3": "M3", "m4": "M4", "mb": "MB", "t1": "T1", "t2": "T2"}
+NAME = dict(NAME, MB="Mean-bal (ablation)", T1="T1 (timeline)", T2="T2 (timeline + fields)")
+COL = dict(COL, MB="#7a3d9a", T1="#CC79A7", T2="#56B4E9")
 V1 = ["clean", "a", "b", "c", "d"]
 V1_LABEL = {"clean": "clean", "a": "(a) window shuffle", "b": "(b) local shuffle (5)", "c": "(c) reversal", "d": "(d) full shuffle (reference)"}
 PAUC, AUC, TPR = 3, 2, 1                                              # indices of C.roc_summary

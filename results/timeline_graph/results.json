@@ -1,0 +1,729 @@
+{
+ "n_reports": 75298,
+ "n_benign": 24668,
+ "n_malware": 50630,
+ "q1": {
+  "file": {
+   "null": [
+    98583,
+    41682,
+    34451,
+    22450,
+    0
+   ],
+   "benign": [
+    25102,
+    14309,
+    601,
+    10192,
+    0
+   ],
+   "malware": [
+    73481,
+    27373,
+    33850,
+    12258,
+    0
+   ]
+  },
+  "registry": {
+   "null": [
+    29071,
+    28361,
+    59,
+    651,
+    0
+   ],
+   "benign": [
+    7403,
+    7128,
+    59,
+    216,
+    0
+   ],
+   "malware": [
+    21668,
+    21233,
+    0,
+    435,
+    0
+   ]
+  },
+  "network": {
+   "null": [
+    3163,
+    228,
+    68,
+    2867,
+    0
+   ],
+   "benign": [
+    47,
+    0,
+    1,
+    46,
+    0
+   ],
+   "malware": [
+    3116,
+    228,
+    67,
+    2821,
+    0
+   ]
+  },
+  "process": {
+   "null": [
+    4495,
+    4486,
+    2,
+    7,
+    0
+   ],
+   "benign": [
+    50,
+    42,
+    2,
+    6,
+    0
+   ],
+   "malware": [
+    4445,
+    4444,
+    0,
+    1,
+    0
+   ]
+  }
+ },
+ "q2": {
+  "events": 86779,
+  "matched": 83218,
+  "unmapped": 101,
+  "control": {
+   "pairs": 42784,
+   "strict": 0.016174270755422587,
+   "lenient": 0.3143231114435303
+  },
+  "share_matched": 0.9589647264891276,
+  "share_matched_mapped_only": 0.9600821431043632,
+  "agree_pairs": 59275,
+  "agree_strict": 0.5898102066638549,
+  "agree_lenient": 0.992948123154787,
+  "GO": true
+ },
+ "q3": {
+  "ep_type": {
+   "present_benign": 1.0,
+   "present_malware": 1.0,
+   "median_items": 1.0,
+   "median_tokens": 5.0,
+   "worth": false
+  },
+  "start_addr": {
+   "present_benign": 1.0,
+   "present_malware": 1.0,
+   "median_items": 1.0,
+   "median_tokens": 4.0,
+   "worth": false
+  },
+  "ep_args": {
+   "present_benign": 1.0,
+   "present_malware": 1.0,
+   "median_items": 4.0,
+   "median_tokens": 5.0,
+   "worth": false
+  },
+  "apihash": {
+   "present_benign": 1.0,
+   "present_malware": 1.0,
+   "median_items": 1.0,
+   "median_tokens": 27.0,
+   "worth": false
+  },
+  "ret_val": {
+   "present_benign": 0.6687206096967732,
+   "present_malware": 0.936539601027059,
+   "median_items": 1.0,
+   "median_tokens": 1.0,
+   "worth": true
+  },
+  "error": {
+   "present_benign": 0.5865899140586995,
+   "present_malware": 0.5948252024491408,
+   "median_items": 1.0,
+   "median_tokens": 350.0,
+   "worth": false
+  },
+  "handled_exceptions": {
+   "present_benign": 0.3384141397762283,
+   "present_malware": 0.22753308315228127,
+   "median_items": 1.0,
+   "median_tokens": 74.0,
+   "worth": true
+  },
+  "file_access.open_flags": {
+   "present_benign": 0.25385114318144963,
+   "present_malware": 0.24576338139443019,
+   "median_items": 1.0,
+   "median_tokens": 4.0,
+   "worth": false
+  },
+  "file_access.access_flags": {
+   "present_benign": 0.2492703097129885,
+   "present_malware": 0.2423069326486273,
+   "median_items": 1.0,
+   "median_tokens": 6.0,
+   "worth": false
+  },
+  "file_access.size": {
+   "present_benign": 0.009688665477541755,
+   "present_malware": 0.2054118111791428,
+   "median_items": 1.0,
+   "median_tokens": 5.0,
+   "worth": true
+  },
+  "file_access.buffer": {
+   "present_benign": 0.009688665477541755,
+   "present_malware": 0.2054118111791428,
+   "median_items": 1.0,
+   "median_tokens": 5.0,
+   "worth": true
+  },
+  "dropped_files": {
+   "present_benign": 0.007175287822279877,
+   "present_malware": 0.15721904009480545,
+   "median_items": 2.0,
+   "median_tokens": 59.0,
+   "worth": true
+  },
+  "file_access.data": {
+   "present_benign": 0.003972758229284903,
+   "present_malware": 0.15800908552241755,
+   "median_items": 1.0,
+   "median_tokens": 77.0,
+   "worth": true
+  },
+  "process_events": {
+   "present_benign": 0.0017836873682503648,
+   "present_malware": 0.06924748173019948,
+   "median_items": 1.0,
+   "median_tokens": 17.0,
+   "worth": true
+  },
+  "dynamic_code_segments": {
+   "present_benign": 0.0009323820334035998,
+   "present_malware": 0.03618408058463362,
+   "median_items": 1.0,
+   "median_tokens": 16.0,
+   "worth": false
+  },
+  "network_events.traffic.proto": {
+   "present_benign": 0.00016215339711366953,
+   "present_malware": 0.005471064586213707,
+   "median_items": 1.0,
+   "median_tokens": 5.0,
+   "worth": false
+  },
+  "network_events.traffic.headers": {
+   "present_benign": 0.0,
+   "present_malware": 0.0048982816511949434,
+   "median_items": 1.0,
+   "median_tokens": 7.0,
+   "worth": false
+  },
+  "registry_access.value_name": {
+   "present_benign": 0.003161991243716556,
+   "present_malware": 0.0,
+   "median_items": 1.0,
+   "median_tokens": 5.0,
+   "worth": false
+  },
+  "registry_access.size": {
+   "present_benign": 0.003161991243716556,
+   "present_malware": 0.0,
+   "median_items": 1.0,
+   "median_tokens": 4.0,
+   "worth": false
+  },
+  "registry_access.buffer": {
+   "present_benign": 0.003161991243716556,
+   "present_malware": 0.0,
+   "median_items": 1.0,
+   "median_tokens": 6.0,
+   "worth": false
+  },
+  "network_events.traffic.method": {
+   "present_benign": 0.00016215339711366953,
+   "present_malware": 0.0005727829350187636,
+   "median_items": 1.0,
+   "median_tokens": 6.0,
+   "worth": false
+  },
+  "network_events.traffic.type": {
+   "present_benign": 0.00016215339711366953,
+   "present_malware": 0.0005727829350187636,
+   "median_items": 1.0,
+   "median_tokens": 5.0,
+   "worth": false
+  },
+  "network_events.dns": {
+   "present_benign": 4.0538349278417384e-05,
+   "present_malware": 0.00037527157811574163,
+   "median_items": 1.0,
+   "median_tokens": 16.0,
+   "worth": false
+  },
+  "network_events.traffic.data": {
+   "present_benign": 0.0,
+   "present_malware": 0.0002370136282836263,
+   "median_items": 2.0,
+   "median_tokens": 17.0,
+   "worth": false
+  },
+  "registry_access.handle": {
+   "present_benign": 4.0538349278417384e-05,
+   "present_malware": 0.0,
+   "median_items": 1.0,
+   "median_tokens": 5.0,
+   "worth": false
+  }
+ },
+ "q3_worth_adding": [
+  "ret_val",
+  "handled_exceptions",
+  "file_access.size",
+  "file_access.buffer",
+  "dropped_files",
+  "file_access.data",
+  "process_events"
+ ],
+ "calls_differ_from_reports_csv": 0,
+ "q4": {
+  "edges": 5938541,
+  "distinct_values": 27646,
+  "n_constants": 43,
+  "constant_edge_share": 0.7567761172314883,
+  "with|all": {
+   "median_linked_share": 0.05714285714285714,
+   "mean_linked_share": 0.11766211656775655,
+   "median_nontrivial": 2.0,
+   "median_largest": 4.0,
+   "median_chain": 1.0,
+   "n": 75298
+  },
+  "with|benign": {
+   "median_linked_share": 0.022598870056497175,
+   "mean_linked_share": 0.09735507132551408,
+   "median_nontrivial": 1.0,
+   "median_largest": 2.0,
+   "median_chain": 1.0,
+   "n": 24668
+  },
+  "with|malware": {
+   "median_linked_share": 0.06387225548902195,
+   "mean_linked_share": 0.1275561357665643,
+   "median_nontrivial": 2.0,
+   "median_largest": 6.0,
+   "median_chain": 1.0,
+   "n": 50630
+  },
+  "with|backdoor": {
+   "median_linked_share": 0.06387225548902195,
+   "mean_linked_share": 0.07475353443991516,
+   "median_nontrivial": 5.0,
+   "median_largest": 7.0,
+   "median_chain": 1.0,
+   "n": 11061
+  },
+  "with|coinminer": {
+   "median_linked_share": 0.17647058823529413,
+   "mean_linked_share": 0.2304753403692583,
+   "median_nontrivial": 13.0,
+   "median_largest": 8.0,
+   "median_chain": 2.0,
+   "n": 6891
+  },
+  "with|dropper": {
+   "median_linked_share": 0.05714285714285714,
+   "mean_linked_share": 0.13473700413298242,
+   "median_nontrivial": 1.0,
+   "median_largest": 4.0,
+   "median_chain": 1.0,
+   "n": 8243
+  },
+  "with|keylogger": {
+   "median_linked_share": 0.2631578947368421,
+   "mean_linked_share": 0.20321031794912375,
+   "median_nontrivial": 6.0,
+   "median_largest": 15.0,
+   "median_chain": 1.0,
+   "n": 4378
+  },
+  "with|ransomware": {
+   "median_linked_share": 0.0,
+   "mean_linked_share": 0.022535539516780202,
+   "median_nontrivial": 0.0,
+   "median_largest": 1.0,
+   "median_chain": 0.0,
+   "n": 9627
+  },
+  "with|rat": {
+   "median_linked_share": 0.13777777777777778,
+   "mean_linked_share": 0.15350003659568703,
+   "median_nontrivial": 5.0,
+   "median_largest": 12.0,
+   "median_chain": 1.0,
+   "n": 1697
+  },
+  "with|trojan": {
+   "median_linked_share": 0.1518987341772152,
+   "mean_linked_share": 0.1792490141825636,
+   "median_nontrivial": 2.0,
+   "median_largest": 6.0,
+   "median_chain": 1.0,
+   "n": 8733
+  },
+  "with|clean": {
+   "median_linked_share": 0.022598870056497175,
+   "mean_linked_share": 0.09802456266600841,
+   "median_nontrivial": 1.0,
+   "median_largest": 2.0,
+   "median_chain": 1.0,
+   "n": 24433
+  },
+  "with|windows_syswow64": {
+   "median_linked_share": 0.0,
+   "mean_linked_share": 0.027747914209351517,
+   "median_nontrivial": 0.0,
+   "median_largest": 1.0,
+   "median_chain": 0.0,
+   "n": 235
+  },
+  "without|all": {
+   "median_linked_share": 0.375,
+   "mean_linked_share": 0.3925737418486071,
+   "median_nontrivial": 8.0,
+   "median_largest": 28.0,
+   "median_chain": 2.0,
+   "n": 75298
+  },
+  "without|benign": {
+   "median_linked_share": 0.3145539906103286,
+   "mean_linked_share": 0.34169005416672976,
+   "median_nontrivial": 11.0,
+   "median_largest": 17.0,
+   "median_chain": 7.0,
+   "n": 24668
+  },
+  "without|malware": {
+   "median_linked_share": 0.44680851063829785,
+   "mean_linked_share": 0.41736534381851725,
+   "median_nontrivial": 7.0,
+   "median_largest": 35.0,
+   "median_chain": 1.0,
+   "n": 50630
+  },
+  "without|backdoor": {
+   "median_linked_share": 0.2754491017964072,
+   "mean_linked_share": 0.38007020472308906,
+   "median_nontrivial": 16.0,
+   "median_largest": 63.0,
+   "median_chain": 8.0,
+   "n": 11061
+  },
+  "without|coinminer": {
+   "median_linked_share": 0.4796747967479675,
+   "mean_linked_share": 0.5437397060373016,
+   "median_nontrivial": 15.0,
+   "median_largest": 47.0,
+   "median_chain": 8.0,
+   "n": 6891
+  },
+  "without|dropper": {
+   "median_linked_share": 0.45823389021479716,
+   "mean_linked_share": 0.43168065145260726,
+   "median_nontrivial": 2.0,
+   "median_largest": 6.0,
+   "median_chain": 1.0,
+   "n": 8243
+  },
+  "without|keylogger": {
+   "median_linked_share": 0.6773049645390071,
+   "mean_linked_share": 0.5770148975103494,
+   "median_nontrivial": 13.0,
+   "median_largest": 56.0,
+   "median_chain": 1.0,
+   "n": 4378
+  },
+  "without|ransomware": {
+   "median_linked_share": 0.4188034188034188,
+   "mean_linked_share": 0.2831069825213953,
+   "median_nontrivial": 7.0,
+   "median_largest": 30.0,
+   "median_chain": 1.0,
+   "n": 9627
+  },
+  "without|rat": {
+   "median_linked_share": 0.5555555555555556,
+   "mean_linked_share": 0.4828847139872126,
+   "median_nontrivial": 9.0,
+   "median_largest": 56.0,
+   "median_chain": 8.0,
+   "n": 1697
+  },
+  "without|trojan": {
+   "median_linked_share": 0.4444444444444444,
+   "mean_linked_share": 0.406607053382855,
+   "median_nontrivial": 6.0,
+   "median_largest": 8.0,
+   "median_chain": 1.0,
+   "n": 8733
+  },
+  "without|clean": {
+   "median_linked_share": 0.3145539906103286,
+   "mean_linked_share": 0.34465552358586315,
+   "median_nontrivial": 11.0,
+   "median_largest": 17.0,
+   "median_chain": 7.0,
+   "n": 24433
+  },
+  "without|windows_syswow64": {
+   "median_linked_share": 0.0,
+   "mean_linked_share": 0.0333695677084838,
+   "median_nontrivial": 0.0,
+   "median_largest": 1.0,
+   "median_chain": 0.0,
+   "n": 235
+  },
+  "sensitivity": [
+   [
+    "> 1% of reports",
+    169,
+    "0.4%",
+    "5.8%",
+    "0.0%"
+   ],
+   [
+    "> 5% of reports (pre-registered)",
+    43,
+    "6.4%",
+    "12.8%",
+    "2.3%"
+   ],
+   [
+    "> 20% of reports",
+    8,
+    "25.9%",
+    "27.2%",
+    "7.5%"
+   ],
+   [
+    "> 50% of reports",
+    1,
+    "30.4%",
+    "31.3%",
+    "21.6%"
+   ],
+   [
+    "no filter",
+    0,
+    "44.7%",
+    "41.7%",
+    "31.5%"
+   ]
+  ]
+ },
+ "padding": {
+  "malware|random|prepend": {
+   "without": {
+    "ins": 100000,
+    "to_orig": 756,
+    "any": 12581,
+    "merged_reports": 317,
+    "split_reports": 0,
+    "delta_comp": 9506,
+    "n": 2000
+   },
+   "with": {
+    "ins": 100000,
+    "to_orig": 79,
+    "any": 546,
+    "merged_reports": 5,
+    "split_reports": 0,
+    "delta_comp": 114,
+    "n": 2000
+   }
+  },
+  "malware|random|insert": {
+   "without": {
+    "ins": 100000,
+    "to_orig": 7381,
+    "any": 17128,
+    "merged_reports": 196,
+    "split_reports": 336,
+    "delta_comp": 2538,
+    "n": 2000
+   },
+   "with": {
+    "ins": 100000,
+    "to_orig": 198,
+    "any": 571,
+    "merged_reports": 2,
+    "split_reports": 4,
+    "delta_comp": 10,
+    "n": 2000
+   }
+  },
+  "malware|natural|prepend": {
+   "without": {
+    "ins": 100000,
+    "to_orig": 573,
+    "any": 33694,
+    "merged_reports": 236,
+    "split_reports": 0,
+    "delta_comp": 8289,
+    "n": 2000
+   },
+   "with": {
+    "ins": 100000,
+    "to_orig": 46,
+    "any": 9899,
+    "merged_reports": 9,
+    "split_reports": 0,
+    "delta_comp": 600,
+    "n": 2000
+   }
+  },
+  "malware|natural|insert": {
+   "without": {
+    "ins": 100000,
+    "to_orig": 4978,
+    "any": 35345,
+    "merged_reports": 101,
+    "split_reports": 182,
+    "delta_comp": 1723,
+    "n": 2000
+   },
+   "with": {
+    "ins": 100000,
+    "to_orig": 132,
+    "any": 9831,
+    "merged_reports": 2,
+    "split_reports": 5,
+    "delta_comp": 77,
+    "n": 2000
+   }
+  },
+  "benign|random|prepend": {
+   "without": {
+    "ins": 100000,
+    "to_orig": 944,
+    "any": 12530,
+    "merged_reports": 261,
+    "split_reports": 0,
+    "delta_comp": 499,
+    "n": 2000
+   },
+   "with": {
+    "ins": 100000,
+    "to_orig": 170,
+    "any": 536,
+    "merged_reports": 13,
+    "split_reports": 0,
+    "delta_comp": 131,
+    "n": 2000
+   }
+  },
+  "benign|random|insert": {
+   "without": {
+    "ins": 100000,
+    "to_orig": 9957,
+    "any": 18286,
+    "merged_reports": 141,
+    "split_reports": 518,
+    "delta_comp": -467,
+    "n": 2000
+   },
+   "with": {
+    "ins": 100000,
+    "to_orig": 270,
+    "any": 625,
+    "merged_reports": 8,
+    "split_reports": 17,
+    "delta_comp": 160,
+    "n": 2000
+   }
+  },
+  "benign|natural|prepend": {
+   "without": {
+    "ins": 100000,
+    "to_orig": 574,
+    "any": 31825,
+    "merged_reports": 125,
+    "split_reports": 0,
+    "delta_comp": 370,
+    "n": 2000
+   },
+   "with": {
+    "ins": 100000,
+    "to_orig": 149,
+    "any": 9473,
+    "merged_reports": 20,
+    "split_reports": 0,
+    "delta_comp": 158,
+    "n": 2000
+   }
+  },
+  "benign|natural|insert": {
+   "without": {
+    "ins": 100000,
+    "to_orig": 6005,
+    "any": 34236,
+    "merged_reports": 67,
+    "split_reports": 283,
+    "delta_comp": -172,
+    "n": 2000
+   },
+   "with": {
+    "ins": 100000,
+    "to_orig": 150,
+    "any": 8381,
+    "merged_reports": 12,
+    "split_reports": 6,
+    "delta_comp": 38,
+    "n": 2000
+   }
+  }
+ },
+ "padding_pass": true,
+ "q5": {
+  "with": {
+   "auc": 0.805013834650381,
+   "pauc@1e-2": 0.17449290454333186
+  },
+  "without": {
+   "auc": 0.8268006408178861,
+   "pauc@1e-2": 0.14557309689800169
+  },
+  "calls_only": {
+   "auc": 0.4789632360881963,
+   "pauc@1e-2": 0.010381856631760172
+  }
+ },
+ "verdicts": {
+  "timeline_GO": true,
+  "graph_part_i_median_linked_malware_with_filter": 0.06387225548902195,
+  "graph_part_i_pass": false,
+  "graph_part_ii_pass": true,
+  "dropped_fields_worth_adding": [
+   "ret_val",
+   "handled_exceptions",
+   "file_access.size",
+   "file_access.buffer",
+   "dropped_files",
+   "file_access.data",
+   "process_events"
+  ]
+ }
+}

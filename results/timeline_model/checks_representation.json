@@ -1,0 +1,16 @@
+{
+ "n": 500,
+ "seed": 21,
+ "r0_tokens": 0,
+ "names": 0,
+ "t1_vs_jobc": 0,
+ "t2_vs_t1": 0,
+ "examples": {
+  "r0_tokens": [],
+  "names": [],
+  "t1_vs_jobc": [],
+  "t2_vs_t1": []
+ },
+ "reports_with_attached_events": 175,
+ "attached_events": 537
+}

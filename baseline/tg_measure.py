@@ -90,10 +90,11 @@ def groups_cached(name):
 
 
 def n_tokens(text):
+    """(number of tokens of the text, truncated at MAX_TEXT characters?)"""
     if "tok" not in _G:
-        return 0
+        return 0, False
     tk = _G["tok"]
-    return len(tk.tokenizer.encode_as_ids([tk.clear_json_event(text[:MAX_TEXT])])[0])
+    return len(tk.tokenizer.encode_as_ids([tk.clear_json_event(text[:MAX_TEXT])])[0]), len(text) > MAX_TEXT
 
 
 def process(job):
@@ -256,7 +257,10 @@ def process(job):
                                     fields[f"network_events.traffic.{sk}"].append(val)
                 elif nonempty(v):
                     fields[f"network_events.{k}"].extend(v if isinstance(v, list) else [v])
-    q3 = {f: (len(v), n_tokens(str({f: v}))) for f, v in fields.items()}
+    q3 = {}
+    for f, v in fields.items():
+        nt, tr = n_tokens(str({f: v}))
+        q3[f] = (len(v), nt, int(tr))
     return {"row": row, "cls": cls, "fam": fam, "n_calls": n_calls, "n_eps": len(eps), "ep_types": ep_types, "A": dict(A), "FN": dict(FN), "EX": EX, "G2": dict(G2), "EV": dict(EV), "AG": AG, "AG_by": dict(AG_by),
             "UNM": dict(UNM), "MIS": MIS, "PE": dict(PE), "q3": q3, "e_total": e_total, "e_matched": e_matched, "graphs": ep_graphs, "names": names_tab, "vals": vals_tab}
 

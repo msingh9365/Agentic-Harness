@@ -1,0 +1,25 @@
+{
+ "model": "x_an",
+ "pooling": "attn",
+ "unedited_vs_stored_april_logits_max_abs_diff": {
+  "seed0": 0.0,
+  "seed1": 0.0,
+  "seed2": 0.0,
+  "seed3": 0.0,
+  "seed4": 0.0,
+  "seed5": 0.0,
+  "seed6": 0.0,
+  "seed7": 0.0,
+  "seed8": 0.0,
+  "seed9": 0.0
+ },
+ "sets": [
+  "unedited",
+  "random_20_prepend",
+  "random_50_prepend",
+  "random_100_prepend",
+  "random_200_insert",
+  "lgbm_50_prepend"
+ ],
+ "n_test": 17402
+}

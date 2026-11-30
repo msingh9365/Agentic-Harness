@@ -1,0 +1,129 @@
+{
+ "tag": "abl_nat",
+ "pe_mode": "paper",
+ "pooling": "attn",
+ "aug_dir": null,
+ "pad_store": true,
+ "pad_mode": "replace",
+ "pad_labels": "all",
+ "pad_stream": 7000,
+ "edited_rows_per_epoch": {
+  "1": 37651,
+  "2": 37712,
+  "3": 37860
+ },
+ "reports_per_epoch": {
+  "1": 75298,
+  "2": 75298,
+  "3": 75298
+ },
+ "pos_offset": 0,
+ "recipe": {
+  "lr": 0.001,
+  "clip": 0.5,
+  "dropout": 0.3,
+  "batch": 96,
+  "wd": 0.01,
+  "tok": "bpe50k"
+ },
+ "pad_prob": 0.5,
+ "pad_kind": "natural",
+ "seed": 1,
+ "epochs": 3,
+ "batches_per_epoch": 785,
+ "n_train": 75298,
+ "n_val": 8718,
+ "n_val_benign": 3161,
+ "tokenizer": "bpe50k_fix",
+ "split_hash_asserted": true,
+ "env": {
+  "python": "3.13.16",
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "cpus": 4,
+  "torch": "2.11.0+cu130",
+  "cuda_available": true,
+  "gpu": "Tesla T4",
+  "gpu_count": 1,
+  "gpu_mem_gb": 14.6,
+  "numpy": "2.1.3",
+  "sklearn": "1.6.1",
+  "sentencepiece": "0.2.2",
+  "lightning": "2.6.6",
+  "torchmetrics": "1.9.0",
+  "pandas": "2.3.3"
+ },
+ "nebula": {
+  "nebula_root": "/tmp/nebula",
+  "nebula_commit": "1343ae170ef32b01a75d2dd5fb906b5541f073df",
+  "commit_is_pinned": true,
+  "patches_applied": true
+ },
+ "study": null,
+ "train_seconds": 208.2,
+ "per_epoch": [
+  {
+   "epoch": 1,
+   "batches": 785,
+   "seconds": 65.5,
+   "val_loss": 0.06942974405974583,
+   "val": {
+    "auc": 0.9985576417009148,
+    "f1@0.5": 0.9858953758257454,
+    "acc@0.5": 0.9818765771966047,
+    "pauc@0.01": 0.9555449528076827,
+    "pauc@0.001": 0.8617109946858296,
+    "tpr@0.0001": 0.8598164477235919,
+    "tpr@0.0003": 0.8598164477235919,
+    "tpr@0.001": 0.8668346229980205,
+    "tpr@0.003": 0.9674284685981644,
+    "tpr@0.01": 0.9814648191470218,
+    "tpr@0.03": 0.9884829944214504,
+    "tpr@0.1": 0.9974806550296923
+   },
+   "val_n_tied_at_top": 61
+  },
+  {
+   "epoch": 2,
+   "batches": 1570,
+   "seconds": 128.3,
+   "val_loss": 0.036832591498815945,
+   "val": {
+    "auc": 0.999787483283451,
+    "f1@0.5": 0.9933774834437086,
+    "acc@0.5": 0.9915118146363845,
+    "pauc@0.01": 0.9828840641894987,
+    "pauc@0.001": 0.9129413776650909,
+    "tpr@0.0001": 0.9040849379161418,
+    "tpr@0.0003": 0.9040849379161418,
+    "tpr@0.001": 0.9224401655569552,
+    "tpr@0.003": 0.9865035090876372,
+    "tpr@0.01": 0.9958610761202088,
+    "tpr@0.03": 0.9992801871513407,
+    "tpr@0.1": 1.0
+   },
+   "val_n_tied_at_top": 61
+  },
+  {
+   "epoch": 3,
+   "batches": 2355,
+   "seconds": 191.5,
+   "val_loss": 0.013820014049115027,
+   "val": {
+    "auc": 0.9999349868496388,
+    "f1@0.5": 0.9970374360355507,
+    "acc@0.5": 0.996214728148658,
+    "pauc@0.01": 0.9939471732287914,
+    "pauc@0.001": 0.9678113836527147,
+    "tpr@0.0001": 0.8882490552456361,
+    "tpr@0.0003": 0.8882490552456361,
+    "tpr@0.001": 0.9904624797552636,
+    "tpr@0.003": 0.9944214504228901,
+    "tpr@0.01": 0.9996400935756703,
+    "tpr@0.03": 0.9998200467878352,
+    "tpr@0.1": 1.0
+   },
+   "val_n_tied_at_top": 6
+  }
+ ],
+ "april": "logits of the last epoch stored in seed<k>_epoch<e>_test_logits.npy; not evaluated by this script"
+}

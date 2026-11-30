@@ -1,0 +1,8 @@
+{
+ "n_reports": 100,
+ "max_abs_diff_attention_q0_vs_mean": 0.0,
+ "same_seed_same_initial_weights": true,
+ "mean_model_trainable_parameters_without_att_query": true,
+ "max_abs_diff_with_own_init": 0.0,
+ "pass": true
+}

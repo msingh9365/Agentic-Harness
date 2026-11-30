@@ -145,7 +145,7 @@ def run(a):
                 _, rob[k_] = inmem_pad.val_robust_set(store, y_all, val, pool_rows, k=k_)
                 print(f"[{a.tag} seed {a.seed}] validation robustness set: {len(rob[k_]):,} malware reports, {k_} TRAIN-pool calls prepended", flush=True)
         for ep in range(1, a.epochs + 1):
-            rows, tok = inmem_pad.epoch_edits(store, y_all, trn, a.seed, ep, pool_rows, stream=a.pad_stream, labels=a.pad_labels, p_pad=getattr(a, "pad_prob", 0.5))
+            rows, tok = inmem_pad.epoch_edits(store, y_all, trn, a.seed, ep, pool_rows, stream=a.pad_stream, labels=a.pad_labels, p_pad=getattr(a, "pad_prob", 0.5), kind=getattr(a, "pad_kind", "call"))
             if a.pad_mode == "replace":
                 pos = np.array([where[int(r)] for r in rows], dtype=np.int64)
                 xe, ye = xt.copy(), yt
@@ -190,7 +190,7 @@ def run(a):
                      "train_loss_every": 10, "train_loss_step": steps.tolist(), "train_loss_mean_last_10": [float(bl[g - 10:g].mean()) for g in steps],
                      "per_epoch": ll["epochs"], "train_subset": {"numpy_seed": 11, "n": int(len(sub_idx)), "positions_checksum": int(sub_idx.sum()), "tokens": "unedited", "mode": "eval (no dropout)"},
                      "note": "April logits and weights are not produced in this mode"}, os.path.join(a.out, "loss_curves", a.tag, f"seed{a.seed}.json"))
-    C.dump_json({"tag": a.tag, "pe_mode": a.pe_mode, "pooling": a.pooling, "aug_dir": a.aug_dir, "pad_store": bool(a.pad_store), "pad_mode": a.pad_mode, "pad_labels": a.pad_labels, "pad_stream": a.pad_stream, "edited_rows_per_epoch": edited, "reports_per_epoch": epoch_sizes, "pos_offset": 0, "recipe": recipe, "pad_prob": getattr(a, "pad_prob", 0.5), "seed": a.seed, "epochs": a.epochs, "batches_per_epoch": bpe, "n_train": int(len(xt)),
+    C.dump_json({"tag": a.tag, "pe_mode": a.pe_mode, "pooling": a.pooling, "aug_dir": a.aug_dir, "pad_store": bool(a.pad_store), "pad_mode": a.pad_mode, "pad_labels": a.pad_labels, "pad_stream": a.pad_stream, "edited_rows_per_epoch": edited, "reports_per_epoch": epoch_sizes, "pos_offset": 0, "recipe": recipe, "pad_prob": getattr(a, "pad_prob", 0.5), "pad_kind": getattr(a, "pad_kind", "call"), "seed": a.seed, "epochs": a.epochs, "batches_per_epoch": bpe, "n_train": int(len(xt)),
                  "n_val": int(len(xv)), "n_val_benign": int((yv == 0).sum()), "tokenizer": a.variant, "split_hash_asserted": True, "env": C.env_info(), "nebula": nb,
                  "study": ({"fold": a.study_fold, "split_hash": study["info"]["split_hash"], "pool_fold": study["info"]["pool_fold"], "eval_pool_n": int(len(study["eval_pool"])), "k": a.study_k} if study is not None else None),
                  "train_seconds": round(time.time() - t0, 1), "per_epoch": log, "april": "logits of the last epoch stored in seed<k>_epoch<e>_test_logits.npy; not evaluated by this script"},
@@ -265,7 +265,8 @@ def main():
     ap.add_argument("--epochs", type=int, default=2)
     ap.add_argument("--pe-mode", default="paper", choices=["paper", "released"])
     ap.add_argument("--tag", default="v2_pe")
-    ap.add_argument("--pooling", default="flatten", choices=["flatten", "attn"], help="flatten = the released pooling, attn = attention pooling (baseline/pe.py)")
+    ap.add_argument("--pooling", default="flatten", choices=["flatten", "attn", "mean"], help="flatten = the released pooling, attn = attention pooling, mean = plain average of the real-token vectors (ablation; baseline/pe.py)")
+    ap.add_argument("--pad-kind", default="call", choices=["call", "natural"], help="call = the padding of M3 (single calls drawn one by one); natural = contiguous runs of benign calls (ablation B, baseline/make_pad.py plan_train_row_natural)")
     ap.add_argument("--pad-store", default=None, help="call-token store of the ORIGINAL reports (baseline/callstore.py all.npz): padding is built in memory per epoch (nothing edited is written)")
     ap.add_argument("--pad-mode", default="replace", choices=["replace", "keep"], help="replace: the padded report replaces the original (REPORT 5.10); keep: a padded copy is added to all clean reports")
     ap.add_argument("--pad-labels", default="all", choices=["all", "malware"], help="which training reports can be padded")

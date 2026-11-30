@@ -60,5 +60,7 @@ Outputs in `results/timeline_graph/`: `NOTES.md` (this file), `STATUS.md`, `q1_a
 - The padding check draws call lists from other benign reports; their handles and addresses come from other runs of the emulator. The result says how often an inserted call links to an original call by value coincidence, for the padding rules used so far; an adaptive attacker who copies handles from the report is not tested.
 - One dataset, one sandbox (Speakeasy), January only; the "malware" class pools eight families.
 
-## Deviations
-(none so far)
+## Deviations (every one; each written before any result of the part it concerns was read)
+
+1. **Class definition corrected.** Section 2 says benign = `clean` and malware = the other eight families. That is wrong: in the dataset's labels (`results/hier/data/meta.csv`, January rows) `windows_syswow64` (235 reports) has label 0, i.e. it is **benign**. The classes are defined by that label: **benign = `clean` (24,433) + `windows_syswow64` (235) = 24,668 reports; malware = 7 families (backdoor 11,061; coinminer 6,891; dropper 8,243; keylogger 4,378; ransomware 9,627; rat 1,697; trojan 8,733) = 50,630 reports.** Per-family tables show `clean` and `windows_syswow64` as two benign families next to the seven malware families. Found when the table code crashed on a malware family that does not exist; no table or statistic had been written or read at that point (the full pass of `tg_measure.py` had finished and stored per-report records only).
+2. The timing of the first 1,000 files (13 ms per report, projected 1.1 CPU-h, which decided the full pass) was dominated by process and tokenizer start-up; the full pass itself took 1.0 minute of wall time for all 75,298 reports. The decision (all of January) is unchanged.

@@ -1,0 +1,5 @@
+{
+ "m3_unedited_vs_stored_april_logits_max_abs_diff": 7.62939453125e-06,
+ "r1_unedited_vs_stored_april_logits_max_abs_diff": 5.7220458984375e-06,
+ "r1d_unedited_vs_stored_april_logits_max_abs_diff": 5.7220458984375e-06
+}

@@ -108,6 +108,8 @@ def process(job):
     EV = collections.defaultdict(lambda: np.zeros(2, dtype=np.int64))                 # Q2 per event type (list, event): [events, matched]
     AG = np.zeros(3, dtype=np.int64)                                                  # Q2 agreement: [pairs with a locator, strict, lenient]
     AG_by = collections.defaultdict(lambda: np.zeros(3, dtype=np.int64))              # per event kind
+    AGc = np.zeros(3, dtype=np.int64)                                                 # post-hoc control: the same event against a DIFFERENT call of the family (the next one, cyclically)
+    AGc_by = collections.defaultdict(lambda: np.zeros(3, dtype=np.int64))
     UNM = collections.Counter()
     MIS = []
     PE = collections.Counter()                                                        # process_events event values (events)
@@ -232,6 +234,17 @@ def process(job):
                                 st, ln = st or s_, ln or l_
                         AG += (1, int(st), int(ln))
                         AG_by[T.GROUP_KIND[g]] += (1, int(st), int(ln))
+                    if texts and n_c >= 2:                                                    # control (post hoc): only for pairs whose own call has a locator, as the main figure
+                        c2 = apis[calls_l[(i + 1) % n_c]]
+                        locs2 = [a_ for a_ in (c2.get("args") or []) if T.is_locator(a_)]
+                        if locs and locs2:
+                            st2 = ln2 = False
+                            for a_ in locs2:
+                                for t in texts:
+                                    s_, l_ = T.agree(a_, t)
+                                    st2, ln2 = st2 or s_, ln2 or l_
+                            AGc += (1, int(st2), int(ln2))
+                            AGc_by[T.GROUP_KIND[g]] += (1, int(st2), int(ln2))
             if n_e != n_c and len(MIS) < 2:
                 MIS.append((g, row, ei, n_e, n_c, str(ev_l[0][2])[:160] if ev_l else ""))
         # ---------------- dropped fields
@@ -261,7 +274,7 @@ def process(job):
     for f, v in fields.items():
         nt, tr = n_tokens(str({f: v}))
         q3[f] = (len(v), nt, int(tr))
-    return {"row": row, "cls": cls, "fam": fam, "n_calls": n_calls, "n_eps": len(eps), "ep_types": ep_types, "A": dict(A), "FN": dict(FN), "EX": EX, "G2": dict(G2), "EV": dict(EV), "AG": AG, "AG_by": dict(AG_by),
+    return {"row": row, "cls": cls, "fam": fam, "n_calls": n_calls, "n_eps": len(eps), "ep_types": ep_types, "A": dict(A), "FN": dict(FN), "EX": EX, "G2": dict(G2), "EV": dict(EV), "AG": AG, "AG_by": dict(AG_by), "AGc": AGc, "AGc_by": dict(AGc_by),
             "UNM": dict(UNM), "MIS": MIS, "PE": dict(PE), "q3": q3, "e_total": e_total, "e_matched": e_matched, "graphs": ep_graphs, "names": names_tab, "vals": vals_tab}
 
 

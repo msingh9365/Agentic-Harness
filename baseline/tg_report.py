@@ -197,6 +197,15 @@ def phase_a(P, out):
     rows = [["all", f"{int(AG[0]):,}", pct(AG[1], AG[0]), pct(AG[2], AG[0])]] + [[k, f"{int(v[0]):,}", pct(v[1], v[0]), pct(v[2], v[0])] for k, v in AGb.items()]
     L += ["## Agreement of the matched event text with the call arguments", "", "Pairs whose call has a locator among its arguments; strict = equal after normalisation, lenient = equal or one contains the other (shorter >= 4 characters).", "",
           md(rows, ["event kind", "pairs with a locator", "strict agreement", "lenient agreement"]), ""]
+    AGc = sum((r["AGc"] for r in recs), np.zeros(3, dtype=np.int64))
+    AGcb = collections.defaultdict(lambda: np.zeros(3, dtype=np.int64))
+    for r in recs:
+        for k, v in r["AGc_by"].items():
+            AGcb[k] += v
+    rows = [["all", f"{int(AGc[0]):,}", pct(AGc[1], AGc[0]), pct(AGc[2], AGc[0])]] + [[k, f"{int(v[0]):,}", pct(v[1], v[0]), pct(v[2], v[0])] for k, v in AGcb.items()]
+    L += ["## Post hoc control: the same events against a DIFFERENT call of the same family (the next call of the family in the entry point; pairs where both calls have a locator)", "",
+          "If the agreement above were only an artefact of the shared prefix of paths and keys, this table would show similar values. Not used in any GO test.", "", md(rows, ["event kind", "pairs", "strict agreement", "lenient agreement"]), ""]
+    R["q2"]["control"] = {"pairs": int(AGc[0]), "strict": int(AGc[1]) / max(1, int(AGc[0])), "lenient": int(AGc[2]) / max(1, int(AGc[0]))}
     time_go = (e_mat / e_tot >= 0.90) and (AG[2] / max(1, AG[0]) >= 0.95)
     R["q2"].update({"share_matched": e_mat / e_tot if e_tot else None, "share_matched_mapped_only": e_mat / max(1, e_tot - unm_n), "agree_pairs": int(AG[0]), "agree_strict": int(AG[1]) / max(1, int(AG[0])),
                     "agree_lenient": int(AG[2]) / max(1, int(AG[0])), "GO": bool(time_go)})
@@ -306,6 +315,32 @@ def phase_q4(P, out, R):
         L += [f"## The 20 most frequent linked API-name pairs A -> B, {'constant edges removed' if mode == 'with' else 'no filter'}", ""]
         for cl, t in (("benign", tb), ("malware", tm)):
             L += [f"**{cl}** ({t:,} edges)", "", md([[f"{names_of(a)} -> {names_of(b)}", f"{c:,}", f"{100 * c / t:.1f}%"] for (a, b), c in pc[cl].most_common(20)], ["pair", "edges", "share of the class's edges"]), ""]
+    # ---- post hoc (NOTES.md deviation 4): threshold sensitivity and what the top values are
+    sens = []
+    for thr in (0.01, 0.05, 0.20, 0.50, None):
+        cset = np.array(sorted(h for h, c in cnt_reports.items() if c > thr * N), dtype=np.int64) if thr is not None else None
+        sh_m = np.array([report_graph(r, cset)["share"] for r in recs if r["cls"] == "malware"])
+        sh_b = np.array([report_graph(r, cset)["share"] for r in recs if r["cls"] == "benign"])
+        sens.append([("no filter" if thr is None else f"> {thr:.0%} of reports" + (" (pre-registered)" if thr == 0.05 else "")), 0 if cset is None else len(cset), f"{100 * np.median(sh_m):.1f}%", f"{100 * np.mean(sh_m):.1f}%", f"{100 * np.median(sh_b):.1f}%"])
+    R["q4"]["sensitivity"] = sens
+    top10 = [h for h, _ in cnt_edges.most_common(10)]
+    prod, cons = {h: collections.Counter() for h in top10}, {h: collections.Counter() for h in top10}
+    for r in recs:
+        for n, arr in r["graphs"]:
+            if arr is None:
+                continue
+            for h in top10:
+                m = arr[:, 4] == h
+                if m.any():
+                    for x in arr[m, 2]:
+                        prod[h][int(x)] += 1
+                    for x in arr[m, 3]:
+                        cons[h][int(x)] += 1
+    L += ["## Post hoc: the constant-filter threshold and what the top values are (not used in the GO test)", "",
+          "Median share of linked calls per report for other thresholds of the 'global constant' rule (same edges, same nearest-producer rule):", "",
+          md(sens, ["rule", "values removed", "malware: median linked calls", "malware: mean", "benign: median linked calls"]), "",
+          "The 10 most frequent link values, the three functions that produce them (A) and the three that use them (B):", "",
+          md([[f"`{vals[h]}`", ", ".join(f"{names[a]} ({c:,})" for a, c in prod[h].most_common(3)), ", ".join(f"{names[b]} ({c:,})" for b, c in cons[h].most_common(3))] for h in top10], ["value", "produced by", "used by"]), ""]
     open(os.path.join(out, "q4_graph.md"), "w").write("\n".join(L) + "\n")
     R["_const"] = const
     R["_const_arr"] = const_arr

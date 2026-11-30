@@ -177,3 +177,29 @@ The 30 values together create 78.5% of all edges.
 | charnextw -> charnextw | 56,127 | 1.3% |
 | getthreadlocale -> getlocaleinfoa | 52,739 | 1.2% |
 
+
+## Padding check
+
+50 calls inserted in memory into 2,000 malware and 2,000 benign January reports (numpy seed 12, reports with >= 1 call), the merged call list of the report as Nebula sees it; random or natural-order padding, prepend or insert; calls from the raw call lists of the 21,507 benign reports with >= 1 call of the fold-9 training part. Graph rebuilt with the same rules on the merged list (nearest earlier producer). 'Linked to original' = share of the inserted calls that have an edge to an original call; 'any edge' also counts edges to other inserted calls. 'Original components change' = original components before minus the number of distinct components that hold original calls after (positive = components of the original report are merged by inserted calls; negative = split, which happens when an inserted call re-produces a value and takes over the 'nearest producer' role).
+
+| class | padding | constant filter | inserted calls linked to an ORIGINAL call | inserted calls with ANY edge | original components: mean change | reports with components merged | reports with components split |
+|---|---|---|---|---|---|---|---|
+| benign | random prepend | with | 0.17% | 0.54% | +0.07 | 0.7% | 0.0% |
+| benign | random prepend | without | 0.94% | 12.53% | +0.25 | 13.1% | 0.0% |
+| benign | random insert | with | 0.27% | 0.62% | +0.08 | 0.4% | 0.8% |
+| benign | random insert | without | 9.96% | 18.29% | -0.23 | 7.0% | 25.9% |
+| benign | natural prepend | with | 0.15% | 9.47% | +0.08 | 1.0% | 0.0% |
+| benign | natural prepend | without | 0.57% | 31.82% | +0.18 | 6.2% | 0.0% |
+| benign | natural insert | with | 0.15% | 8.38% | +0.02 | 0.6% | 0.3% |
+| benign | natural insert | without | 6.00% | 34.24% | -0.09 | 3.4% | 14.2% |
+| malware | random prepend | with | 0.08% | 0.55% | +0.06 | 0.2% | 0.0% |
+| malware | random prepend | without | 0.76% | 12.58% | +4.75 | 15.8% | 0.0% |
+| malware | random insert | with | 0.20% | 0.57% | +0.01 | 0.1% | 0.2% |
+| malware | random insert | without | 7.38% | 17.13% | +1.27 | 9.8% | 16.8% |
+| malware | natural prepend | with | 0.05% | 9.90% | +0.30 | 0.5% | 0.0% |
+| malware | natural prepend | without | 0.57% | 33.69% | +4.14 | 11.8% | 0.0% |
+| malware | natural insert | with | 0.13% | 9.83% | +0.04 | 0.1% | 0.2% |
+| malware | natural insert | without | 4.98% | 35.34% | +0.86 | 5.0% | 9.1% |
+
+**Graph part (ii) of the GO test (<= 10% of inserted calls linked to an original call, constant filter, all eight cells): pass.**
+

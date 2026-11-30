@@ -81,4 +81,5 @@ For T1, T2 (as chosen) and the stored M3 (10 seeds each):
 - T cells take tokens of the 512-token window (events attached to calls make each call longer), so fewer calls fit; the model sees fewer calls than M3.
 
 ## Deviations
-(none so far)
+1. The Kaggle dataset slugs are `tm-repr-t1` and `tm-repr-t2` (not `tm-t1`, `tm-t2` as planned): Kaggle needs at least 6 characters. No effect on any number.
+2. Nothing else. The selection grid, folds, seeds, reference and eligibility rule were run as written in section 4. The result of the rule (no eligible cell) was not softened: the guard was not changed after seeing the tables, and the final step was not run (section 4: "If none is eligible for a representation, report it and do not run its final step"). Sections 5 to 7 (final training, April evaluation, field attacks, order tests, contrasts) are therefore **not carried out**, and no April number exists for any choice.

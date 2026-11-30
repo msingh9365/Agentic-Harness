@@ -16,7 +16,8 @@ Per entry point and event group, the n-th event is matched to the n-th call of t
 | ransomware | 9,627 | 1,078 | 94.2% | 346 | 98.3% |
 | rat | 1,697 | 444 | 100.0% | 120 | 100.0% |
 | trojan | 8,733 | 9,715 | 99.3% | 3,261 | 98.3% |
-| windows_syswow64 | 0 | 0 | n/a | 0 | n/a |
+| clean | 24,433 | 14,172 | 97.7% | 7,918 | 98.2% |
+| windows_syswow64 | 235 | 4 | 100.0% | 3 | 100.0% |
 
 Events of unmapped types: 101 of 86,779 (0.1%); events matched among the MAPPED types only: 96.0%.
 

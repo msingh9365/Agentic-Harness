@@ -348,6 +348,21 @@ def prep(c):
     return rv, args
 
 
+def natural_draws(rng, k, pool_n_apis):
+    """The natural-order padding rule of branch gpu-ablations (baseline/make_pad.py natural_draws, written for the ablations job; `nebula-baseline` does not have it, so it is repeated here with the same logic): one pool report uniformly, then a
+    contiguous run of k calls of it (start uniform over the n - k + 1 valid starts); if the report has fewer than k calls take all of them and draw the rest from further pool reports (again contiguous runs)."""
+    draws = []
+    while len(draws) < k:
+        r = int(rng.integers(len(pool_n_apis)))
+        n, need = int(pool_n_apis[r]), k - len(draws)
+        if n <= need:
+            draws += [(r, j) for j in range(n)]
+        else:
+            st = int(rng.integers(0, n - need + 1))
+            draws += [(r, st + j) for j in range(need)]
+    return draws
+
+
 def padding_plan(rng, kind, mode, k, n, pool_n):
     if kind == "random":
         draws = []
@@ -356,8 +371,7 @@ def padding_plan(rng, kind, mode, k, n, pool_n):
             draws.append((r, int(rng.integers(pool_n[r]))))
         gaps = np.sort(rng.integers(0, n + 1, k)) if mode == "insert" else None
     else:
-        from baseline import make_pad
-        draws = make_pad.natural_draws(rng, k, pool_n)
+        draws = natural_draws(rng, k, pool_n)
         gaps = np.full(k, int(rng.integers(0, n + 1))) if mode == "insert" else None
     return draws, gaps
 

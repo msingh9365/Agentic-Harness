@@ -10,7 +10,7 @@ Calls of the file / registry / network / process families (`baseline/tg_families
 | benign | 25,102 | 57.0% | 59.4% | 40.6% | 0.0% |
 | malware | 73,481 | 37.3% | 83.3% | 16.7% | 0.0% |
 
-By malware family (file):
+By family (file; the first seven are malware, clean and windows_syswow64 are benign):
 
 | family | calls | locator | readable (locator + text) | hex / numeric only | no arguments |
 |---|---|---|---|---|---|
@@ -21,6 +21,7 @@ By malware family (file):
 | ransomware | 612 | 54.9% | 55.1% | 44.9% | 0.0% |
 | rat | 98 | 62.2% | 72.4% | 27.6% | 0.0% |
 | trojan | 18,198 | 7.9% | 95.7% | 4.3% | 0.0% |
+| clean | 25,102 | 57.0% | 59.4% | 40.6% | 0.0% |
 
 By API family (file):
 
@@ -41,7 +42,7 @@ By API family (file):
 | benign | 7,403 | 96.3% | 97.1% | 2.9% | 0.0% |
 | malware | 21,668 | 98.0% | 98.0% | 2.0% | 0.0% |
 
-By malware family (registry):
+By family (registry; the first seven are malware, clean and windows_syswow64 are benign):
 
 | family | calls | locator | readable (locator + text) | hex / numeric only | no arguments |
 |---|---|---|---|---|---|
@@ -52,6 +53,8 @@ By malware family (registry):
 | ransomware | 263 | 97.0% | 97.0% | 3.0% | 0.0% |
 | rat | 596 | 100.0% | 100.0% | 0.0% | 0.0% |
 | trojan | 3,000 | 99.5% | 99.5% | 0.5% | 0.0% |
+| clean | 7,398 | 96.3% | 97.1% | 2.9% | 0.0% |
+| windows_syswow64 | 5 | 100.0% | 100.0% | 0.0% | 0.0% |
 
 By API family (registry):
 
@@ -70,7 +73,7 @@ By API family (registry):
 | benign | 47 | 0.0% | 2.1% | 97.9% | 0.0% |
 | malware | 3,116 | 7.3% | 9.5% | 90.5% | 0.0% |
 
-By malware family (network):
+By family (network; the first seven are malware, clean and windows_syswow64 are benign):
 
 | family | calls | locator | readable (locator + text) | hex / numeric only | no arguments |
 |---|---|---|---|---|---|
@@ -79,6 +82,7 @@ By malware family (network):
 | keylogger | 7 | 42.9% | 42.9% | 57.1% | 0.0% |
 | ransomware | 248 | 79.4% | 99.6% | 0.4% | 0.0% |
 | trojan | 58 | 43.1% | 72.4% | 27.6% | 0.0% |
+| clean | 47 | 0.0% | 2.1% | 97.9% | 0.0% |
 
 By API family (network):
 
@@ -96,7 +100,7 @@ By API family (network):
 | benign | 50 | 84.0% | 88.0% | 12.0% | 0.0% |
 | malware | 4,445 | 100.0% | 100.0% | 0.0% | 0.0% |
 
-By malware family (process):
+By family (process; the first seven are malware, clean and windows_syswow64 are benign):
 
 | family | calls | locator | readable (locator + text) | hex / numeric only | no arguments |
 |---|---|---|---|---|---|
@@ -107,6 +111,7 @@ By malware family (process):
 | ransomware | 15 | 100.0% | 100.0% | 0.0% | 0.0% |
 | rat | 1 | 100.0% | 100.0% | 0.0% | 0.0% |
 | trojan | 584 | 100.0% | 100.0% | 0.0% | 0.0% |
+| clean | 50 | 84.0% | 88.0% | 12.0% | 0.0% |
 
 By API family (process):
 

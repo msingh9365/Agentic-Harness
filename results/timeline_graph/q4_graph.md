@@ -205,6 +205,16 @@ The 10 most frequent link values, the three functions that produce them (A) and 
 | `0x10c` | multibytetowidechar (77,973), lcmapstringex (31,533), lcmapstringw (20,610) | multibytetowidechar (51,993), lcmapstringex (31,460), widechartomultibyte (25,976) |
 
 
+Post hoc: edges between the functions of the process-injection chain of the motivating example (edge A -> B between the two functions, anywhere in the report; not used in the GO test):
+
+| graph | class | openprocess -> virtualallocex | openprocess -> writeprocessmemory | openprocess -> createremotethread | virtualallocex -> writeprocessmemory | virtualallocex -> createremotethread | writeprocessmemory -> createremotethread |
+|---|---|---|---|---|---|---|---|
+| with filter | benign | 0 edges in 0 reports | 0 edges in 0 reports | 0 edges in 0 reports | 0 edges in 0 reports | 0 edges in 0 reports | 0 edges in 0 reports |
+| with filter | malware | 0 edges in 0 reports | 0 edges in 0 reports | 0 edges in 0 reports | 0 edges in 0 reports | 0 edges in 0 reports | 0 edges in 0 reports |
+| no filter | benign | 0 edges in 0 reports | 0 edges in 0 reports | 0 edges in 0 reports | 0 edges in 0 reports | 0 edges in 0 reports | 0 edges in 0 reports |
+| no filter | malware | 0 edges in 0 reports | 0 edges in 0 reports | 0 edges in 0 reports | 0 edges in 0 reports | 0 edges in 0 reports | 0 edges in 0 reports |
+
+
 ## Padding check
 
 50 calls inserted in memory into 2,000 malware and 2,000 benign January reports (numpy seed 12, reports with >= 1 call), the merged call list of the report as Nebula sees it; random or natural-order padding, prepend or insert; calls from the raw call lists of the 21,507 benign reports with >= 1 call of the fold-9 training part. Graph rebuilt with the same rules on the merged list (nearest earlier producer). 'Linked to original' = share of the inserted calls that have an edge to an original call; 'any edge' also counts edges to other inserted calls. 'Original components change' = original components before minus the number of distinct components that hold original calls after (positive = components of the original report are merged by inserted calls; negative = split, which happens when an inserted call re-produces a value and takes over the 'nearest producer' role).

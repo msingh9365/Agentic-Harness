@@ -1,0 +1,48 @@
+{
+ "R0": {
+  "median_tokens_per_call": 5.0,
+  "mean_tokens_per_call": 5.380403264191592,
+  "calls_total": 15967200,
+  "head_tokens_median": 1.0,
+  "head_tokens_mean": 8.270219660548753,
+  "head_share_of_window_mean": 0.01603034256387952,
+  "head_share_of_window_median": 0.001953125,
+  "reports_head_ge_512": 0.0001726473478711254,
+  "median_calls_in_window": 83.0,
+  "mean_calls_in_window": 66.36702170044357
+ },
+ "T1": {
+  "median_tokens_per_call": 5.0,
+  "mean_tokens_per_call": 5.43090704694624,
+  "calls_total": 15967200,
+  "head_tokens_median": 1.0,
+  "head_tokens_mean": 1.0769608754548594,
+  "head_share_of_window_mean": 0.0020977586556083826,
+  "head_share_of_window_median": 0.001953125,
+  "reports_head_ge_512": 6.6402826104279e-05,
+  "median_calls_in_window": 83.0,
+  "mean_calls_in_window": 67.14020292703657,
+  "share_reports_with_fewer_calls_in_window_than_R0": 0.06693404871311323,
+  "share_reports_with_more_calls_in_window_than_R0": 0.1876411060054716,
+  "share_reports_first512_differs_from_R0": 0.3263698903025313
+ },
+ "T2": {
+  "median_tokens_per_call": 5.0,
+  "mean_tokens_per_call": 5.43090704694624,
+  "calls_total": 15967200,
+  "head_tokens_median": 1.0,
+  "head_tokens_mean": 6.120189115248745,
+  "head_share_of_window_mean": 0.011937438369877021,
+  "head_share_of_window_median": 0.001953125,
+  "reports_head_ge_512": 7.96833913251348e-05,
+  "median_calls_in_window": 82.0,
+  "mean_calls_in_window": 66.24262264601981,
+  "share_reports_with_fewer_calls_in_window_than_R0": 0.10114478472203776,
+  "share_reports_with_more_calls_in_window_than_R0": 0.13904751786236022,
+  "share_reports_first512_differs_from_R0": 0.32724640760710777,
+  "share_reports_first512_differs_from_T1": 0.1273074982071237,
+  "reports_with_block": 0.12732077877234454,
+  "block_tokens_median_when_present": 33.0,
+  "head_share_mean_when_block_present": 0.07968452559455513
+ }
+}

@@ -1,7 +1,7 @@
 """
 M3-T selection (results/timeline_model/NOTES.md section 4; January validation only, NO April): the M3 recipe on a representation (R0, T1, T2) for several learning rates, evaluated after every epoch.   (OURS)
 
-    python -m baseline.tm_train --fold 9 --tokens <dir with all.npz, labels.npz, variants/bpe50k_fix/> --lrs 5e-4 1e-3 --seeds 0 1 2 --epochs 3 --out out --tag tm_f9_t1 [--plan]
+    python -m baseline.tm_train --fold 9 --configs r0:1e-3 t1:5e-4 t1:1e-3 t2:5e-4 t2:1e-3 --seeds 0 1 2 --epochs 3 --out out --tag tm_f9        # one process per GPU; the representation folders are found by their repr.txt
 
 The recipe is `baseline/r1i.py: train_m3_init` (balanced padding p 0.5 of the whole call list, the first 512-token window only, the authors' ModelTrainer, AdamW wd 1e-2, clip 0.5, dropout 0.3, batch 96, constant lr, one fit() per
 epoch) with the learning rate as a parameter; the store of the representation may hold January rows only. Per epoch: validation pAUC@1e-2 / AUC / TPR@1e-2 / BCE of the first-window logit, R20 and R100
@@ -23,10 +23,24 @@ from baseline.r1 import RECIPE, NTR
 EXPECT = {9: (66580, 8718), 4: (67831, 7467)}
 
 
+def find_repr_dir(name, root=None):
+    """the dataset folder of a representation: a folder with all.npz whose `repr.txt` says `name` (R0 = the folder with all.npz and no repr.txt, i.e. gs-fix-inputs)"""
+    from baseline import common as C
+    root = root or C.INPUT_ROOT
+    for dp, dn, fn in os.walk(root):
+        if "all.npz" in fn and "labels.npz" in fn:
+            mark = open(os.path.join(dp, "repr.txt")).read().strip() if "repr.txt" in fn else "r0"
+            if mark == name:
+                return dp
+        if dp[len(root):].count(os.sep) > 6:
+            dn[:] = []
+    raise FileNotFoundError(f"representation {name} not found under {root}")
+
+
 def setup(a):
     from baseline import callstore as CS, common as C, groupsplit, inmem_pad
     nb = C.setup_nebula(require_patched=True)
-    tokens = a.tokens or C.find_dir_with("all.npz")
+    tokens = a.tokens or find_repr_dir(a.repr)
     y_all = np.load(os.path.join(tokens, "labels.npz"))["y_train"]
     vocab = json.load(open(os.path.join(tokens, "variants", "bpe50k_fix", "vocab.json")))
     store = CS.CallStore.load(os.path.join(tokens, "all.npz"))
@@ -57,7 +71,7 @@ def setup(a):
 
 def train_cell(S, a, lr, seed, dev):
     from baseline import common as C, cv, pe
-    out_dir = os.path.join(a.out, a.tag, f"lr{lr:g}")
+    out_dir = os.path.join(a.out, a.tag, a.repr, f"lr{lr:g}")
     os.makedirs(out_dir, exist_ok=True)
     res_path = os.path.join(out_dir, f"seed{seed}.json")
     if os.path.exists(res_path) and not a.force:
@@ -79,7 +93,7 @@ def train_cell(S, a, lr, seed, dev):
         np.save(os.path.join(out_dir, f"seed{seed}_epoch{ep}_val_logits.npy"), zv.astype(np.float32))
         log.append(rec)
         print(f"[{a.tag} lr {lr:g} seed {seed}] epoch {ep}: train loss {train_loss:.4f} | val pAUC@1e-2 {rec['val']['pauc@0.01']:.3f} AUC {rec['val']['auc']:.4f} TPR@1e-2 {rec['val']['tpr@0.01']:.3f} BCE {rec['val_loss']:.4f} R20 {rec['R20']:.3f} R100 {rec['R100']:.3f} | {rec['seconds_epoch']:.0f}s", flush=True)
-    C.dump_json({"tag": a.tag, "fold": a.fold, "lr": lr, "seed": seed, "epochs": a.epochs, "recipe": {**RECIPE, "lr": lr}, "n_train": int(len(S["trn"])), "n_val": int(len(S["val"])), "tokenizer": "bpe50k_fix",
+    C.dump_json({"tag": a.tag, "repr": a.repr, "fold": a.fold, "lr": lr, "seed": seed, "epochs": a.epochs, "recipe": {**RECIPE, "lr": lr}, "n_train": int(len(S["trn"])), "n_val": int(len(S["val"])), "tokenizer": "bpe50k_fix",
                  "split_hash_asserted": True, "window_check_reports": S["window_check"], "pool_reports": int(len(S["pool_rows"])), "per_epoch": log, "env": C.env_info(), "nebula": S["nb"], "train_seconds": round(time.time() - t0, 1),
                  "april": "no April number computed or stored"}, res_path)
 
@@ -92,16 +106,16 @@ def run_one(a):
 def plan(a):
     import torch
     n_gpu = max(1, torch.cuda.device_count())
-    jobs = [(lr, s) for lr in a.lrs for s in a.seeds]
+    jobs = [(c.split(":")[0], float(c.split(":")[1]), s) for c in a.configs for s in a.seeds]
     running, t0 = {}, time.time()
     os.makedirs(os.path.join(a.out, "logs"), exist_ok=True)
     while jobs or running:
         for g in range(n_gpu):
             if g not in running and jobs:
-                lr, s = jobs.pop(0)
-                lname = f"{a.tag}_lr{lr:g}_seed{s}"
+                rp, lr, s = jobs.pop(0)
+                lname = f"{a.tag}_{rp}_lr{lr:g}_seed{s}"
                 log = open(os.path.join(a.out, "logs", lname + ".log"), "a")
-                cmd = [sys.executable, "-m", "baseline.tm_train", "--fold", str(a.fold), "--run", "--lr", str(lr), "--seed", str(s), "--epochs", str(a.epochs), "--out", a.out, "--tag", a.tag, "--device", a.device] + \
+                cmd = [sys.executable, "-m", "baseline.tm_train", "--fold", str(a.fold), "--run", "--repr", rp, "--lr", str(lr), "--seed", str(s), "--epochs", str(a.epochs), "--out", a.out, "--tag", a.tag, "--device", a.device] + \
                       (["--tokens", a.tokens] if a.tokens else []) + (["--limit", str(a.limit)] if a.limit else [])
                 running[g] = (subprocess.Popen(cmd, env=dict(os.environ, CUDA_VISIBLE_DEVICES=str(g)), stdout=log, stderr=subprocess.STDOUT), lname, log)
                 print(f"[{(time.time() - t0) / 60:.1f} min] GPU {g}: started {lname}", flush=True)
@@ -125,7 +139,8 @@ def main():
     ap.add_argument("--fold", type=int, required=True, choices=[9, 4])
     ap.add_argument("--tokens", default=None)
     ap.add_argument("--split-dir", default=None)
-    ap.add_argument("--lrs", type=float, nargs="*", default=[5e-4, 1e-3])
+    ap.add_argument("--configs", nargs="*", default=["r0:1e-3", "t1:5e-4", "t1:1e-3", "t2:5e-4", "t2:1e-3"], help="representation:learning rate")
+    ap.add_argument("--repr", default="r0", help="with --run: the representation of this job")
     ap.add_argument("--lr", type=float, default=1e-3)
     ap.add_argument("--seeds", type=int, nargs="*", default=[0, 1, 2])
     ap.add_argument("--seed", type=int, default=0)

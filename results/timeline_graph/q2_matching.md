@@ -62,11 +62,11 @@ Events of unmapped types: 101 of 86,779 (0.1%); events matched among the MAPPED 
 Count mismatches are normal: a call of the family does not always produce an event (failed open, repeated read of an open file), and an event can come from an API outside the family. Examples of event surplus or call surplus (group, row, EP, events, calls, first event):
 
     FILE_READ row 0 ep 0: 1 events, 2 calls, first event {'event': 'read', 'path': 'C:\\Windows\\system32\\0009064322cdc719a82317553b805cbbc64230a9212d3b8aad1ea1b78d3bf10a', 'size': 455632, 'buffer': '0x71000'}
-    FILE_DELETE row 1 ep 0: 0 events, 1 calls, first event 
     MEM_ALLOC row 1 ep 0: 0 events, 2 calls, first event 
+    FILE_DELETE row 1 ep 0: 0 events, 1 calls, first event 
     FILE_WRITE row 3 ep 0: 1 events, 4 calls, first event {'event': 'write', 'path': '', 'data': 'd29yay5oZWxzaW5raS5maQ==DQo=dHJpem5hZG1zaW5raS5maQ==DQo=', 'size': 36, 'buffer': '0x1210f35'}
-    FILE_READ row 4 ep 0: 1 events, 2 calls, first event {'event': 'read', 'path': 'C:\\Windows\\system32\\002a878755f82b7e2e04fabc845438718df3cfab04429202abb37b801e4526b4', 'size': 675725, 'buffer': '0xa6000'}
     FILE_DELETE row 4 ep 0: 0 events, 1 calls, first event 
+    FILE_READ row 4 ep 0: 1 events, 2 calls, first event {'event': 'read', 'path': 'C:\\Windows\\system32\\002a878755f82b7e2e04fabc845438718df3cfab04429202abb37b801e4526b4', 'size': 675725, 'buffer': '0xa6000'}
     FILE_READ row 5 ep 0: 1 events, 2 calls, first event {'event': 'read', 'path': 'C:\\Windows\\system32\\002ff34698cb96c978e64615adc2aea4abef6a2e85e1dee5d46968db5d215129', 'size': 419118, 'buffer': '0x68000'}
     FILE_WRITE row 6 ep 0: 1 events, 4 calls, first event {'event': 'write', 'path': '', 'data': 'd29yay5oZWxzaW5raS5maQ==DQo=dHJpem5hZG1zaW5raS5maQ==DQo=', 'size': 36, 'buffer': '0x1210f35'}
     FILE_READ row 8 ep 0: 1 events, 2 calls, first event {'event': 'read', 'path': 'C:\\Windows\\system32\\004b22bb512030d3a10c5d5027881084a3ddeff4f9ec0a93ddf760b13c3cf0e4', 'size': 468376, 'buffer': '0x74000'}
@@ -75,8 +75,8 @@ Count mismatches are normal: a call of the family does not always produce an eve
     MEM_ALLOC row 13 ep 0: 0 events, 2 calls, first event 
     MEM_ALLOC row 14 ep 0: 0 events, 2 calls, first event 
     FILE_WRITE row 15 ep 0: 1 events, 4 calls, first event {'event': 'write', 'path': '', 'data': 'd29yay5oZWxzaW5raS5maQ==DQo=dHJpem5hZG1zaW5raS5maQ==DQo=', 'size': 36, 'buffer': '0x1210f35'}
-    FILE_READ row 19 ep 0: 1 events, 2 calls, first event {'event': 'read', 'path': 'C:\\Windows\\system32\\006cae5159480d2deea3156d976bcbee5fca69d321d29be036a536111c0b3d70', 'size': 122718, 'buffer': '0x1f000'}
     FILE_DELETE row 19 ep 0: 0 events, 1 calls, first event 
+    FILE_READ row 19 ep 0: 1 events, 2 calls, first event {'event': 'read', 'path': 'C:\\Windows\\system32\\006cae5159480d2deea3156d976bcbee5fca69d321d29be036a536111c0b3d70', 'size': 122718, 'buffer': '0x1f000'}
     FILE_DELETE row 20 ep 0: 0 events, 1 calls, first event 
     REG_OPEN row 22 ep 0: 0 events, 1 calls, first event 
     MEM_ALLOC row 25 ep 0: 0 events, 2 calls, first event 
@@ -93,35 +93,39 @@ Count mismatches are normal: a call of the family does not always produce an eve
     FILE_MOVE row 1351 ep 0: 0 events, 1 calls, first event 
     FILE_OPEN row 1461 ep 0: 5 events, 6 calls, first event {'event': 'create', 'path': 'C:\\Windows\\temp\\golfinfo.ini', 'open_flags': ['OPEN_EXISTING'], 'access_flags': ['GENERIC_READ']}
     REG_DELETE row 4680 ep 0: 0 events, 3 calls, first event 
+    REG_SET row 7465 ep 0: 0 events, 5 calls, first event 
     REG_DELETE row 7479 ep 0: 0 events, 1 calls, first event 
     REG_DELETE row 8678 ep 0: 0 events, 3 calls, first event 
+    REG_SET row 9016 ep 0: 0 events, 5 calls, first event 
+    REG_SET row 9044 ep 0: 0 events, 5 calls, first event 
     FILE_MOVE row 10624 ep 0: 0 events, 1 calls, first event 
+    REG_SET row 10876 ep 0: 0 events, 5 calls, first event 
+    FILE_COPY row 11173 ep 0: 0 events, 1 calls, first event 
     REG_QUERY row 11534 ep 0: 0 events, 1 calls, first event 
     REG_QUERY row 11592 ep 0: 0 events, 1 calls, first event 
     REG_QUERY row 11626 ep 0: 0 events, 1 calls, first event 
     REG_QUERY row 11832 ep 0: 0 events, 1 calls, first event 
     REG_QUERY row 11859 ep 0: 0 events, 1 calls, first event 
+    FILE_COPY row 12100 ep 0: 0 events, 1 calls, first event 
     REG_SET row 12106 ep 0: 0 events, 1 calls, first event 
     PROC_CREATE row 12883 ep 0: 0 events, 1 calls, first event 
-    FILE_MOVE row 13641 ep 0: 0 events, 1 calls, first event 
+    FILE_COPY row 13137 ep 0: 0 events, 1 calls, first event 
+    FILE_COPY row 13438 ep 0: 0 events, 1 calls, first event 
+    FILE_COPY row 13641 ep 0: 0 events, 1 calls, first event 
     PROC_CREATE row 14651 ep 0: 0 events, 1 calls, first event 
     FILE_MOVE row 15681 ep 0: 0 events, 1 calls, first event 
-    FILE_MOVE row 17155 ep 0: 0 events, 1 calls, first event 
     REG_DELETE row 18502 ep 1: 0 events, 1 calls, first event 
-    REG_SET row 19025 ep 0: 0 events, 1 calls, first event 
     NET_TRAFFIC row 19395 ep 0: 129 events, 15 calls, first event {'server': '0.0.0.0', 'proto': 'udp', 'port': 15000, 'method': 'winsock.bind', 'type': 'bind'}
     NET_TRAFFIC row 21251 ep 0: 2 events, 0 calls, first event {'server': '0.0.0.0', 'proto': 'tcp', 'port': 8892, 'method': 'winsock.bind', 'type': 'bind'}
     PROC_CREATE row 23163 ep 0: 0 events, 1 calls, first event 
-    REG_SET row 30439 ep 0: 0 events, 3 calls, first event 
     PROC_CREATE row 30692 ep 0: 0 events, 1 calls, first event 
-    REG_SET row 31614 ep 0: 0 events, 3 calls, first event 
     NET_TRAFFIC row 32144 ep 0: 3 events, 0 calls, first event {'server': '0.0.0.0', 'proto': 'tcp', 'port': 0, 'method': 'winsock.bind', 'type': 'bind'}
     NET_TRAFFIC row 32563 ep 0: 2 events, 0 calls, first event {'server': '0.0.0.0', 'proto': 'tcp', 'port': 12000, 'method': 'winsock.bind', 'type': 'bind'}
     NET_DNS row 33051 ep 2: 0 events, 1 calls, first event 
     PROC_CREATE row 33544 ep 0: 0 events, 1 calls, first event 
-    REG_SET row 42422 ep 0: 0 events, 1 calls, first event 
+    FILE_MOVE row 35330 ep 0: 0 events, 1 calls, first event 
+    FILE_MOVE row 35497 ep 0: 0 events, 1 calls, first event 
     NET_TRAFFIC row 51230 ep 2: 0 events, 1 calls, first event 
-    FILE_COPY row 60589 ep 0: 0 events, 1 calls, first event 
 
 ## Agreement of the matched event text with the call arguments
 
@@ -134,6 +138,18 @@ Pairs whose call has a locator among its arguments; strict = equal after normali
 | registry | 22,854 | 0.0% | 99.9% |
 | process | 4,487 | 81.4% | 100.0% |
 | network | 226 | 1.3% | 100.0% |
+
+## Post hoc control: the same events against a DIFFERENT call of the same family (the next call of the family in the entry point; pairs where both calls have a locator)
+
+If the agreement above were only an artefact of the shared prefix of paths and keys, this table would show similar values. Not used in any GO test.
+
+| event kind | pairs | strict agreement | lenient agreement |
+|---|---|---|---|
+| all | 42,784 | 1.6% | 31.4% |
+| file | 21,187 | 3.3% | 3.4% |
+| process | 1,950 | 0.0% | 0.1% |
+| registry | 19,644 | 0.0% | 64.8% |
+| network | 3 | 0.0% | 33.3% |
 
 ## GO / NO-GO of the timeline
 

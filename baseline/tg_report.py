@@ -341,6 +341,33 @@ def phase_q4(P, out, R):
           md(sens, ["rule", "values removed", "malware: median linked calls", "malware: mean", "benign: median linked calls"]), "",
           "The 10 most frequent link values, the three functions that produce them (A) and the three that use them (B):", "",
           md([[f"`{vals[h]}`", ", ".join(f"{names[a]} ({c:,})" for a, c in prod[h].most_common(3)), ", ".join(f"{names[b]} ({c:,})" for b, c in cons[h].most_common(3))] for h in top10], ["value", "produced by", "used by"]), ""]
+    # ---- post hoc (NOTES.md deviation 4d): the process-injection chain of the motivating example
+    from baseline.tg_measure import h64
+    fn = ["openprocess", "virtualallocex", "writeprocessmemory", "createremotethread"]
+    H = {n: h64(n) for n in fn}
+    chain_pairs = [(fn[i], fn[j]) for i in range(4) for j in range(i + 1, 4)]
+    rows = []
+    for mode, cs in (("with filter", const_arr), ("no filter", None)):
+        for cl in ("benign", "malware"):
+            line = [mode, cl]
+            for a_, b_ in chain_pairs:
+                ne = nr = 0
+                for r in recs:
+                    if r["cls"] != cl:
+                        continue
+                    hit = 0
+                    for n, arr in r["graphs"]:
+                        if arr is None or not len(arr):
+                            continue
+                        a2 = arr if cs is None else arr[~np.isin(arr[:, 4], cs)]
+                        k = int(((a2[:, 2] == H[a_]) & (a2[:, 3] == H[b_])).sum())
+                        hit += k
+                    ne += hit
+                    nr += int(hit > 0)
+                line.append(f"{ne:,} edges in {nr:,} reports")
+            rows.append(line)
+    L += ["", "Post hoc: edges between the functions of the process-injection chain of the motivating example (edge A -> B between the two functions, anywhere in the report; not used in the GO test):", "",
+          md(rows, ["graph", "class"] + [f"{a_} -> {b_}" for a_, b_ in chain_pairs]), ""]
     open(os.path.join(out, "q4_graph.md"), "w").write("\n".join(L) + "\n")
     R["_const"] = const
     R["_const_arr"] = const_arr

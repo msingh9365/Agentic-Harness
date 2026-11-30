@@ -100,6 +100,11 @@
   "events": 86779,
   "matched": 83218,
   "unmapped": 101,
+  "control": {
+   "pairs": 42784,
+   "strict": 0.016174270755422587,
+   "lenient": 0.3143231114435303
+  },
   "share_matched": 0.9589647264891276,
   "share_matched_mapped_only": 0.9600821431043632,
   "agree_pairs": 59275,
@@ -490,7 +495,44 @@
    "median_largest": 1.0,
    "median_chain": 0.0,
    "n": 235
-  }
+  },
+  "sensitivity": [
+   [
+    "> 1% of reports",
+    169,
+    "0.4%",
+    "5.8%",
+    "0.0%"
+   ],
+   [
+    "> 5% of reports (pre-registered)",
+    43,
+    "6.4%",
+    "12.8%",
+    "2.3%"
+   ],
+   [
+    "> 20% of reports",
+    8,
+    "25.9%",
+    "27.2%",
+    "7.5%"
+   ],
+   [
+    "> 50% of reports",
+    1,
+    "30.4%",
+    "31.3%",
+    "21.6%"
+   ],
+   [
+    "no filter",
+    0,
+    "44.7%",
+    "41.7%",
+    "31.5%"
+   ]
+  ]
  },
  "padding": {
   "malware|random|prepend": {

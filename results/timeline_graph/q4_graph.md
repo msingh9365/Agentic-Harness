@@ -177,6 +177,33 @@ The 30 values together create 78.5% of all edges.
 | charnextw -> charnextw | 56,127 | 1.3% |
 | getthreadlocale -> getlocaleinfoa | 52,739 | 1.2% |
 
+## Post hoc: the constant-filter threshold and what the top values are (not used in the GO test)
+
+Median share of linked calls per report for other thresholds of the 'global constant' rule (same edges, same nearest-producer rule):
+
+| rule | values removed | malware: median linked calls | malware: mean | benign: median linked calls |
+|---|---|---|---|---|
+| > 1% of reports | 169 | 0.4% | 5.8% | 0.0% |
+| > 5% of reports (pre-registered) | 43 | 6.4% | 12.8% | 2.3% |
+| > 20% of reports | 8 | 25.9% | 27.2% | 7.5% |
+| > 50% of reports | 1 | 30.4% | 31.3% | 21.6% |
+| no filter | 0 | 44.7% | 41.7% | 31.5% |
+
+The 10 most frequent link values, the three functions that produce them (A) and the three that use them (B):
+
+| value | produced by | used by |
+|---|---|---|
+| `0x77000000` | loadlibrarya (497,223), getmodulehandlew (454,238), getmodulehandlea (317,980) | getprocaddress (1,358,761), isbadreadptr (3,593), freelibrary (1,684) |
+| `0x46d0` | getprocessheap (220,483), heapcreate (194,361), getcommandlinew (131) | heapalloc (275,026), heapsize (94,689), heapfree (43,610) |
+| `0x45f0` | getprocessheap (300,793), heapcreate (97,307), getcommandlinew (803) | heapalloc (285,692), heapfree (64,685), heapsize (33,456) |
+| `0x4e4` | getacp (362,138), createfilea (11), _beginthreadex (10) | multibytetowidechar (196,129), widechartomultibyte (71,626), getcpinfo (66,928) |
+| `0x77d10000` | loadlibrarya (174,472), getmodulehandlea (120,674), loadlibraryexa (531) | getprocaddress (295,783), freelibrary (48), interlockedexchange (16) |
+| `0x400000` | getmodulehandlew (139,386), getmodulehandlea (111,996), loadlibraryexw (1,067) | loadstringw (135,612), loadstringa (95,594), getmodulefilenamea (5,752) |
+| `0x100` | multibytetowidechar (210,087), widechartomultibyte (41,708), createfilea (43) | widechartomultibyte (66,267), multibytetowidechar (63,726), lcmapstringw (47,816) |
+| `0xc000` | getthreadlocale (181,348), addatoma (63), heapalloc (51) | getlocaleinfow (106,139), getlocaleinfoa (74,643), virtualalloc (477) |
+| `0x78000000` | loadlibrarya (144,047), getmodulehandlea (12,580), loadlibraryw (2,701) | getprocaddress (159,435), freelibrary (302), interlockedexchange (39) |
+| `0x10c` | multibytetowidechar (77,973), lcmapstringex (31,533), lcmapstringw (20,610) | multibytetowidechar (51,993), lcmapstringex (31,460), widechartomultibyte (25,976) |
+
 
 ## Padding check
 

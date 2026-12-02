@@ -63,6 +63,44 @@ def plan_test_row(row, k, mode, n_apis, pool_n_apis):
     return {"mode": mode, "k": k, "draws": draws, "gaps": gaps}
 
 
+def natural_draws(rng, k, pool_n_apis):
+    """ABLATION B (results/groupsplit/ablations): k calls as CONTIGUOUS RUNS of benign reports of the pool: draw one pool report uniformly, then a run of k consecutive calls of it (start uniform over the n - k + 1 valid starts);
+    if the report has fewer than k calls take all of them and draw the rest from a further pool report (again a contiguous run, from its valid starts; repeated until k calls are collected).
+    Returns [(pool index, call index)] * k in the order of the run(s)."""
+    draws = []
+    while len(draws) < k:
+        r = int(rng.integers(len(pool_n_apis)))
+        n, need = int(pool_n_apis[r]), k - len(draws)
+        if n <= need:
+            draws += [(r, j) for j in range(n)]                       # the whole report (n >= 1: the pool holds reports with at least one call)
+        else:
+            st = int(rng.integers(0, n - need + 1))
+            draws += [(r, st + j) for j in range(need)]
+    return draws
+
+
+def plan_train_row_natural(row, seed, epoch, n_apis, pool_n_apis, stream=7000, p_pad=0.5):
+    """Natural-order padding of the training reports (ABLATION B). The first three random numbers are those of plan_train_row (edited or not, insert / prepend, k ~ U{1..50}), so the SAME reports are edited in the same mode with the
+    same k as in the call-by-call padding of the same (seed, epoch); only the content differs: contiguous runs of benign calls (natural_draws). prepend: the run goes before the first call; insert: the whole run goes into ONE
+    gap g (uniform over the n + 1 gaps) of the call list, order kept (gaps = [g] * k, which apply_plan and callstore.build_fast keep in order)."""
+    rng = np.random.default_rng([int(stream), int(seed), int(epoch), int(row)])
+    if rng.random() >= p_pad or n_apis == 0:
+        return None
+    mode = "insert" if rng.random() < 0.5 else "prepend"
+    k = int(rng.integers(1, 51))
+    draws = natural_draws(rng, k, pool_n_apis)
+    gaps = np.full(k, int(rng.integers(0, n_apis + 1)), dtype=np.int64) if mode == "insert" else None
+    return {"mode": mode, "k": k, "draws": draws, "gaps": gaps}
+
+
+def plan_test_row_natural(row, k, mode, n_apis, pool_n_apis):
+    """The natural-order padding of the attack test: fixed k and mode, default_rng([6200, row, k, 0 if insert else 1]) (a new stream; 6000 is the stream of the call-by-call test padding)."""
+    rng = np.random.default_rng([6200, int(row), int(k), 0 if mode == "insert" else 1])
+    draws = natural_draws(rng, k, pool_n_apis)
+    gaps = np.full(k, int(rng.integers(0, n_apis + 1)), dtype=np.int64) if mode == "insert" else None
+    return {"mode": mode, "k": k, "draws": draws, "gaps": gaps}
+
+
 def apply_plan(apis, plan, calls):
     """The call list of the edited report: `calls` = the k added calls in draw order. Prepend: added + original; insert: the added calls go into their (sorted) gaps, the original order is kept."""
     if plan["mode"] == "prepend":

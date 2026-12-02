@@ -1,0 +1,12 @@
+# STATUS: dilution attack (Job E)
+
+**Kaggle account of this job: `msingh9365`** (private kernels; datasets are the private ones of the earlier jobs). Queue rule: a kernel QUEUED > 60 min may get ONE exact copy on `manishsinghxdev`; the first to finish is kept, the other deleted; both recorded here.
+
+Datasets attached to both kernels (all `msingh9365`, private): `gs-fix-inputs` (call store, labels), `nebula-groupsplit` (fold-9 split), `gs-r1-w` (R1-b weights), `gs-r1i-w` (R1-d weights, ranking), `gs-fix-models` (M3, M4 weights, April logits).
+
+| time (UTC) | event |
+|---|---|
+| 2026-12-02 | branch `dilution-attack` from `gpu-r1-improve` (d09e7b8); NOTES.md committed and pushed (aaad857) BEFORE any code or scoring |
+| 2026-12-02 | CPU: edit builder `baseline/dilution.py` + `dil_sets.py`: all 15 sets for all 17,402 April reports built (no model), independent token check against `callstore.build_tokens`: 3,000 (set, report) pairs, 0 mismatches (`checks_sets.json`). CPU speed of the model measured: 377 windows/s, so scoring on CPU would take > 40 h: **GPU kernels** |
+| 2026-12-02 | 40-report smoke tests on CPU for the four families and the white-box (8 reports, 3 steps): unedited scores = stored April logits (max difference 5.7e-6), incremental greedy score = full scoring (max difference 1.2e-6) |
+| 2026-12-02 17:39 | kernels pushed on `msingh9365`: `nebula-dil-score` (4 families x 10 seeds x 15 sets) and `nebula-dil-wb` (R1-d and R1-b, seeds 0-2, 32 steps) |

@@ -1,0 +1,27 @@
+{
+ "token_totals_equal_sets_meta": true,
+ "windows_equal_min64_ceil_total_over_512_and_at_most_64": true,
+ "m3_identical_where_first_512_tokens_unchanged": true,
+ "m3_share_of_reports_with_changed_first_window_by_set": {
+  "unedited": 0.0,
+  "app_rnd_200": 0.36633720262038844,
+  "app_rnd_500": 0.36633720262038844,
+  "app_rnd_1000": 0.36633720262038844,
+  "app_rnd_2000": 0.36633720262038844,
+  "app_rnd_4000": 0.36633720262038844,
+  "app_nat_200": 0.36633720262038844,
+  "app_nat_500": 0.36633720262038844,
+  "app_nat_1000": 0.36633720262038844,
+  "app_nat_2000": 0.36633720262038844,
+  "app_nat_4000": 0.36633720262038844,
+  "int_rnd": 0.36633720262038844,
+  "int_nat": 0.36633720262038844,
+  "pa_rnd": 1.0,
+  "pa_nat": 1.0
+ },
+ "m3_max_abs_change_where_first_window_unchanged": 0.0,
+ "r1d_unedited_auc_min": 0.9400005160847957,
+ "r1_unedited_auc_min": 0.913118374311091,
+ "m3_unedited_auc_min": 0.9553255357733242,
+ "m4_unedited_auc_min": 0.959016353014869
+}

@@ -1,0 +1,31 @@
+{
+ "family": "m3",
+ "n_reports": 17402,
+ "scored_distinct": 100664,
+ "scored_total_before_sharing": 261030,
+ "tolerance": 0.0001,
+ "unedited_vs_stored_april_logits_max_abs_diff": {
+  "seed0": 0.0,
+  "seed1": 0.0,
+  "seed2": 0.0,
+  "seed3": 0.0,
+  "seed4": 0.0,
+  "seed5": 0.0,
+  "seed6": 0.0,
+  "seed7": 0.0,
+  "seed8": 0.0,
+  "seed9": 0.0
+ },
+ "unedited_auc": {
+  "seed0": 0.9677673005828475,
+  "seed1": 0.9647564536423642,
+  "seed2": 0.9690659278650919,
+  "seed3": 0.975108866040327,
+  "seed4": 0.9730595893015276,
+  "seed5": 0.9553255357733242,
+  "seed6": 0.9727168289654972,
+  "seed7": 0.969095746984018,
+  "seed8": 0.9673355016605446,
+  "seed9": 0.9789756599547327
+ }
+}

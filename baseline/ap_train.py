@@ -26,6 +26,7 @@ CELLS = {"m3ref": dict(kind="first", plan="ref", stride=512), "m3A": dict(kind="
          "dref": dict(kind="lme", plan="ref", stride=512), "dA": dict(kind="lme", plan="append", stride=512), "dAO": dict(kind="lme", plan="append", stride=256)}
 LR = 1e-3
 TAU = 1.0
+FAMILY = {"m3ref": "m3", "m3A": "m3a", "dref": "r1d", "dA": "r1da", "dAO": "r1dao"}          # final mode: weights folder = family name (baseline/ap_fam.py, gs_attack.find_file layout)
 
 
 def setup(a, final=False):
@@ -158,7 +159,7 @@ def run_final(a, cell, seed):
     if ch is not None:
         assert any(c["cell"] == cell and c["epoch"] == a.epochs for c in ch["final_cells"]), "final mode runs only a cell and epoch chosen in choice.json"
     S = setup(a, final=True)
-    out_dir = os.path.join(a.out, a.tag, cell)
+    out_dir = os.path.join(a.out, a.tag, FAMILY[cell])
     os.makedirs(out_dir, exist_ok=True)
     res_path = os.path.join(out_dir, f"seed{seed}.json")
     if os.path.exists(res_path) and not a.force:

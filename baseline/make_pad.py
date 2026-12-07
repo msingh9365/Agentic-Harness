@@ -52,6 +52,29 @@ def plan_train_row(row, seed, epoch, n_apis, pool_n_apis, stream=7000, p_pad=0.5
     return {"mode": mode, "k": k, "draws": draws, "gaps": gaps}
 
 
+def plan_train_row_append(row, seed, epoch, n_apis, pool_n_apis, stream=7500, p_pad=0.5):
+    """JOB F (results/append_padding/NOTES.md section 2): balanced padding with THREE positions, 1/3 each: prepend (before the first call), insert (k random gaps), append (after the LAST call, before the tail piece).
+    numpy default_rng([stream, seed, epoch, row]); draw 1: edited iff random() < p_pad (never for a report without calls); draw 2: integers(3) = 0 prepend / 1 insert / 2 append; draw 3: k ~ U{1..50}; then k times
+    (uniform pool report, uniform call of it); insert: sorted integers(0, n_apis + 1, k) gaps; append: gaps = [n_apis] * k (callstore.build_fast: all added calls after the last call, in draw order).
+    Same return format as plan_train_row. A NEW stream (7500): the numbers of stream 7000 are not reused."""
+    rng = np.random.default_rng([int(stream), int(seed), int(epoch), int(row)])
+    if rng.random() >= p_pad or n_apis == 0:
+        return None
+    mode = ("prepend", "insert", "append")[int(rng.integers(3))]
+    k = int(rng.integers(1, 51))
+    draws = []
+    for _ in range(k):
+        r = int(rng.integers(len(pool_n_apis)))
+        draws.append((r, int(rng.integers(pool_n_apis[r]))))
+    if mode == "insert":
+        gaps = np.sort(rng.integers(0, n_apis + 1, k))
+    elif mode == "append":
+        gaps = np.full(k, int(n_apis), dtype=np.int64)
+    else:
+        gaps = None
+    return {"mode": mode, "k": k, "draws": draws, "gaps": gaps}
+
+
 def plan_test_row(row, k, mode, n_apis, pool_n_apis):
     """The padding of the test: the same procedure with a fixed k and mode, default_rng([6000, row, k, 0 if insert else 1])."""
     rng = np.random.default_rng([6000, int(row), int(k), 0 if mode == "insert" else 1])

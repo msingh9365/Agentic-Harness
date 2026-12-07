@@ -1,0 +1,5 @@
+/tmp/nebula/nebula/models/attention.py:48: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.transformer_encoder = TransformerEncoder(encoder_layers, nLayers)
+[ap_f4 dAO seed 0] epoch 1: train loss 0.1538 | val pAUC@1e-2 0.590 AUC 0.9806 TPR@1e-2 0.836 | det R20 0.759 R100 0.681 A200 0.663 A1000 0.314 IL 0.656 | FPR A1000 0.002 IL 0.004 | 237s
+[ap_f4 dAO seed 0] epoch 2: train loss 0.0567 | val pAUC@1e-2 0.673 AUC 0.9839 TPR@1e-2 0.829 | det R20 0.805 R100 0.757 A200 0.711 A1000 0.686 IL 0.717 | FPR A1000 0.006 IL 0.006 | 238s
+[ap_f4 dAO seed 0] epoch 3: train loss 0.0427 | val pAUC@1e-2 0.734 AUC 0.9847 TPR@1e-2 0.902 | det R20 0.876 R100 0.832 A200 0.791 A1000 0.762 IL 0.785 | FPR A1000 0.006 IL 0.007 | 236s

@@ -1,0 +1,10 @@
+/tmp/nebula/nebula/models/attention.py:48: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.transformer_encoder = TransformerEncoder(encoder_layers, nLayers)
+[ap_f4 dref seed 0] epoch 1: train loss 0.1544 | val pAUC@1e-2 0.632 AUC 0.9819 TPR@1e-2 0.826 | det R20 0.798 R100 0.779 A200 0.638 A1000 0.615 IL 0.645 | FPR A1000 0.005 IL 0.005 | 171s
+[ap_f4 dref seed 0] epoch 2: train loss 0.0591 | val pAUC@1e-2 0.686 AUC 0.9783 TPR@1e-2 0.812 | det R20 0.787 R100 0.780 A200 0.664 A1000 0.634 IL 0.670 | FPR A1000 0.006 IL 0.006 | 172s
+[ap_f4 dref seed 0] epoch 3: train loss 0.0449 | val pAUC@1e-2 0.634 AUC 0.9732 TPR@1e-2 0.810 | det R20 0.799 R100 0.775 A200 0.603 A1000 0.577 IL 0.624 | FPR A1000 0.004 IL 0.005 | 171s
+/tmp/nebula/nebula/models/attention.py:48: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.transformer_encoder = TransformerEncoder(encoder_layers, nLayers)
+[ap_f4 dA seed 0] epoch 1: train loss 0.1558 | val pAUC@1e-2 0.525 AUC 0.9735 TPR@1e-2 0.835 | det R20 0.751 R100 0.668 A200 0.612 A1000 0.238 IL 0.601 | FPR A1000 0.001 IL 0.004 | 169s
+[ap_f4 dA seed 0] epoch 2: train loss 0.0585 | val pAUC@1e-2 0.721 AUC 0.9801 TPR@1e-2 0.876 | det R20 0.824 R100 0.805 A200 0.755 A1000 0.700 IL 0.764 | FPR A1000 0.007 IL 0.007 | 173s
+[ap_f4 dA seed 0] epoch 3: train loss 0.0448 | val pAUC@1e-2 0.738 AUC 0.9808 TPR@1e-2 0.896 | det R20 0.889 R100 0.865 A200 0.777 A1000 0.752 IL 0.781 | FPR A1000 0.006 IL 0.008 | 167s

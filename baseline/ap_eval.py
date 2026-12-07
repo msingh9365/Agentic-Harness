@@ -20,7 +20,7 @@ SG = os.path.join(ROOT, "results", "groupsplit")
 SEEDS = list(range(10))
 EARLY = ["random_20_prepend", "random_50_prepend", "random_100_prepend", "random_200_insert", "lgbm_50_prepend", "natural_50_prepend", "natural_50_insert", "adaptive_50_every_window", "adaptive_50_every_window_s256"]
 APPEND_N = (200, 500, 1000, 2000, 4000)
-JOBE = [f"app_{s}_{n}" for s in ("rnd", "nat") for n in APPEND_N] + ["int_rnd", "int_nat", "pa_rnd", "pa_nat"]
+JOBE = ["unedited"] + [f"app_{s}_{n}" for s in ("rnd", "nat") for n in APPEND_N] + ["int_rnd", "int_nat", "pa_rnd", "pa_nat"]
 DISP = {"m3": "M3", "m3a": "M3-A", "r1d": "R1-d", "r1da": "R1d-A", "r1dao": "R1d-AO"}
 CELL2FAM = {"m3A": "m3a", "dA": "r1da", "dAO": "r1dao"}
 PAIRS = [("m3a", "m3"), ("r1da", "r1d"), ("r1dao", "r1d"), ("r1dao", "r1da"), ("m3a", "m3"), ("r1da", "m3"), ("r1dao", "m3")]
@@ -48,6 +48,11 @@ def npz_seeds(paths):
     return out, names, tot
 
 
+def score_files(d, fam):
+    """scores_<fam>.npz and scores_<fam>_part<g>.npz under d (not the files of families whose name starts with <fam>)"""
+    return sorted(glob.glob(os.path.join(d, "**", f"scores_{fam}.npz"), recursive=True) + glob.glob(os.path.join(d, "**", f"scores_{fam}_part*.npz"), recursive=True))
+
+
 def load_family_scores(fam, new_dirs, kind):
     """kind 'attack' (earlier sets) or 'dil' (Job E sets). New families: scores_<fam>*.npz under new_dirs, written by ap_attack / ap_dilscore (parts merged); references: stored files."""
     paths = []
@@ -57,7 +62,7 @@ def load_family_scores(fam, new_dirs, kind):
         paths += [REF_JOBE[fam]]
     ap_paths = []
     for d in new_dirs:
-        ap_paths += sorted(glob.glob(os.path.join(d, "**", f"scores_{fam}*.npz"), recursive=True))
+        ap_paths += score_files(d, fam)
     return paths, ap_paths
 
 
@@ -210,11 +215,8 @@ def main():
         if m == "m3a":
             continue
         stv = 256 if m == "r1dao" else 512
-        for kind in ("attack", "dil"):
-            for p in sorted(glob.glob(os.path.join(a.new[0], "**", f"scores_{m}*.npz"), recursive=True)) if False else []:
-                pass
         for d in a.new:
-            for p in glob.glob(os.path.join(d, "**", f"scores_{m}*.npz"), recursive=True):
+            for p in score_files(d, m):
                 z = np.load(p)
                 if "nwin" in z.files:
                     t = z["tot"]

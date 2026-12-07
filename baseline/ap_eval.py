@@ -387,7 +387,8 @@ def main():
         fpr_new = res["cells"][new]["fpr_mean"][j]
         a_ok, b_ok, c_ok, d_ok = a_lo > 0, not (cl["ci"][1] < 0), not (c_hi < -5), fpr_new <= 2.0
         verdict = "append weakness fixed" if (a_ok and b_ok and c_ok and d_ok) else ("no difference shown" if (not a_ok and a_hi >= 0 and b_ok and c_ok and d_ok) else "worse")
-        claims[f"{new} vs {ref}"] = {"verdict": verdict, "a_app_rnd_1000": {"diff": a_pt, "ci": [a_lo, a_hi], "resolved_higher": bool(a_ok)}, "b_clean_pauc": {"diff": cl["mean"], "ci": cl["ci"], "not_resolved_lower": bool(b_ok)},
+        failed = [nm for nm, ok in (("a: append-1000 detection not resolved higher", a_ok), ("b: clean pAUC resolved lower", b_ok), ("c: random-100 prepend resolved lower by more than 5 points", c_ok), ("d: padded-benign FPR under append-1000 above 2%", d_ok)) if not ok]
+        claims[f"{new} vs {ref}"] = {"verdict": verdict, "failed_criteria": failed, "a_app_rnd_1000": {"diff": a_pt, "ci": [a_lo, a_hi], "resolved_higher": bool(a_ok)}, "b_clean_pauc": {"diff": cl["mean"], "ci": cl["ci"], "not_resolved_lower": bool(b_ok)},
                                      "c_random_100_prepend": {"diff": c_pt, "ci": [c_lo, c_hi], "not_lower_by_more_than_5": bool(c_ok)}, "d_fpr_app_rnd_1000_pct": fpr_new, "fpr_ok": bool(d_ok)}
     if "r1dao" in models and "r1da" in models:
         ok_sets = {}

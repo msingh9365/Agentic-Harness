@@ -10,3 +10,4 @@ Measured earlier (Stage I, T4 x2): M1 10 seeds 6.4 min wall (about 1.3 GPU-min p
 
 | time (UTC) | event |
 |---|---|
+| 2026-12-08 18:58 | Kernels pushed on `msingh9365` (GPU T4 x2): `nebula-dr-p1` (Part 1: D1 + 42 LOFO runs, seeds 0-2) and `nebula-dr-p2` (Part 2: 100 fine-tunes, seeds 0-4). Datasets `gs-fix-inputs`, `nebula-groupsplit`, `gs-fix-models`. CPU smoke tests of both parts and a padding-equality test passed before launch. |

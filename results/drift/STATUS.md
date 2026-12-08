@@ -11,3 +11,9 @@ Measured earlier (Stage I, T4 x2): M1 10 seeds 6.4 min wall (about 1.3 GPU-min p
 | time (UTC) | event |
 |---|---|
 | 2026-12-08 18:58 | Kernels pushed on `msingh9365` (GPU T4 x2): `nebula-dr-p1` (Part 1: D1 + 42 LOFO runs, seeds 0-2) and `nebula-dr-p2` (Part 2: 100 fine-tunes, seeds 0-4). Datasets `gs-fix-inputs`, `nebula-groupsplit`, `gs-fix-models`. CPU smoke tests of both parts and a padding-equality test passed before launch. |
+| 2026-12-08 19:14 | `nebula-dr-p2` COMPLETE (16 min runtime). |
+| 2026-12-08 19:59 | `nebula-dr-p1` COMPLETE (61 min runtime; both kernels started immediately, no queue wait, no copy on the other account). D1 reproduction exact (max diff 0.0 for M1 and M3). |
+| 2026-12-08 | Outputs downloaded (json, npy, npz, logs); `dr_eval1` and `dr_eval2` run once with 1,000 resamples; all checks passed; no STOP.txt. **April openings 35 (Part 1) and 36 (Part 2, TEST rows).** README written. |
+
+**GPU usage.** Kernel runtimes 61 + 16 min = 1.3 h of kernel quota on two T4 each; training seconds summed over runs 1.46 h (Part 1) + 0.40 h (Part 2) = about 1.9 GPU-h; wall-clock GPU time (2 GPUs x 77 min) about 2.6 GPU-h. Estimate was 3.5 GPU-h (stop limit 5.25): not exceeded.
+**Deviations:** none. Leave-one-out models, fine-tunes and evaluations ran exactly as pre-registered.

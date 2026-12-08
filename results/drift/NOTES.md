@@ -54,4 +54,4 @@ Account `msingh9365`; datasets `msingh9365/gs-fix-inputs`, `nebula-groupsplit`, 
 `baseline/dr_train.py` (data, training, fine-tuning, plan), `baseline/dr_eval1.py` (Part 1 tables and bootstrap), `baseline/dr_eval2.py` (Part 2 tables, bootstrap, figure), `baseline/kaggle/jobs/nebula-dr-p1`, `nebula-dr-p2`. Output: `README.md`, `STATUS.md`, `lofo_*.md`, `labels_*.md`, `fig_labels_vs_k.png`, `results_*.json`, `checks_*.json`, scores `.npz` (scores only).
 
 ## Deviations
-(none yet)
+(none: everything ran as registered; D1 reproduced the stored logits exactly, no check failed)

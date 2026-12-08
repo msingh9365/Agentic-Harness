@@ -1,0 +1,163 @@
+{
+ "model": "m3",
+ "seed": 4,
+ "t": -0.6840497255325317,
+ "jan20_sha256": "1b3fb450efcdf8c415fe37b004f9844a36ee42acd5a6f0fb239201257752dfb8",
+ "n_jan20": 15060,
+ "base_recompute_max_diff": 0.0,
+ "runs": {
+  "control_0": {
+   "k": 0,
+   "strategy": "control",
+   "n_train": 15060,
+   "repeats": 0,
+   "test_auc": 0.9628582408557771,
+   "seconds": 15.9,
+   "chosen_malware": null,
+   "chosen_groups": null,
+   "edited_epoch1": [
+    7553
+   ]
+  },
+  "random_50": {
+   "k": 50,
+   "strategy": "random",
+   "n_train": 16560,
+   "repeats": 30,
+   "test_auc": 0.9662448730817194,
+   "seconds": 16.2,
+   "chosen_malware": 26,
+   "chosen_groups": 32,
+   "edited_epoch1": [
+    8300
+   ]
+  },
+  "uncertain_50": {
+   "k": 50,
+   "strategy": "uncertain",
+   "n_train": 16560,
+   "repeats": 30,
+   "test_auc": 0.9648835636790742,
+   "seconds": 16.3,
+   "chosen_malware": 32,
+   "chosen_groups": 28,
+   "edited_epoch1": [
+    8279
+   ]
+  },
+  "diverse_50": {
+   "k": 50,
+   "strategy": "diverse",
+   "n_train": 16560,
+   "repeats": 30,
+   "test_auc": 0.9652616044417304,
+   "seconds": 16.1,
+   "chosen_malware": 22,
+   "chosen_groups": 50,
+   "edited_epoch1": [
+    8303
+   ]
+  },
+  "random_200": {
+   "k": 200,
+   "strategy": "random",
+   "n_train": 16660,
+   "repeats": 8,
+   "test_auc": 0.9667501362888715,
+   "seconds": 15.9,
+   "chosen_malware": 99,
+   "chosen_groups": 91,
+   "edited_epoch1": [
+    8325
+   ]
+  },
+  "uncertain_200": {
+   "k": 200,
+   "strategy": "uncertain",
+   "n_train": 16660,
+   "repeats": 8,
+   "test_auc": 0.9665970014108531,
+   "seconds": 16.7,
+   "chosen_malware": 132,
+   "chosen_groups": 84,
+   "edited_epoch1": [
+    8325
+   ]
+  },
+  "diverse_200": {
+   "k": 200,
+   "strategy": "diverse",
+   "n_train": 16660,
+   "repeats": 8,
+   "test_auc": 0.9693124840606363,
+   "seconds": 16.7,
+   "chosen_malware": 76,
+   "chosen_groups": 200,
+   "edited_epoch1": [
+    8363
+   ]
+  },
+  "random_500": {
+   "k": 500,
+   "strategy": "random",
+   "n_train": 16560,
+   "repeats": 3,
+   "test_auc": 0.9661141410525478,
+   "seconds": 16.2,
+   "chosen_malware": 235,
+   "chosen_groups": 187,
+   "edited_epoch1": [
+    8270
+   ]
+  },
+  "uncertain_500": {
+   "k": 500,
+   "strategy": "uncertain",
+   "n_train": 16560,
+   "repeats": 3,
+   "test_auc": 0.9696287561329991,
+   "seconds": 16.3,
+   "chosen_malware": 351,
+   "chosen_groups": 161,
+   "edited_epoch1": [
+    8320
+   ]
+  },
+  "diverse_500": {
+   "k": 500,
+   "strategy": "diverse",
+   "n_train": 16560,
+   "repeats": 3,
+   "test_auc": 0.9666140813896084,
+   "seconds": 16.0,
+   "chosen_malware": 150,
+   "chosen_groups": 500,
+   "edited_epoch1": [
+    8306
+   ]
+  }
+ },
+ "seconds": 167.9,
+ "env": {
+  "python": "3.13.16",
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "cpus": 4,
+  "torch": "2.11.0+cu130",
+  "cuda_available": true,
+  "gpu": "Tesla T4",
+  "gpu_count": 1,
+  "gpu_mem_gb": 14.6,
+  "numpy": "2.1.3",
+  "sklearn": "1.6.1",
+  "sentencepiece": "0.2.2",
+  "lightning": "2.6.6",
+  "torchmetrics": "1.9.0",
+  "pandas": "2.3.3"
+ },
+ "nebula": {
+  "nebula_root": "/tmp/nebula",
+  "nebula_commit": "1343ae170ef32b01a75d2dd5fb906b5541f073df",
+  "commit_is_pinned": true,
+  "patches_applied": true
+ }
+}

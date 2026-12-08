@@ -1,0 +1,410 @@
+/tmp/nebula/nebula/models/attention.py:48: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.transformer_encoder = TransformerEncoder(encoder_layers, nLayers)
+[p2 m1 seed 0] base logits recomputed vs stored: max |diff| 0.00e+00 (ok)
+[p2 m1 seed 0] threshold t (1% FPR on 24,668 January benign) = 2.2502
+WARNING:root: [!] Iniatialized TransformerEncoderChunksPE. Total trainable parameters: 5.3973e6
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 18:59:56: Train Epoch: 1 [  0  / 157  (0 %)] | Loss: 0.027075 | Elapsed: 0.45s | FPR 0.0003 -> TPR: 0.98 & F1: 0.99 | AUC: 0.9995
+WARNING:root: [*] Tue Dec  8 19:00:05 2026:    1    | Tr.loss: 0.047306 | Elapsed:   9.48   s | FPR 0.0003 -> TPR: 0.00 & F1: 0.00 | AUC: 0.9985
+    epoch 1/1 done (10s)
+[p2 m1 seed 0] control_0: TEST AUC 0.9595 | 16s
+/tmp/nebula/nebula/models/attention.py:48: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.transformer_encoder = TransformerEncoder(encoder_layers, nLayers)
+WARNING:root: [!] Iniatialized TransformerEncoderChunksPE. Total trainable parameters: 5.3973e6
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 19:00:06: Train Epoch: 1 [  0  / 173  (0 %)] | Loss: 0.057837 | Elapsed: 0.07s | FPR 0.0003 -> TPR: 0.97 & F1: 0.98 | AUC: 0.9990
+WARNING:root: [*] Tue Dec  8 19:00:16 2026:    1    | Tr.loss: 0.057937 | Elapsed:   9.92   s | FPR 0.0003 -> TPR: 0.00 & F1: 0.00 | AUC: 0.9980
+    epoch 1/1 done (10s)
+[p2 m1 seed 0] random_50: TEST AUC 0.9721 | 11s
+/tmp/nebula/nebula/models/attention.py:48: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.transformer_encoder = TransformerEncoder(encoder_layers, nLayers)
+WARNING:root: [!] Iniatialized TransformerEncoderChunksPE. Total trainable parameters: 5.3973e6
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 19:00:17: Train Epoch: 1 [  0  / 173  (0 %)] | Loss: 0.040358 | Elapsed: 0.06s | FPR 0.0003 -> TPR: 0.97 & F1: 0.99 | AUC: 0.9989
+WARNING:root: [*] Tue Dec  8 19:00:27 2026:    1    | Tr.loss: 0.056119 | Elapsed:   9.90   s | FPR 0.0003 -> TPR: 0.00 & F1: 0.00 | AUC: 0.9979
+    epoch 1/1 done (10s)
+[p2 m1 seed 0] uncertain_50: TEST AUC 0.9614 | 11s
+/tmp/nebula/nebula/models/attention.py:48: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.transformer_encoder = TransformerEncoder(encoder_layers, nLayers)
+WARNING:root: [!] Iniatialized TransformerEncoderChunksPE. Total trainable parameters: 5.3973e6
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 19:00:28: Train Epoch: 1 [  0  / 173  (0 %)] | Loss: 0.075297 | Elapsed: 0.06s | FPR 0.0003 -> TPR: 0.88 & F1: 0.94 | AUC: 0.9944
+WARNING:root: [*] Tue Dec  8 19:00:39 2026:    1    | Tr.loss: 0.078366 | Elapsed:   10.35  s | FPR 0.0003 -> TPR: 0.00 & F1: 0.00 | AUC: 0.9965
+    epoch 1/1 done (10s)
+[p2 m1 seed 0] diverse_50: TEST AUC 0.9591 | 12s
+/tmp/nebula/nebula/models/attention.py:48: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.transformer_encoder = TransformerEncoder(encoder_layers, nLayers)
+WARNING:root: [!] Iniatialized TransformerEncoderChunksPE. Total trainable parameters: 5.3973e6
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 19:00:40: Train Epoch: 1 [  0  / 174  (0 %)] | Loss: 0.096981 | Elapsed: 0.06s | FPR 0.0003 -> TPR: 0.95 & F1: 0.97 | AUC: 0.9951
+WARNING:root: [*] Tue Dec  8 19:00:51 2026:    1    | Tr.loss: 0.063152 | Elapsed:   10.62  s | FPR 0.0003 -> TPR: 0.83 & F1: 0.91 | AUC: 0.9978
+    epoch 1/1 done (11s)
+[p2 m1 seed 0] random_200: TEST AUC 0.9652 | 12s
+/tmp/nebula/nebula/models/attention.py:48: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.transformer_encoder = TransformerEncoder(encoder_layers, nLayers)
+WARNING:root: [!] Iniatialized TransformerEncoderChunksPE. Total trainable parameters: 5.3973e6
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 19:00:52: Train Epoch: 1 [  0  / 174  (0 %)] | Loss: 0.106410 | Elapsed: 0.06s | FPR 0.0003 -> TPR: 0.85 & F1: 0.92 | AUC: 0.9939
+WARNING:root: [*] Tue Dec  8 19:01:02 2026:    1    | Tr.loss: 0.065182 | Elapsed:   10.22  s | FPR 0.0003 -> TPR: 0.71 & F1: 0.83 | AUC: 0.9974
+    epoch 1/1 done (10s)
+[p2 m1 seed 0] uncertain_200: TEST AUC 0.9599 | 12s
+/tmp/nebula/nebula/models/attention.py:48: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.transformer_encoder = TransformerEncoder(encoder_layers, nLayers)
+WARNING:root: [!] Iniatialized TransformerEncoderChunksPE. Total trainable parameters: 5.3973e6
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 19:01:03: Train Epoch: 1 [  0  / 174  (0 %)] | Loss: 0.102915 | Elapsed: 0.06s | FPR 0.0003 -> TPR: 0.93 & F1: 0.96 | AUC: 0.9967
+WARNING:root: [*] Tue Dec  8 19:01:14 2026:    1    | Tr.loss: 0.093876 | Elapsed:   10.22  s | FPR 0.0003 -> TPR: 0.79 & F1: 0.88 | AUC: 0.9948
+    epoch 1/1 done (10s)
+[p2 m1 seed 0] diverse_200: TEST AUC 0.9662 | 11s
+/tmp/nebula/nebula/models/attention.py:48: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.transformer_encoder = TransformerEncoder(encoder_layers, nLayers)
+WARNING:root: [!] Iniatialized TransformerEncoderChunksPE. Total trainable parameters: 5.3973e6
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 19:01:15: Train Epoch: 1 [  0  / 173  (0 %)] | Loss: 0.008420 | Elapsed: 0.06s | FPR 0.0003 -> TPR: 1.00 & F1: 1.00 | AUC: 1.0000
+WARNING:root: [*] Tue Dec  8 19:01:25 2026:    1    | Tr.loss: 0.057814 | Elapsed:   10.28  s | FPR 0.0003 -> TPR: 0.00 & F1: 0.00 | AUC: 0.9979
+    epoch 1/1 done (10s)
+[p2 m1 seed 0] random_500: TEST AUC 0.9718 | 12s
+/tmp/nebula/nebula/models/attention.py:48: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.transformer_encoder = TransformerEncoder(encoder_layers, nLayers)
+WARNING:root: [!] Iniatialized TransformerEncoderChunksPE. Total trainable parameters: 5.3973e6
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 19:01:26: Train Epoch: 1 [  0  / 173  (0 %)] | Loss: 0.067546 | Elapsed: 0.06s | FPR 0.0003 -> TPR: 0.88 & F1: 0.94 | AUC: 0.9958
+WARNING:root: [*] Tue Dec  8 19:01:36 2026:    1    | Tr.loss: 0.065736 | Elapsed:   10.10  s | FPR 0.0003 -> TPR: 0.00 & F1: 0.00 | AUC: 0.9973
+    epoch 1/1 done (10s)
+[p2 m1 seed 0] uncertain_500: TEST AUC 0.9631 | 11s
+/tmp/nebula/nebula/models/attention.py:48: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.transformer_encoder = TransformerEncoder(encoder_layers, nLayers)
+WARNING:root: [!] Iniatialized TransformerEncoderChunksPE. Total trainable parameters: 5.3973e6
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 19:01:38: Train Epoch: 1 [  0  / 173  (0 %)] | Loss: 0.045266 | Elapsed: 0.06s | FPR 0.0003 -> TPR: 0.98 & F1: 0.99 | AUC: 0.9988
+WARNING:root: [*] Tue Dec  8 19:01:48 2026:    1    | Tr.loss: 0.080808 | Elapsed:   10.04  s | FPR 0.0003 -> TPR: 0.00 & F1: 0.00 | AUC: 0.9961
+    epoch 1/1 done (10s)
+[p2 m1 seed 0] diverse_500: TEST AUC 0.9681 | 11s
+/tmp/nebula/nebula/models/attention.py:48: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.transformer_encoder = TransformerEncoder(encoder_layers, nLayers)
+[p2 m3 seed 1] base logits recomputed vs stored: max |diff| 0.00e+00 (ok)
+[p2 m3 seed 1] threshold t (1% FPR on 24,668 January benign) = 1.8119
+WARNING:root: [!] Iniatialized TransformerEncoderChunksPE. Total trainable parameters: 3.3043e6
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 19:02:13: Train Epoch: 1 [  0  / 157  (0 %)] | Loss: 0.010383 | Elapsed: 0.10s | FPR 0.0003 -> TPR: 1.00 & F1: 1.00 | AUC: 1.0000
+WARNING:root: [*] Tue Dec  8 19:02:22 2026:    1    | Tr.loss: 0.033333 | Elapsed:   9.13   s | FPR 0.0003 -> TPR: 0.91 & F1: 0.96 | AUC: 0.9992
+    epoch 1/1 done (14s)
+[p2 m3 seed 1] control_0: TEST AUC 0.9548 | 15s
+/tmp/nebula/nebula/models/attention.py:48: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.transformer_encoder = TransformerEncoder(encoder_layers, nLayers)
+WARNING:root: [!] Iniatialized TransformerEncoderChunksPE. Total trainable parameters: 3.3043e6
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 19:02:29: Train Epoch: 1 [  0  / 173  (0 %)] | Loss: 0.047522 | Elapsed: 0.10s | FPR 0.0003 -> TPR: 0.98 & F1: 0.99 | AUC: 0.9981
+WARNING:root: [*] Tue Dec  8 19:02:39 2026:    1    | Tr.loss: 0.053643 | Elapsed:   10.15  s | FPR 0.0003 -> TPR: 0.91 & F1: 0.95 | AUC: 0.9978
+    epoch 1/1 done (15s)
+[p2 m3 seed 1] random_50: TEST AUC 0.9641 | 16s
+/tmp/nebula/nebula/models/attention.py:48: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.transformer_encoder = TransformerEncoder(encoder_layers, nLayers)
+WARNING:root: [!] Iniatialized TransformerEncoderChunksPE. Total trainable parameters: 3.3043e6
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 19:02:45: Train Epoch: 1 [  0  / 173  (0 %)] | Loss: 0.085473 | Elapsed: 0.09s | FPR 0.0003 -> TPR: 0.97 & F1: 0.98 | AUC: 0.9976
+WARNING:root: [*] Tue Dec  8 19:02:55 2026:    1    | Tr.loss: 0.070897 | Elapsed:   10.48  s | FPR 0.0003 -> TPR: 0.83 & F1: 0.91 | AUC: 0.9964
+    epoch 1/1 done (15s)
+[p2 m3 seed 1] uncertain_50: TEST AUC 0.9605 | 17s
+/tmp/nebula/nebula/models/attention.py:48: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.transformer_encoder = TransformerEncoder(encoder_layers, nLayers)
+WARNING:root: [!] Iniatialized TransformerEncoderChunksPE. Total trainable parameters: 3.3043e6
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 19:03:01: Train Epoch: 1 [  0  / 173  (0 %)] | Loss: 0.152342 | Elapsed: 0.09s | FPR 0.0003 -> TPR: 0.90 & F1: 0.95 | AUC: 0.9933
+WARNING:root: [*] Tue Dec  8 19:03:11 2026:    1    | Tr.loss: 0.093540 | Elapsed:   10.14  s | FPR 0.0003 -> TPR: 0.79 & F1: 0.88 | AUC: 0.9941
+    epoch 1/1 done (15s)
+[p2 m3 seed 1] diverse_50: TEST AUC 0.9592 | 16s
+/tmp/nebula/nebula/models/attention.py:48: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.transformer_encoder = TransformerEncoder(encoder_layers, nLayers)
+WARNING:root: [!] Iniatialized TransformerEncoderChunksPE. Total trainable parameters: 3.3043e6
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 19:03:18: Train Epoch: 1 [  0  / 174  (0 %)] | Loss: 0.004905 | Elapsed: 0.10s | FPR 0.0003 -> TPR: 1.00 & F1: 1.00 | AUC: 1.0000
+WARNING:root: [*] Tue Dec  8 19:03:28 2026:    1    | Tr.loss: 0.041965 | Elapsed:   10.13  s | FPR 0.0003 -> TPR: 0.92 & F1: 0.96 | AUC: 0.9986
+    epoch 1/1 done (15s)
+[p2 m3 seed 1] random_200: TEST AUC 0.9591 | 16s
+/tmp/nebula/nebula/models/attention.py:48: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.transformer_encoder = TransformerEncoder(encoder_layers, nLayers)
+WARNING:root: [!] Iniatialized TransformerEncoderChunksPE. Total trainable parameters: 3.3043e6
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 19:03:34: Train Epoch: 1 [  0  / 174  (0 %)] | Loss: 0.119196 | Elapsed: 0.09s | FPR 0.0003 -> TPR: 0.90 & F1: 0.95 | AUC: 0.9944
+WARNING:root: [*] Tue Dec  8 19:03:44 2026:    1    | Tr.loss: 0.083881 | Elapsed:   10.19  s | FPR 0.0003 -> TPR: 0.71 & F1: 0.83 | AUC: 0.9950
+    epoch 1/1 done (15s)
+[p2 m3 seed 1] uncertain_200: TEST AUC 0.9593 | 16s
+/tmp/nebula/nebula/models/attention.py:48: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.transformer_encoder = TransformerEncoder(encoder_layers, nLayers)
+WARNING:root: [!] Iniatialized TransformerEncoderChunksPE. Total trainable parameters: 3.3043e6
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 19:03:51: Train Epoch: 1 [  0  / 174  (0 %)] | Loss: 0.070434 | Elapsed: 0.09s | FPR 0.0003 -> TPR: 0.99 & F1: 0.99 | AUC: 0.9979
+WARNING:root: [*] Tue Dec  8 19:04:01 2026:    1    | Tr.loss: 0.092374 | Elapsed:   10.43  s | FPR 0.0003 -> TPR: 0.78 & F1: 0.88 | AUC: 0.9944
+    epoch 1/1 done (16s)
+[p2 m3 seed 1] diverse_200: TEST AUC 0.9605 | 17s
+/tmp/nebula/nebula/models/attention.py:48: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.transformer_encoder = TransformerEncoder(encoder_layers, nLayers)
+WARNING:root: [!] Iniatialized TransformerEncoderChunksPE. Total trainable parameters: 3.3043e6
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 19:04:08: Train Epoch: 1 [  0  / 173  (0 %)] | Loss: 0.066749 | Elapsed: 0.10s | FPR 0.0003 -> TPR: 0.98 & F1: 0.99 | AUC: 0.9986
+WARNING:root: [*] Tue Dec  8 19:04:18 2026:    1    | Tr.loss: 0.049903 | Elapsed:   10.10  s | FPR 0.0003 -> TPR: 0.91 & F1: 0.95 | AUC: 0.9980
+    epoch 1/1 done (15s)
+[p2 m3 seed 1] random_500: TEST AUC 0.9600 | 16s
+/tmp/nebula/nebula/models/attention.py:48: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.transformer_encoder = TransformerEncoder(encoder_layers, nLayers)
+WARNING:root: [!] Iniatialized TransformerEncoderChunksPE. Total trainable parameters: 3.3043e6
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 19:04:24: Train Epoch: 1 [  0  / 173  (0 %)] | Loss: 0.137672 | Elapsed: 0.10s | FPR 0.0003 -> TPR: 0.98 & F1: 0.99 | AUC: 0.9985
+WARNING:root: [*] Tue Dec  8 19:04:34 2026:    1    | Tr.loss: 0.085447 | Elapsed:   10.20  s | FPR 0.0003 -> TPR: 0.81 & F1: 0.90 | AUC: 0.9949
+    epoch 1/1 done (15s)
+[p2 m3 seed 1] uncertain_500: TEST AUC 0.9622 | 16s
+/tmp/nebula/nebula/models/attention.py:48: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.transformer_encoder = TransformerEncoder(encoder_layers, nLayers)
+WARNING:root: [!] Iniatialized TransformerEncoderChunksPE. Total trainable parameters: 3.3043e6
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 19:04:40: Train Epoch: 1 [  0  / 173  (0 %)] | Loss: 0.170684 | Elapsed: 0.10s | FPR 0.0003 -> TPR: 0.78 & F1: 0.88 | AUC: 0.9876
+WARNING:root: [*] Tue Dec  8 19:04:50 2026:    1    | Tr.loss: 0.074421 | Elapsed:   10.19  s | FPR 0.0003 -> TPR: 0.80 & F1: 0.89 | AUC: 0.9962
+    epoch 1/1 done (15s)
+[p2 m3 seed 1] diverse_500: TEST AUC 0.9601 | 16s
+/tmp/nebula/nebula/models/attention.py:48: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.transformer_encoder = TransformerEncoder(encoder_layers, nLayers)
+[p2 m1 seed 1] base logits recomputed vs stored: max |diff| 0.00e+00 (ok)
+[p2 m1 seed 1] threshold t (1% FPR on 24,668 January benign) = -0.1395
+WARNING:root: [!] Iniatialized TransformerEncoderChunksPE. Total trainable parameters: 5.3973e6
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 19:04:58: Train Epoch: 1 [  0  / 157  (0 %)] | Loss: 0.025290 | Elapsed: 0.06s | FPR 0.0003 -> TPR: 1.00 & F1: 1.00 | AUC: 1.0000
+WARNING:root: [*] Tue Dec  8 19:05:08 2026:    1    | Tr.loss: 0.039584 | Elapsed:   9.55   s | FPR 0.0003 -> TPR: 0.87 & F1: 0.93 | AUC: 0.9989
+    epoch 1/1 done (10s)
+[p2 m1 seed 1] control_0: TEST AUC 0.9570 | 11s
+/tmp/nebula/nebula/models/attention.py:48: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.transformer_encoder = TransformerEncoder(encoder_layers, nLayers)
+WARNING:root: [!] Iniatialized TransformerEncoderChunksPE. Total trainable parameters: 5.3973e6
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 19:05:09: Train Epoch: 1 [  0  / 173  (0 %)] | Loss: 0.164486 | Elapsed: 0.06s | FPR 0.0003 -> TPR: 0.95 & F1: 0.97 | AUC: 0.9903
+WARNING:root: [*] Tue Dec  8 19:05:19 2026:    1    | Tr.loss: 0.047533 | Elapsed:   10.43  s | FPR 0.0003 -> TPR: 0.86 & F1: 0.92 | AUC: 0.9986
+    epoch 1/1 done (10s)
+[p2 m1 seed 1] random_50: TEST AUC 0.9698 | 12s
+/tmp/nebula/nebula/models/attention.py:48: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.transformer_encoder = TransformerEncoder(encoder_layers, nLayers)
+WARNING:root: [!] Iniatialized TransformerEncoderChunksPE. Total trainable parameters: 5.3973e6
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 19:05:21: Train Epoch: 1 [  0  / 173  (0 %)] | Loss: 0.218751 | Elapsed: 0.06s | FPR 0.0003 -> TPR: 0.82 & F1: 0.90 | AUC: 0.9772
+WARNING:root: [*] Tue Dec  8 19:05:31 2026:    1    | Tr.loss: 0.065323 | Elapsed:   10.13  s | FPR 0.0003 -> TPR: 0.76 & F1: 0.86 | AUC: 0.9973
+    epoch 1/1 done (10s)
+[p2 m1 seed 1] uncertain_50: TEST AUC 0.9630 | 11s
+/tmp/nebula/nebula/models/attention.py:48: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.transformer_encoder = TransformerEncoder(encoder_layers, nLayers)
+WARNING:root: [!] Iniatialized TransformerEncoderChunksPE. Total trainable parameters: 5.3973e6
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 19:05:32: Train Epoch: 1 [  0  / 173  (0 %)] | Loss: 0.244692 | Elapsed: 0.06s | FPR 0.0003 -> TPR: 0.83 & F1: 0.90 | AUC: 0.9788
+WARNING:root: [*] Tue Dec  8 19:05:42 2026:    1    | Tr.loss: 0.077727 | Elapsed:   10.08  s | FPR 0.0003 -> TPR: 0.77 & F1: 0.87 | AUC: 0.9961
+    epoch 1/1 done (10s)
+[p2 m1 seed 1] diverse_50: TEST AUC 0.9628 | 11s
+/tmp/nebula/nebula/models/attention.py:48: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.transformer_encoder = TransformerEncoder(encoder_layers, nLayers)
+WARNING:root: [!] Iniatialized TransformerEncoderChunksPE. Total trainable parameters: 5.3973e6
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 19:05:43: Train Epoch: 1 [  0  / 174  (0 %)] | Loss: 0.029785 | Elapsed: 0.06s | FPR 0.0003 -> TPR: 0.99 & F1: 0.99 | AUC: 0.9995
+WARNING:root: [*] Tue Dec  8 19:05:53 2026:    1    | Tr.loss: 0.047042 | Elapsed:   10.05  s | FPR 0.0003 -> TPR: 0.87 & F1: 0.93 | AUC: 0.9986
+    epoch 1/1 done (10s)
+[p2 m1 seed 1] random_200: TEST AUC 0.9664 | 11s
+/tmp/nebula/nebula/models/attention.py:48: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.transformer_encoder = TransformerEncoder(encoder_layers, nLayers)
+WARNING:root: [!] Iniatialized TransformerEncoderChunksPE. Total trainable parameters: 5.3973e6
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 19:05:55: Train Epoch: 1 [  0  / 174  (0 %)] | Loss: 0.091184 | Elapsed: 0.06s | FPR 0.0003 -> TPR: 0.92 & F1: 0.96 | AUC: 0.9948
+WARNING:root: [*] Tue Dec  8 19:06:05 2026:    1    | Tr.loss: 0.065503 | Elapsed:   10.12  s | FPR 0.0003 -> TPR: 0.79 & F1: 0.88 | AUC: 0.9973
+    epoch 1/1 done (10s)
+[p2 m1 seed 1] uncertain_200: TEST AUC 0.9635 | 11s
+/tmp/nebula/nebula/models/attention.py:48: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.transformer_encoder = TransformerEncoder(encoder_layers, nLayers)
+WARNING:root: [!] Iniatialized TransformerEncoderChunksPE. Total trainable parameters: 5.3973e6
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 19:06:06: Train Epoch: 1 [  0  / 174  (0 %)] | Loss: 0.059104 | Elapsed: 0.06s | FPR 0.0003 -> TPR: 0.97 & F1: 0.99 | AUC: 0.9974
+WARNING:root: [*] Tue Dec  8 19:06:16 2026:    1    | Tr.loss: 0.081085 | Elapsed:   10.44  s | FPR 0.0003 -> TPR: 0.83 & F1: 0.90 | AUC: 0.9960
+    epoch 1/1 done (10s)
+[p2 m1 seed 1] diverse_200: TEST AUC 0.9689 | 12s
+/tmp/nebula/nebula/models/attention.py:48: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.transformer_encoder = TransformerEncoder(encoder_layers, nLayers)
+WARNING:root: [!] Iniatialized TransformerEncoderChunksPE. Total trainable parameters: 5.3973e6
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 19:06:18: Train Epoch: 1 [  0  / 173  (0 %)] | Loss: 0.157637 | Elapsed: 0.06s | FPR 0.0003 -> TPR: 0.94 & F1: 0.97 | AUC: 0.9910
+WARNING:root: [*] Tue Dec  8 19:06:28 2026:    1    | Tr.loss: 0.052699 | Elapsed:   9.99   s | FPR 0.0003 -> TPR: 0.88 & F1: 0.94 | AUC: 0.9981
+    epoch 1/1 done (10s)
+[p2 m1 seed 1] random_500: TEST AUC 0.9681 | 11s
+/tmp/nebula/nebula/models/attention.py:48: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.transformer_encoder = TransformerEncoder(encoder_layers, nLayers)
+WARNING:root: [!] Iniatialized TransformerEncoderChunksPE. Total trainable parameters: 5.3973e6
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 19:06:29: Train Epoch: 1 [  0  / 173  (0 %)] | Loss: 0.233080 | Elapsed: 0.06s | FPR 0.0003 -> TPR: 0.86 & F1: 0.92 | AUC: 0.9841
+WARNING:root: [*] Tue Dec  8 19:06:39 2026:    1    | Tr.loss: 0.061667 | Elapsed:   10.08  s | FPR 0.0003 -> TPR: 0.74 & F1: 0.85 | AUC: 0.9976
+    epoch 1/1 done (10s)
+[p2 m1 seed 1] uncertain_500: TEST AUC 0.9649 | 11s
+/tmp/nebula/nebula/models/attention.py:48: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.transformer_encoder = TransformerEncoder(encoder_layers, nLayers)
+WARNING:root: [!] Iniatialized TransformerEncoderChunksPE. Total trainable parameters: 5.3973e6
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 19:06:40: Train Epoch: 1 [  0  / 173  (0 %)] | Loss: 0.231715 | Elapsed: 0.07s | FPR 0.0003 -> TPR: 0.92 & F1: 0.96 | AUC: 0.9812
+WARNING:root: [*] Tue Dec  8 19:06:51 2026:    1    | Tr.loss: 0.073796 | Elapsed:   10.44  s | FPR 0.0003 -> TPR: 0.81 & F1: 0.90 | AUC: 0.9966
+    epoch 1/1 done (10s)
+[p2 m1 seed 1] diverse_500: TEST AUC 0.9663 | 12s
+/tmp/nebula/nebula/models/attention.py:48: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.transformer_encoder = TransformerEncoder(encoder_layers, nLayers)
+[p2 m3 seed 3] base logits recomputed vs stored: max |diff| 0.00e+00 (ok)
+[p2 m3 seed 3] threshold t (1% FPR on 24,668 January benign) = 1.2555
+WARNING:root: [!] Iniatialized TransformerEncoderChunksPE. Total trainable parameters: 3.3043e6
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 19:07:02: Train Epoch: 1 [  0  / 157  (0 %)] | Loss: 0.013992 | Elapsed: 0.10s | FPR 0.0003 -> TPR: 1.00 & F1: 1.00 | AUC: 1.0000
+WARNING:root: [*] Tue Dec  8 19:07:12 2026:    1    | Tr.loss: 0.036453 | Elapsed:   9.47   s | FPR 0.0003 -> TPR: 0.59 & F1: 0.74 | AUC: 0.9989
+    epoch 1/1 done (14s)
+[p2 m3 seed 3] control_0: TEST AUC 0.9711 | 15s
+/tmp/nebula/nebula/models/attention.py:48: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.transformer_encoder = TransformerEncoder(encoder_layers, nLayers)
+WARNING:root: [!] Iniatialized TransformerEncoderChunksPE. Total trainable parameters: 3.3043e6
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 19:07:18: Train Epoch: 1 [  0  / 173  (0 %)] | Loss: 0.257571 | Elapsed: 0.10s | FPR 0.0003 -> TPR: 0.71 & F1: 0.83 | AUC: 0.9792
+WARNING:root: [*] Tue Dec  8 19:07:29 2026:    1    | Tr.loss: 0.055422 | Elapsed:   10.35  s | FPR 0.0003 -> TPR: 0.69 & F1: 0.82 | AUC: 0.9978
+    epoch 1/1 done (15s)
+[p2 m3 seed 3] random_50: TEST AUC 0.9722 | 17s
+/tmp/nebula/nebula/models/attention.py:48: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.transformer_encoder = TransformerEncoder(encoder_layers, nLayers)
+WARNING:root: [!] Iniatialized TransformerEncoderChunksPE. Total trainable parameters: 3.3043e6
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 19:07:35: Train Epoch: 1 [  0  / 173  (0 %)] | Loss: 0.246663 | Elapsed: 0.10s | FPR 0.0003 -> TPR: 0.65 & F1: 0.79 | AUC: 0.9763
+WARNING:root: [*] Tue Dec  8 19:07:45 2026:    1    | Tr.loss: 0.082621 | Elapsed:   10.41  s | FPR 0.0003 -> TPR: 0.64 & F1: 0.78 | AUC: 0.9952
+    epoch 1/1 done (16s)
+[p2 m3 seed 3] uncertain_50: TEST AUC 0.9695 | 17s
+/tmp/nebula/nebula/models/attention.py:48: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.transformer_encoder = TransformerEncoder(encoder_layers, nLayers)
+WARNING:root: [!] Iniatialized TransformerEncoderChunksPE. Total trainable parameters: 3.3043e6
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 19:07:52: Train Epoch: 1 [  0  / 173  (0 %)] | Loss: 0.255654 | Elapsed: 0.09s | FPR 0.0003 -> TPR: 0.66 & F1: 0.80 | AUC: 0.9707
+WARNING:root: [*] Tue Dec  8 19:08:02 2026:    1    | Tr.loss: 0.094351 | Elapsed:   10.19  s | FPR 0.0003 -> TPR: 0.59 & F1: 0.74 | AUC: 0.9940
+    epoch 1/1 done (15s)
+[p2 m3 seed 3] diverse_50: TEST AUC 0.9702 | 16s
+/tmp/nebula/nebula/models/attention.py:48: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.transformer_encoder = TransformerEncoder(encoder_layers, nLayers)
+WARNING:root: [!] Iniatialized TransformerEncoderChunksPE. Total trainable parameters: 3.3043e6
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 19:08:08: Train Epoch: 1 [  0  / 174  (0 %)] | Loss: 0.003601 | Elapsed: 0.10s | FPR 0.0003 -> TPR: 1.00 & F1: 1.00 | AUC: 1.0000
+WARNING:root: [*] Tue Dec  8 19:08:18 2026:    1    | Tr.loss: 0.052257 | Elapsed:   10.48  s | FPR 0.0003 -> TPR: 0.53 & F1: 0.69 | AUC: 0.9978
+    epoch 1/1 done (16s)
+[p2 m3 seed 3] random_200: TEST AUC 0.9734 | 17s
+/tmp/nebula/nebula/models/attention.py:48: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.transformer_encoder = TransformerEncoder(encoder_layers, nLayers)
+WARNING:root: [!] Iniatialized TransformerEncoderChunksPE. Total trainable parameters: 3.3043e6
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 19:08:25: Train Epoch: 1 [  0  / 174  (0 %)] | Loss: 0.103656 | Elapsed: 0.10s | FPR 0.0003 -> TPR: 0.95 & F1: 0.98 | AUC: 0.9942
+WARNING:root: [*] Tue Dec  8 19:08:35 2026:    1    | Tr.loss: 0.095537 | Elapsed:   10.36  s | FPR 0.0003 -> TPR: 0.54 & F1: 0.70 | AUC: 0.9934
+    epoch 1/1 done (16s)
+[p2 m3 seed 3] uncertain_200: TEST AUC 0.9715 | 17s
+/tmp/nebula/nebula/models/attention.py:48: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.transformer_encoder = TransformerEncoder(encoder_layers, nLayers)
+WARNING:root: [!] Iniatialized TransformerEncoderChunksPE. Total trainable parameters: 3.3043e6
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 19:08:42: Train Epoch: 1 [  0  / 174  (0 %)] | Loss: 0.094854 | Elapsed: 0.10s | FPR 0.0003 -> TPR: 0.97 & F1: 0.98 | AUC: 0.9939
+WARNING:root: [*] Tue Dec  8 19:08:52 2026:    1    | Tr.loss: 0.097811 | Elapsed:   10.22  s | FPR 0.0003 -> TPR: 0.59 & F1: 0.75 | AUC: 0.9935
+    epoch 1/1 done (15s)
+[p2 m3 seed 3] diverse_200: TEST AUC 0.9731 | 16s
+/tmp/nebula/nebula/models/attention.py:48: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.transformer_encoder = TransformerEncoder(encoder_layers, nLayers)
+WARNING:root: [!] Iniatialized TransformerEncoderChunksPE. Total trainable parameters: 3.3043e6
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 19:08:58: Train Epoch: 1 [  0  / 173  (0 %)] | Loss: 0.175486 | Elapsed: 0.10s | FPR 0.0003 -> TPR: 0.71 & F1: 0.83 | AUC: 0.9866
+WARNING:root: [*] Tue Dec  8 19:09:08 2026:    1    | Tr.loss: 0.049204 | Elapsed:   10.39  s | FPR 0.0003 -> TPR: 0.72 & F1: 0.84 | AUC: 0.9980
+    epoch 1/1 done (16s)
+[p2 m3 seed 3] random_500: TEST AUC 0.9729 | 17s
+/tmp/nebula/nebula/models/attention.py:48: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.transformer_encoder = TransformerEncoder(encoder_layers, nLayers)
+WARNING:root: [!] Iniatialized TransformerEncoderChunksPE. Total trainable parameters: 3.3043e6
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 19:09:15: Train Epoch: 1 [  0  / 173  (0 %)] | Loss: 0.247339 | Elapsed: 0.10s | FPR 0.0003 -> TPR: 0.64 & F1: 0.78 | AUC: 0.9774
+WARNING:root: [*] Tue Dec  8 19:09:25 2026:    1    | Tr.loss: 0.092463 | Elapsed:   10.76  s | FPR 0.0003 -> TPR: 0.64 & F1: 0.78 | AUC: 0.9942
+    epoch 1/1 done (16s)
+[p2 m3 seed 3] uncertain_500: TEST AUC 0.9726 | 17s
+/tmp/nebula/nebula/models/attention.py:48: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.transformer_encoder = TransformerEncoder(encoder_layers, nLayers)
+WARNING:root: [!] Iniatialized TransformerEncoderChunksPE. Total trainable parameters: 3.3043e6
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 19:09:32: Train Epoch: 1 [  0  / 173  (0 %)] | Loss: 0.236327 | Elapsed: 0.10s | FPR 0.0003 -> TPR: 0.70 & F1: 0.83 | AUC: 0.9822
+WARNING:root: [*] Tue Dec  8 19:09:42 2026:    1    | Tr.loss: 0.077088 | Elapsed:   10.11  s | FPR 0.0003 -> TPR: 0.61 & F1: 0.76 | AUC: 0.9958
+    epoch 1/1 done (15s)
+[p2 m3 seed 3] diverse_500: TEST AUC 0.9726 | 16s
+/tmp/nebula/nebula/models/attention.py:48: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.transformer_encoder = TransformerEncoder(encoder_layers, nLayers)
+[p2 m1 seed 3] base logits recomputed vs stored: max |diff| 0.00e+00 (ok)
+[p2 m1 seed 3] threshold t (1% FPR on 24,668 January benign) = 1.8911
+WARNING:root: [!] Iniatialized TransformerEncoderChunksPE. Total trainable parameters: 5.3973e6
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 19:09:49: Train Epoch: 1 [  0  / 157  (0 %)] | Loss: 0.007863 | Elapsed: 0.06s | FPR 0.0003 -> TPR: 1.00 & F1: 1.00 | AUC: 1.0000
+WARNING:root: [*] Tue Dec  8 19:09:58 2026:    1    | Tr.loss: 0.048470 | Elapsed:   9.17   s | FPR 0.0003 -> TPR: 0.00 & F1: 0.00 | AUC: 0.9985
+    epoch 1/1 done (9s)
+[p2 m1 seed 3] control_0: TEST AUC 0.9644 | 10s
+/tmp/nebula/nebula/models/attention.py:48: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.transformer_encoder = TransformerEncoder(encoder_layers, nLayers)
+WARNING:root: [!] Iniatialized TransformerEncoderChunksPE. Total trainable parameters: 5.3973e6
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 19:09:59: Train Epoch: 1 [  0  / 173  (0 %)] | Loss: 0.490194 | Elapsed: 0.06s | FPR 0.0003 -> TPR: 0.00 & F1: 0.00 | AUC: 0.9692
+WARNING:root: [*] Tue Dec  8 19:10:09 2026:    1    | Tr.loss: 0.057835 | Elapsed:   10.16  s | FPR 0.0003 -> TPR: 0.00 & F1: 0.00 | AUC: 0.9978
+    epoch 1/1 done (10s)
+[p2 m1 seed 3] random_50: TEST AUC 0.9618 | 11s
+/tmp/nebula/nebula/models/attention.py:48: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.transformer_encoder = TransformerEncoder(encoder_layers, nLayers)
+WARNING:root: [!] Iniatialized TransformerEncoderChunksPE. Total trainable parameters: 5.3973e6
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 19:10:11: Train Epoch: 1 [  0  / 173  (0 %)] | Loss: 0.418405 | Elapsed: 0.06s | FPR 0.0003 -> TPR: 0.00 & F1: 0.00 | AUC: 0.9718
+WARNING:root: [*] Tue Dec  8 19:10:21 2026:    1    | Tr.loss: 0.051337 | Elapsed:   10.39  s | FPR 0.0003 -> TPR: 0.00 & F1: 0.00 | AUC: 0.9981
+    epoch 1/1 done (10s)
+[p2 m1 seed 3] uncertain_50: TEST AUC 0.9621 | 12s
+/tmp/nebula/nebula/models/attention.py:48: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.transformer_encoder = TransformerEncoder(encoder_layers, nLayers)
+WARNING:root: [!] Iniatialized TransformerEncoderChunksPE. Total trainable parameters: 5.3973e6
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 19:10:22: Train Epoch: 1 [  0  / 173  (0 %)] | Loss: 0.433516 | Elapsed: 0.06s | FPR 0.0003 -> TPR: 0.00 & F1: 0.00 | AUC: 0.9740
+WARNING:root: [*] Tue Dec  8 19:10:32 2026:    1    | Tr.loss: 0.073062 | Elapsed:   10.17  s | FPR 0.0003 -> TPR: 0.00 & F1: 0.00 | AUC: 0.9967
+    epoch 1/1 done (10s)
+[p2 m1 seed 3] diverse_50: TEST AUC 0.9591 | 11s
+/tmp/nebula/nebula/models/attention.py:48: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.transformer_encoder = TransformerEncoder(encoder_layers, nLayers)
+WARNING:root: [!] Iniatialized TransformerEncoderChunksPE. Total trainable parameters: 5.3973e6
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 19:10:34: Train Epoch: 1 [  0  / 174  (0 %)] | Loss: 0.045835 | Elapsed: 0.06s | FPR 0.0003 -> TPR: 0.98 & F1: 0.99 | AUC: 0.9995
+WARNING:root: [*] Tue Dec  8 19:10:44 2026:    1    | Tr.loss: 0.055164 | Elapsed:   10.09  s | FPR 0.0003 -> TPR: 0.00 & F1: 0.00 | AUC: 0.9983
+    epoch 1/1 done (10s)
+[p2 m1 seed 3] random_200: TEST AUC 0.9761 | 11s
+/tmp/nebula/nebula/models/attention.py:48: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.transformer_encoder = TransformerEncoder(encoder_layers, nLayers)
+WARNING:root: [!] Iniatialized TransformerEncoderChunksPE. Total trainable parameters: 5.3973e6
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 19:10:45: Train Epoch: 1 [  0  / 174  (0 %)] | Loss: 0.087719 | Elapsed: 0.06s | FPR 0.0003 -> TPR: 0.91 & F1: 0.95 | AUC: 0.9954
+WARNING:root: [*] Tue Dec  8 19:10:55 2026:    1    | Tr.loss: 0.062158 | Elapsed:   10.18  s | FPR 0.0003 -> TPR: 0.00 & F1: 0.00 | AUC: 0.9977
+    epoch 1/1 done (10s)
+[p2 m1 seed 3] uncertain_200: TEST AUC 0.9654 | 11s
+/tmp/nebula/nebula/models/attention.py:48: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.transformer_encoder = TransformerEncoder(encoder_layers, nLayers)
+WARNING:root: [!] Iniatialized TransformerEncoderChunksPE. Total trainable parameters: 5.3973e6
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 19:10:57: Train Epoch: 1 [  0  / 174  (0 %)] | Loss: 0.127577 | Elapsed: 0.06s | FPR 0.0003 -> TPR: 0.95 & F1: 0.97 | AUC: 0.9888
+WARNING:root: [*] Tue Dec  8 19:11:07 2026:    1    | Tr.loss: 0.094443 | Elapsed:   10.15  s | FPR 0.0003 -> TPR: 0.00 & F1: 0.00 | AUC: 0.9948
+    epoch 1/1 done (10s)
+[p2 m1 seed 3] diverse_200: TEST AUC 0.9683 | 11s
+/tmp/nebula/nebula/models/attention.py:48: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.transformer_encoder = TransformerEncoder(encoder_layers, nLayers)
+WARNING:root: [!] Iniatialized TransformerEncoderChunksPE. Total trainable parameters: 5.3973e6
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 19:11:08: Train Epoch: 1 [  0  / 173  (0 %)] | Loss: 0.391626 | Elapsed: 0.06s | FPR 0.0003 -> TPR: 0.00 & F1: 0.00 | AUC: 0.9769
+WARNING:root: [*] Tue Dec  8 19:11:18 2026:    1    | Tr.loss: 0.058221 | Elapsed:   10.36  s | FPR 0.0003 -> TPR: 0.00 & F1: 0.00 | AUC: 0.9978
+    epoch 1/1 done (10s)
+[p2 m1 seed 3] random_500: TEST AUC 0.9700 | 12s
+/tmp/nebula/nebula/models/attention.py:48: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.transformer_encoder = TransformerEncoder(encoder_layers, nLayers)
+WARNING:root: [!] Iniatialized TransformerEncoderChunksPE. Total trainable parameters: 5.3973e6
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 19:11:20: Train Epoch: 1 [  0  / 173  (0 %)] | Loss: 0.414909 | Elapsed: 0.06s | FPR 0.0003 -> TPR: 0.00 & F1: 0.00 | AUC: 0.9745
+WARNING:root: [*] Tue Dec  8 19:11:30 2026:    1    | Tr.loss: 0.067174 | Elapsed:   10.04  s | FPR 0.0003 -> TPR: 0.00 & F1: 0.00 | AUC: 0.9971
+    epoch 1/1 done (10s)
+[p2 m1 seed 3] uncertain_500: TEST AUC 0.9656 | 11s
+/tmp/nebula/nebula/models/attention.py:48: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.transformer_encoder = TransformerEncoder(encoder_layers, nLayers)
+WARNING:root: [!] Iniatialized TransformerEncoderChunksPE. Total trainable parameters: 5.3973e6
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 19:11:31: Train Epoch: 1 [  0  / 173  (0 %)] | Loss: 0.400886 | Elapsed: 0.06s | FPR 0.0003 -> TPR: 0.00 & F1: 0.00 | AUC: 0.9784
+WARNING:root: [*] Tue Dec  8 19:11:41 2026:    1    | Tr.loss: 0.085155 | Elapsed:   10.13  s | FPR 0.0003 -> TPR: 0.00 & F1: 0.00 | AUC: 0.9957
+    epoch 1/1 done (10s)
+[p2 m1 seed 3] diverse_500: TEST AUC 0.9670 | 11s

@@ -11,4 +11,5 @@ Job G Part 1 measured the same 42 trainings: training seconds summed over runs 1
 
 | time (UTC) | event |
 |---|---|
-| 2026-12-09 15:30 | NOTES.md (pre-registration) and this estimate committed before any training or scoring run. |
+| 2026-12-09 14:58 | NOTES.md (pre-registration) and this estimate committed before any training or scoring run. |
+| 2026-12-09 15:00 | Kernels pushed on `msingh9365` (GPU T4 x2): `nebula-nv-a` (shard 0) and `nebula-nv-b` (shard 1), 24 jobs each (21 LOFO runs + 3 reference scorings), datasets `gs-fix-inputs`, `gs-fix-models`, `nebula-groupsplit`. CPU smoke test of `nv_train` (M1 and M3 LOFO, both reference models, 400 rows) passed before launch. nv-a RUNNING at once; nv-b QUEUED. |

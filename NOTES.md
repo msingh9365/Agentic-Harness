@@ -1171,3 +1171,6 @@ Detection of April malware after the same edit (1% threshold, %): the malware-on
 
 ## 31. Job G (drift): leave one family out and a small labelling budget (branch `gpu-drift`; pre-registered in `results/drift/NOTES.md` before any training)
 **April openings:** 35 = Job G Part 1 (the 42 leave-one-family-out models, April logits of all 17,402 reports, once per model, plus the D1 reproduction runs) and 36 = Job G Part 2 (TEST half of the B1 split only, once per fine-tuned model, 100 models). Numbering continues 30.9; openings of other jobs are recorded in their own NOTES. Results and plain-English summary: `results/drift/README.md`. Kernel account `msingh9365`.
+
+## 32. Job H (unfamiliar-report alarm; branch `gpu-novelty`; pre-registered in `results/novelty/NOTES.md` before any training or scoring)
+**April opening:** 37 = Job H (the 42 retrained leave-one-family-out models, whose logits equal opening 35 exactly by check H1, and the final M1 / M3 seeds 0-2: April logits, novelty scores N0/N1/N2 and head-input embeddings, once per model). Kernel account `msingh9365`. Result: the combined alarm (score 0.5% + novelty 0.5%) does not raise detection of the never-seen family (M1 +1.9 points, not resolved; M3 -7.4, resolved worse) and costs 2-3 points on the seen families; details in `results/novelty/README.md`.

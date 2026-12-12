@@ -61,3 +61,7 @@ Gate step: **none**. April step (only if the gate is passed): one opening, as se
 ## Deviations
 
 (none yet)
+
+## Outcome note (added after the fold-9 gate runs; no April number exists)
+
+Fold 9 fails condition (ii): mean R20 0.435 < 0.473 - 0.02. The gate needs both folds, so the gate is failed whatever fold 4 shows. Section 4 is not run and April is not opened. No rule was changed after seeing results. Fold 4 is added as context when its kernel (queued at Kaggle) finishes.

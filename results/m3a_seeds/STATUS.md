@@ -8,3 +8,4 @@
 |---|---|
 | 2026-12-12 | Branch `gpu-m3a-seeds` from `main-results` (f247c11). `NOTES.md` (pre-registration), `baseline/m3a_gate.py` and its test committed BEFORE any training. Test also reproduces Job F's verdict from its seeds 0-2 (fold 9 fails on R20 only, fold 4 passes). |
 | 2026-12-12 14:56 | Gate kernels pushed (GPU T4): `msingh9365/nebula-m3a-g9` (fold 9) and `msingh9365/nebula-m3a-g4` (fold 4); units m3ref,m3A; seeds 3-12; 3 epochs. At 14:58 g9 RUNNING, g4 QUEUED. |
+| 2026-12-12 15:45 | g9 COMPLETE (about 45 min wall). Outputs (json, npz validation scores, logs) downloaded to `runs/mi_f9`, `runs/logs_f9`. g4 still QUEUED. |

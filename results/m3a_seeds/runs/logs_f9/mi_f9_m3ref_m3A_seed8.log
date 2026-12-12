@@ -1,0 +1,30 @@
+/tmp/nebula/nebula/models/attention.py:48: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.transformer_encoder = TransformerEncoder(encoder_layers, nLayers)
+WARNING:root: [!] Iniatialized TransformerEncoderChunksPE. Total trainable parameters: 3.3043e6
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 15:12:56: Train Epoch: 1 [  0  / 694  (0 %)] | Loss: 0.692228 | Elapsed: 0.58s | FPR 0.0003 -> TPR: 0.03 & F1: 0.05 | AUC: 0.5577
+WARNING:root: [*] Sat Dec 12 15:13:37 2026:    1    | Tr.loss: 0.160183 | Elapsed:   41.31  s | FPR 0.0003 -> TPR: 0.39 & F1: 0.56 | AUC: 0.9819
+[mi_f9 m3ref seed 8] epoch 1: train loss 0.1602 | val pAUC@1e-2 0.458 AUC 0.9388 TPR@1e-2 0.488 | det R20 0.444 R100 0.109 A200 0.272 A1000 0.272 IL 0.273 | FPR A1000 0.004 IL 0.004 | 56s
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 15:13:51: Train Epoch: 1 [  0  / 694  (0 %)] | Loss: 0.080943 | Elapsed: 0.10s | FPR 0.0003 -> TPR: 0.99 & F1: 0.99 | AUC: 0.9989
+WARNING:root: [*] Sat Dec 12 15:14:33 2026:    1    | Tr.loss: 0.063991 | Elapsed:   42.13  s | FPR 0.0003 -> TPR: 0.60 & F1: 0.75 | AUC: 0.9968
+[mi_f9 m3ref seed 8] epoch 2: train loss 0.0640 | val pAUC@1e-2 0.471 AUC 0.9499 TPR@1e-2 0.639 | det R20 0.474 R100 0.071 A200 0.372 A1000 0.372 IL 0.374 | FPR A1000 0.004 IL 0.004 | 57s
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 15:14:49: Train Epoch: 1 [  0  / 694  (0 %)] | Loss: 0.067294 | Elapsed: 0.10s | FPR 0.0003 -> TPR: 0.97 & F1: 0.98 | AUC: 0.9976
+WARNING:root: [*] Sat Dec 12 15:15:30 2026:    1    | Tr.loss: 0.050851 | Elapsed:   41.25  s | FPR 0.0003 -> TPR: 0.65 & F1: 0.79 | AUC: 0.9979
+[mi_f9 m3ref seed 8] epoch 3: train loss 0.0509 | val pAUC@1e-2 0.458 AUC 0.9613 TPR@1e-2 0.526 | det R20 0.507 R100 0.083 A200 0.259 A1000 0.259 IL 0.259 | FPR A1000 0.004 IL 0.004 | 57s
+/tmp/nebula/nebula/models/attention.py:48: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.transformer_encoder = TransformerEncoder(encoder_layers, nLayers)
+WARNING:root: [!] Iniatialized TransformerEncoderChunksPE. Total trainable parameters: 3.3043e6
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 15:15:50: Train Epoch: 1 [  0  / 694  (0 %)] | Loss: 0.692339 | Elapsed: 0.10s | FPR 0.0003 -> TPR: 0.03 & F1: 0.05 | AUC: 0.5499
+WARNING:root: [*] Sat Dec 12 15:16:32 2026:    1    | Tr.loss: 0.159675 | Elapsed:   42.13  s | FPR 0.0003 -> TPR: 0.27 & F1: 0.43 | AUC: 0.9820
+[mi_f9 m3A seed 8] epoch 1: train loss 0.1597 | val pAUC@1e-2 0.464 AUC 0.9433 TPR@1e-2 0.491 | det R20 0.423 R100 0.132 A200 0.268 A1000 0.268 IL 0.270 | FPR A1000 0.003 IL 0.003 | 57s
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 15:16:49: Train Epoch: 1 [  0  / 694  (0 %)] | Loss: 0.116199 | Elapsed: 0.10s | FPR 0.0003 -> TPR: 0.88 & F1: 0.94 | AUC: 0.9921
+WARNING:root: [*] Sat Dec 12 15:17:31 2026:    1    | Tr.loss: 0.062611 | Elapsed:   42.21  s | FPR 0.0003 -> TPR: 0.53 & F1: 0.70 | AUC: 0.9969
+[mi_f9 m3A seed 8] epoch 2: train loss 0.0626 | val pAUC@1e-2 0.438 AUC 0.9561 TPR@1e-2 0.492 | det R20 0.424 R100 0.145 A200 0.299 A1000 0.299 IL 0.300 | FPR A1000 0.002 IL 0.003 | 58s
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 15:17:46: Train Epoch: 1 [  0  / 694  (0 %)] | Loss: 0.031499 | Elapsed: 0.10s | FPR 0.0003 -> TPR: 1.00 & F1: 1.00 | AUC: 1.0000
+WARNING:root: [*] Sat Dec 12 15:18:28 2026:    1    | Tr.loss: 0.048760 | Elapsed:   41.70  s | FPR 0.0003 -> TPR: 0.76 & F1: 0.86 | AUC: 0.9981
+[mi_f9 m3A seed 8] epoch 3: train loss 0.0488 | val pAUC@1e-2 0.465 AUC 0.9453 TPR@1e-2 0.511 | det R20 0.431 R100 0.141 A200 0.315 A1000 0.315 IL 0.314 | FPR A1000 0.004 IL 0.004 | 57s

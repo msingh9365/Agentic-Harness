@@ -1,0 +1,143 @@
+{
+ "model": "m1",
+ "seed": 2,
+ "t": 2.6581108570098877,
+ "jan20_sha256": "17469fedf7d7bbbbad18f578165957eb0d796938f2c1d3f2a015b2fc38bbd59e",
+ "n_jan20": 15060,
+ "base_recompute_max_diff": 0.0,
+ "runs": {
+  "control_0": {
+   "k": 0,
+   "strategy": "control",
+   "n_train": 15060,
+   "repeats": 0,
+   "test_auc": 0.9640439540384791,
+   "seconds": 10.5,
+   "chosen_malware": null,
+   "chosen_groups": null,
+   "edited_epoch1": null
+  },
+  "random_50": {
+   "k": 50,
+   "strategy": "random",
+   "n_train": 16560,
+   "repeats": 30,
+   "test_auc": 0.9667773355701086,
+   "seconds": 11.2,
+   "chosen_malware": 20,
+   "chosen_groups": 34,
+   "edited_epoch1": null
+  },
+  "uncertain_50": {
+   "k": 50,
+   "strategy": "uncertain",
+   "n_train": 16560,
+   "repeats": 30,
+   "test_auc": 0.9624560716984751,
+   "seconds": 11.3,
+   "chosen_malware": 41,
+   "chosen_groups": 20,
+   "edited_epoch1": null
+  },
+  "diverse_50": {
+   "k": 50,
+   "strategy": "diverse",
+   "n_train": 16560,
+   "repeats": 30,
+   "test_auc": 0.9659950198993452,
+   "seconds": 11.1,
+   "chosen_malware": 31,
+   "chosen_groups": 50,
+   "edited_epoch1": null
+  },
+  "random_200": {
+   "k": 200,
+   "strategy": "random",
+   "n_train": 16660,
+   "repeats": 8,
+   "test_auc": 0.9691399002342063,
+   "seconds": 11.3,
+   "chosen_malware": 105,
+   "chosen_groups": 109,
+   "edited_epoch1": null
+  },
+  "uncertain_200": {
+   "k": 200,
+   "strategy": "uncertain",
+   "n_train": 16660,
+   "repeats": 8,
+   "test_auc": 0.9641341503646459,
+   "seconds": 11.5,
+   "chosen_malware": 180,
+   "chosen_groups": 50,
+   "edited_epoch1": null
+  },
+  "diverse_200": {
+   "k": 200,
+   "strategy": "diverse",
+   "n_train": 16660,
+   "repeats": 8,
+   "test_auc": 0.9688587240086008,
+   "seconds": 11.5,
+   "chosen_malware": 86,
+   "chosen_groups": 200,
+   "edited_epoch1": null
+  },
+  "random_500": {
+   "k": 500,
+   "strategy": "random",
+   "n_train": 16560,
+   "repeats": 3,
+   "test_auc": 0.965883619832429,
+   "seconds": 11.3,
+   "chosen_malware": 219,
+   "chosen_groups": 194,
+   "edited_epoch1": null
+  },
+  "uncertain_500": {
+   "k": 500,
+   "strategy": "uncertain",
+   "n_train": 16560,
+   "repeats": 3,
+   "test_auc": 0.9641055472495385,
+   "seconds": 11.2,
+   "chosen_malware": 426,
+   "chosen_groups": 120,
+   "edited_epoch1": null
+  },
+  "diverse_500": {
+   "k": 500,
+   "strategy": "diverse",
+   "n_train": 16560,
+   "repeats": 3,
+   "test_auc": 0.9667212992014526,
+   "seconds": 11.6,
+   "chosen_malware": 136,
+   "chosen_groups": 500,
+   "edited_epoch1": null
+  }
+ },
+ "seconds": 117.8,
+ "env": {
+  "python": "3.13.16",
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "cpus": 4,
+  "torch": "2.11.0+cu130",
+  "cuda_available": true,
+  "gpu": "Tesla T4",
+  "gpu_count": 1,
+  "gpu_mem_gb": 14.6,
+  "numpy": "2.1.3",
+  "sklearn": "1.6.1",
+  "sentencepiece": "0.2.2",
+  "lightning": "2.6.6",
+  "torchmetrics": "1.9.0",
+  "pandas": "2.3.3"
+ },
+ "nebula": {
+  "nebula_root": "/tmp/nebula",
+  "nebula_commit": "1343ae170ef32b01a75d2dd5fb906b5541f073df",
+  "commit_is_pinned": true,
+  "patches_applied": true
+ }
+}

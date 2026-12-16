@@ -1,0 +1,20 @@
+{
+ "april_counts": [
+  8003,
+  1940,
+  1684,
+  252,
+  1041,
+  2139,
+  1258,
+  1085
+ ],
+ "unseen_reports": 11073,
+ "groups": 2509,
+ "collapse_guard": "passed",
+ "bootstrap": {
+  "resamples": 1000,
+  "seed": 0,
+  "order": "stratified first, then cluster, one generator"
+ }
+}

@@ -46,4 +46,4 @@ Step S: 20 runs x 5 epochs on 66,580 reports, M1 about 0.6 min/epoch, M3 about 1
 `results/families/README.md` in plain English, `STATUS.md` (kernels, accounts, GPU time, deviations), `selection_tables.md`, `choice.json`, `tables.md`, `fig_confusion.png`, `checks.json`, `results.json`. April opening recorded in the root NOTES list. Push the branch; do not merge into `main-results`.
 
 ## Deviations
-(none yet)
+(1) Branch name as stated at the top. (2) Step F kernel version 1 lacked the choice file and produced no runs; version 2 is the run used (STATUS). No design change.

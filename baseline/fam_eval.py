@@ -249,7 +249,7 @@ def write_tables(R, out):
         L.append(f"| {c} | {s} | {100 * e['diff']:+.1f} | [{100 * e['ci_strat'][0]:+.1f}, {100 * e['ci_strat'][1]:+.1f}] | [{100 * e['ci_cluster'][0]:+.1f}, {100 * e['ci_cluster'][1]:+.1f}] | "
                  f"{e['seeds_up']} / {e['seeds_down']} | {'**yes**' if e['resolved'] else 'no'} |")
     for key in ["clean/all", "clean/seen", "clean/unseen", "random_20_prepend/all", "random_100_prepend/all"]:
-        L += ["", f"## Per class, {key} (recall / precision / F1, points)", "", "| class | April n | MC-M1 | MC-M3 | LGBM-MC |", "|---|---|---|---|---|"]
+        L += ["", f"## Per class, {key} (recall / precision / F1, points)", "", "| class | April n (whole April) | MC-M1 | MC-M3 | LGBM-MC |", "|---|---|---|---|---|"]
         for c in range(K):
             row = [f"{pts(R['point'][m][key]['recall_mean'][c])} / {pts(R['point'][m][key]['precision_mean'][c])} / {pts(R['point'][m][key]['f1_mean'][c])}" for m in ("m1", "m3", "lgbm")]
             L.append(f"| {CLASSES[c]} | {APR_COUNTS[c]:,} | " + " | ".join(row) + " |")

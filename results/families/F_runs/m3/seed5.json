@@ -1,0 +1,91 @@
+{
+ "step": "F",
+ "model": "m3",
+ "seed": 5,
+ "lr": 0.001,
+ "choice": {
+  "weights": "balanced",
+  "epoch": 1,
+  "val_macro_f1_mean": 0.6079039140063791,
+  "val_macro_f1_seeds": [
+   0.6473,
+   0.564,
+   0.6384,
+   0.6121,
+   0.5778
+  ],
+  "tied": [
+   [
+    "balanced",
+    1
+   ],
+   [
+    "balanced",
+    2
+   ]
+  ],
+  "excluded_by_guard": [],
+  "best": [
+   "balanced",
+   2
+  ],
+  "best_mean": 0.6190809123766865,
+  "se": 0.02343373824934269
+ },
+ "train": {
+  "n_train": 75298,
+  "class_counts": [
+   24668,
+   11061,
+   6891,
+   8243,
+   4378,
+   9627,
+   1697,
+   8733
+  ],
+  "class_weights": [
+   0.381557,
+   0.85094,
+   1.365876,
+   1.141848,
+   2.149897,
+   0.977693,
+   5.546405,
+   1.07778
+  ],
+  "edited": [
+   37699
+  ],
+  "epoch_seconds": [
+   72.4
+  ]
+ },
+ "sets": [
+  "clean",
+  "random_20_prepend",
+  "random_100_prepend"
+ ],
+ "env": {
+  "python": "3.13.16",
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "cpus": 4,
+  "torch": "2.11.0+cu130",
+  "cuda_available": true,
+  "gpu": "Tesla T4",
+  "gpu_count": 1,
+  "gpu_mem_gb": 14.6,
+  "numpy": "2.1.3",
+  "sklearn": "1.6.1",
+  "sentencepiece": "0.2.2",
+  "lightning": "2.6.6",
+  "torchmetrics": "1.9.0",
+  "pandas": "2.3.3"
+ },
+ "nebula": {
+  "nebula_root": "/tmp/nebula",
+  "nebula_commit": "1343ae170ef32b01a75d2dd5fb906b5541f073df",
+  "commit_is_pinned": true,
+  "patches_applied": true
+ }
+}

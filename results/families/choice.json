@@ -1,0 +1,72 @@
+{
+ "rule": "NOTES section 3: guard 0.2; highest mean val macro-F1; one-SE ties -> fewest epochs, plain, lower val CE",
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "m1": {
+  "weights": "plain",
+  "epoch": 2,
+  "val_macro_f1_mean": 0.6643054646729238,
+  "val_macro_f1_seeds": [
+   0.6809,
+   0.612,
+   0.6727,
+   0.6898,
+   0.6662
+  ],
+  "tied": [
+   [
+    "plain",
+    2
+   ],
+   [
+    "plain",
+    5
+   ],
+   [
+    "balanced",
+    5
+   ]
+  ],
+  "excluded_by_guard": [],
+  "best": [
+   "plain",
+   2
+  ],
+  "best_mean": 0.6643054646729238,
+  "se": 0.013671389725835618
+ },
+ "m3": {
+  "weights": "balanced",
+  "epoch": 1,
+  "val_macro_f1_mean": 0.6079039140063791,
+  "val_macro_f1_seeds": [
+   0.6473,
+   0.564,
+   0.6384,
+   0.6121,
+   0.5778
+  ],
+  "tied": [
+   [
+    "balanced",
+    1
+   ],
+   [
+    "balanced",
+    2
+   ]
+  ],
+  "excluded_by_guard": [],
+  "best": [
+   "balanced",
+   2
+  ],
+  "best_mean": 0.6190809123766865,
+  "se": 0.02343373824934269
+ }
+}

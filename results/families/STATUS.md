@@ -16,3 +16,6 @@ Stage B timings (T4): ATT+bal 371 s for 6 epochs on 66,580 reports (about 1.0-1.
 | time (UTC) | event |
 |---|---|
 | 2026-12-16 13:36 | Step S kernel `msingh9365/nebula-fam-s` pushed (GPU T4 x2): 20 runs (MC-M1, MC-M3 x plain, balanced x seeds 0-4), 5 epochs each, fold-9 validation logits only. Datasets `gs-fix-inputs`, `nebula-groupsplit`. |
+| 2026-12-16 14:20 | `nebula-fam-s` COMPLETE: 43.3 min wall on T4 x2 (about 1.45 GPU-h), failed workers none. Outputs (json, logs) in `S_runs/`; validation logits kept outside the repo. |
+| 2026-12-16 14:22 | `fam_select` applied once: **MC-M1 = plain, 2 epochs** (val macro-F1 0.664; tied: plain 5, balanced 5); **MC-M3 = balanced, 1 epoch** (0.608; tied: balanced 2). No cell hit the guard. `choice.json`, `selection_tables.md` committed before step F. Note: rat validation F1 is about 0 in every cell (one rat group on fold 9). |
+| 2026-12-16 14:23 | Step F kernel `msingh9365/nebula-fam-f` version 1 pushed by mistake WITHOUT `baseline/fam_choice.json` in its code (a copy step failed); it cannot train (step F asserts the file). Version 2 with the file pushed at about 14:25 and is the run used. |

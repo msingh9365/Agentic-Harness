@@ -1,0 +1,290 @@
+[S m3 plain seed 0] training reports 66,580, validation 8,718
+/tmp/nebula/nebula/models/attention.py:48: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.transformer_encoder = TransformerEncoder(encoder_layers, nLayers)
+WARNING:root: [!] Iniatialized TransformerEncoderChunksPE. Total trainable parameters: 3.3048e6
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 13:38:26: Train Epoch: 1 [  0  / 694  (0 %)] | Loss: 2.077201 | Elapsed: 1.10s
+WARNING:root: [*] Wed Dec 16 13:39:05 2026:    1    | Tr.loss: 0.663540 | Elapsed:   39.62  s
+    epoch 1/5 done (60s)
+[S m3 plain seed 0] epoch 1: val macro-F1 0.6639 | val CE 1.4310 | per class 0.81 0.94 0.56 0.72 0.96 0.84 0.00 0.49
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 13:39:26: Train Epoch: 1 [  0  / 694  (0 %)] | Loss: 0.266624 | Elapsed: 0.09s
+WARNING:root: [*] Wed Dec 16 13:40:05 2026:    1    | Tr.loss: 0.301280 | Elapsed:   39.44  s
+    epoch 2/5 done (120s)
+[S m3 plain seed 0] epoch 2: val macro-F1 0.6242 | val CE 1.5688 | per class 0.83 0.94 0.30 0.57 0.94 0.86 0.00 0.55
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 13:40:26: Train Epoch: 1 [  0  / 694  (0 %)] | Loss: 0.265454 | Elapsed: 0.10s
+WARNING:root: [*] Wed Dec 16 13:41:06 2026:    1    | Tr.loss: 0.240036 | Elapsed:   39.62  s
+    epoch 3/5 done (181s)
+[S m3 plain seed 0] epoch 3: val macro-F1 0.4816 | val CE 1.8561 | per class 0.71 0.94 0.30 0.58 0.16 0.87 0.00 0.29
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 13:41:27: Train Epoch: 1 [  0  / 694  (0 %)] | Loss: 0.134888 | Elapsed: 0.09s
+WARNING:root: [*] Wed Dec 16 13:42:07 2026:    1    | Tr.loss: 0.207770 | Elapsed:   39.71  s
+    epoch 4/5 done (242s)
+[S m3 plain seed 0] epoch 4: val macro-F1 0.5608 | val CE 1.8570 | per class 0.77 0.94 0.62 0.72 0.05 0.87 0.00 0.52
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 13:42:28: Train Epoch: 1 [  0  / 694  (0 %)] | Loss: 0.161031 | Elapsed: 0.10s
+WARNING:root: [*] Wed Dec 16 13:43:08 2026:    1    | Tr.loss: 0.178734 | Elapsed:   39.48  s
+    epoch 5/5 done (303s)
+[S m3 plain seed 0] epoch 5: val macro-F1 0.5124 | val CE 2.3229 | per class 0.79 0.86 0.33 0.63 0.12 0.85 0.00 0.52
+[S m1 plain seed 0] training reports 66,580, validation 8,718
+/tmp/nebula/nebula/models/attention.py:48: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.transformer_encoder = TransformerEncoder(encoder_layers, nLayers)
+WARNING:root: [!] Iniatialized TransformerEncoderChunksPE. Total trainable parameters: 5.3978e6
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 13:43:21: Train Epoch: 1 [  0  / 694  (0 %)] | Loss: 2.024115 | Elapsed: 0.10s
+WARNING:root: [*] Wed Dec 16 13:44:01 2026:    1    | Tr.loss: 0.626102 | Elapsed:   39.94  s
+    epoch 1/5 done (40s)
+[S m1 plain seed 0] epoch 1: val macro-F1 0.6589 | val CE 1.5021 | per class 0.82 0.89 0.50 0.69 0.97 0.87 0.00 0.52
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 13:44:02: Train Epoch: 1 [  0  / 694  (0 %)] | Loss: 0.320999 | Elapsed: 0.06s
+WARNING:root: [*] Wed Dec 16 13:44:42 2026:    1    | Tr.loss: 0.313198 | Elapsed:   39.83  s
+    epoch 2/5 done (81s)
+[S m1 plain seed 0] epoch 2: val macro-F1 0.6809 | val CE 2.7179 | per class 0.86 0.93 0.51 0.76 0.97 0.89 0.00 0.54
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 13:44:43: Train Epoch: 1 [  0  / 694  (0 %)] | Loss: 0.271490 | Elapsed: 0.06s
+WARNING:root: [*] Wed Dec 16 13:45:23 2026:    1    | Tr.loss: 0.265490 | Elapsed:   39.64  s
+    epoch 3/5 done (122s)
+[S m1 plain seed 0] epoch 3: val macro-F1 0.6093 | val CE 2.1185 | per class 0.86 0.94 0.25 0.77 0.97 0.86 0.00 0.23
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 13:45:24: Train Epoch: 1 [  0  / 694  (0 %)] | Loss: 0.303659 | Elapsed: 0.06s
+WARNING:root: [*] Wed Dec 16 13:46:04 2026:    1    | Tr.loss: 0.249794 | Elapsed:   39.80  s
+    epoch 4/5 done (163s)
+[S m1 plain seed 0] epoch 4: val macro-F1 0.6507 | val CE 2.8170 | per class 0.87 0.94 0.44 0.68 0.85 0.89 0.00 0.53
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 13:46:05: Train Epoch: 1 [  0  / 694  (0 %)] | Loss: 0.089844 | Elapsed: 0.06s
+WARNING:root: [*] Wed Dec 16 13:46:45 2026:    1    | Tr.loss: 0.240962 | Elapsed:   39.55  s
+    epoch 5/5 done (204s)
+[S m1 plain seed 0] epoch 5: val macro-F1 0.6320 | val CE 2.3215 | per class 0.86 0.92 0.36 0.78 0.92 0.88 0.00 0.33
+[S m3 plain seed 1] training reports 66,580, validation 8,718
+/tmp/nebula/nebula/models/attention.py:48: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.transformer_encoder = TransformerEncoder(encoder_layers, nLayers)
+WARNING:root: [!] Iniatialized TransformerEncoderChunksPE. Total trainable parameters: 3.3048e6
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 13:47:06: Train Epoch: 1 [  0  / 694  (0 %)] | Loss: 2.077855 | Elapsed: 0.10s
+WARNING:root: [*] Wed Dec 16 13:47:46 2026:    1    | Tr.loss: 0.754245 | Elapsed:   39.91  s
+    epoch 1/5 done (60s)
+[S m3 plain seed 1] epoch 1: val macro-F1 0.4754 | val CE 1.6908 | per class 0.83 0.60 0.09 0.73 0.53 0.87 0.00 0.16
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 13:48:07: Train Epoch: 1 [  0  / 694  (0 %)] | Loss: 0.335059 | Elapsed: 0.10s
+WARNING:root: [*] Wed Dec 16 13:48:48 2026:    1    | Tr.loss: 0.330434 | Elapsed:   40.20  s
+    epoch 2/5 done (121s)
+[S m3 plain seed 1] epoch 2: val macro-F1 0.5110 | val CE 1.7624 | per class 0.83 0.94 0.30 0.59 0.09 0.85 0.00 0.47
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 13:49:09: Train Epoch: 1 [  0  / 694  (0 %)] | Loss: 0.405504 | Elapsed: 0.09s
+WARNING:root: [*] Wed Dec 16 13:49:49 2026:    1    | Tr.loss: 0.247022 | Elapsed:   40.02  s
+    epoch 3/5 done (183s)
+[S m3 plain seed 1] epoch 3: val macro-F1 0.4946 | val CE 1.6757 | per class 0.78 0.92 0.28 0.63 0.03 0.88 0.00 0.44
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 13:50:10: Train Epoch: 1 [  0  / 694  (0 %)] | Loss: 0.108057 | Elapsed: 0.09s
+WARNING:root: [*] Wed Dec 16 13:50:50 2026:    1    | Tr.loss: 0.207184 | Elapsed:   39.81  s
+    epoch 4/5 done (244s)
+[S m3 plain seed 1] epoch 4: val macro-F1 0.5147 | val CE 2.1254 | per class 0.79 0.95 0.30 0.63 0.03 0.89 0.00 0.53
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 13:51:12: Train Epoch: 1 [  0  / 694  (0 %)] | Loss: 0.135633 | Elapsed: 0.09s
+WARNING:root: [*] Wed Dec 16 13:51:52 2026:    1    | Tr.loss: 0.180410 | Elapsed:   40.08  s
+    epoch 5/5 done (305s)
+[S m3 plain seed 1] epoch 5: val macro-F1 0.5383 | val CE 2.0340 | per class 0.78 0.89 0.58 0.70 0.02 0.89 0.00 0.45
+[S m1 plain seed 1] training reports 66,580, validation 8,718
+/tmp/nebula/nebula/models/attention.py:48: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.transformer_encoder = TransformerEncoder(encoder_layers, nLayers)
+WARNING:root: [!] Iniatialized TransformerEncoderChunksPE. Total trainable parameters: 5.3978e6
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 13:51:53: Train Epoch: 1 [  0  / 694  (0 %)] | Loss: 2.186272 | Elapsed: 0.06s
+WARNING:root: [*] Wed Dec 16 13:52:33 2026:    1    | Tr.loss: 0.679560 | Elapsed:   39.54  s
+    epoch 1/5 done (40s)
+[S m1 plain seed 1] epoch 1: val macro-F1 0.6045 | val CE 1.2777 | per class 0.75 0.90 0.50 0.76 0.92 0.89 0.00 0.12
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 13:52:34: Train Epoch: 1 [  0  / 694  (0 %)] | Loss: 0.311271 | Elapsed: 0.06s
+WARNING:root: [*] Wed Dec 16 13:53:14 2026:    1    | Tr.loss: 0.323153 | Elapsed:   39.98  s
+    epoch 2/5 done (81s)
+[S m1 plain seed 1] epoch 2: val macro-F1 0.6120 | val CE 1.5683 | per class 0.86 0.93 0.34 0.73 0.96 0.89 0.00 0.18
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 13:53:15: Train Epoch: 1 [  0  / 694  (0 %)] | Loss: 0.248608 | Elapsed: 0.06s
+WARNING:root: [*] Wed Dec 16 13:53:55 2026:    1    | Tr.loss: 0.264065 | Elapsed:   40.05  s
+    epoch 3/5 done (122s)
+[S m1 plain seed 1] epoch 3: val macro-F1 0.6552 | val CE 2.0460 | per class 0.86 0.92 0.47 0.70 0.92 0.91 0.00 0.47
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 13:53:57: Train Epoch: 1 [  0  / 694  (0 %)] | Loss: 0.165493 | Elapsed: 0.06s
+WARNING:root: [*] Wed Dec 16 13:54:37 2026:    1    | Tr.loss: 0.243344 | Elapsed:   39.96  s
+    epoch 4/5 done (164s)
+[S m1 plain seed 1] epoch 4: val macro-F1 0.6042 | val CE 1.8513 | per class 0.85 0.92 0.28 0.68 0.94 0.91 0.00 0.25
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 13:54:38: Train Epoch: 1 [  0  / 694  (0 %)] | Loss: 0.426638 | Elapsed: 0.06s
+WARNING:root: [*] Wed Dec 16 13:55:18 2026:    1    | Tr.loss: 0.225598 | Elapsed:   39.69  s
+    epoch 5/5 done (205s)
+[S m1 plain seed 1] epoch 5: val macro-F1 0.6745 | val CE 3.0892 | per class 0.85 0.88 0.55 0.75 0.91 0.92 0.00 0.53
+[S m3 plain seed 2] training reports 66,580, validation 8,718
+/tmp/nebula/nebula/models/attention.py:48: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.transformer_encoder = TransformerEncoder(encoder_layers, nLayers)
+WARNING:root: [!] Iniatialized TransformerEncoderChunksPE. Total trainable parameters: 3.3048e6
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 13:55:40: Train Epoch: 1 [  0  / 694  (0 %)] | Loss: 2.078400 | Elapsed: 0.10s
+WARNING:root: [*] Wed Dec 16 13:56:20 2026:    1    | Tr.loss: 0.724582 | Elapsed:   40.38  s
+    epoch 1/5 done (62s)
+[S m3 plain seed 2] epoch 1: val macro-F1 0.5652 | val CE 1.5821 | per class 0.83 0.85 0.32 0.67 0.59 0.77 0.00 0.49
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 13:56:42: Train Epoch: 1 [  0  / 694  (0 %)] | Loss: 0.482060 | Elapsed: 0.10s
+WARNING:root: [*] Wed Dec 16 13:57:22 2026:    1    | Tr.loss: 0.336747 | Elapsed:   40.12  s
+    epoch 2/5 done (123s)
+[S m3 plain seed 2] epoch 2: val macro-F1 0.5460 | val CE 1.8930 | per class 0.84 0.85 0.31 0.62 0.57 0.79 0.00 0.40
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 13:57:43: Train Epoch: 1 [  0  / 694  (0 %)] | Loss: 0.210870 | Elapsed: 0.09s
+WARNING:root: [*] Wed Dec 16 13:58:23 2026:    1    | Tr.loss: 0.263348 | Elapsed:   39.95  s
+    epoch 3/5 done (184s)
+[S m3 plain seed 2] epoch 3: val macro-F1 0.6373 | val CE 1.7425 | per class 0.86 0.86 0.38 0.68 0.90 0.89 0.00 0.52
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 13:58:45: Train Epoch: 1 [  0  / 694  (0 %)] | Loss: 0.146129 | Elapsed: 0.10s
+WARNING:root: [*] Wed Dec 16 13:59:24 2026:    1    | Tr.loss: 0.221356 | Elapsed:   39.68  s
+    epoch 4/5 done (245s)
+[S m3 plain seed 2] epoch 4: val macro-F1 0.6771 | val CE 3.1530 | per class 0.85 0.94 0.67 0.68 0.86 0.87 0.00 0.55
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 13:59:45: Train Epoch: 1 [  0  / 694  (0 %)] | Loss: 0.094971 | Elapsed: 0.10s
+WARNING:root: [*] Wed Dec 16 14:00:25 2026:    1    | Tr.loss: 0.193996 | Elapsed:   40.20  s
+    epoch 5/5 done (306s)
+[S m3 plain seed 2] epoch 5: val macro-F1 0.5765 | val CE 3.3286 | per class 0.81 0.94 0.67 0.64 0.11 0.91 0.00 0.54
+[S m1 plain seed 2] training reports 66,580, validation 8,718
+/tmp/nebula/nebula/models/attention.py:48: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.transformer_encoder = TransformerEncoder(encoder_layers, nLayers)
+WARNING:root: [!] Iniatialized TransformerEncoderChunksPE. Total trainable parameters: 5.3978e6
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 14:00:27: Train Epoch: 1 [  0  / 694  (0 %)] | Loss: 2.128617 | Elapsed: 0.06s
+WARNING:root: [*] Wed Dec 16 14:01:07 2026:    1    | Tr.loss: 0.630680 | Elapsed:   39.96  s
+    epoch 1/5 done (40s)
+[S m1 plain seed 2] epoch 1: val macro-F1 0.6061 | val CE 1.5060 | per class 0.73 0.72 0.64 0.73 0.95 0.90 0.00 0.19
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 14:01:08: Train Epoch: 1 [  0  / 694  (0 %)] | Loss: 0.204352 | Elapsed: 0.06s
+WARNING:root: [*] Wed Dec 16 14:01:48 2026:    1    | Tr.loss: 0.328243 | Elapsed:   40.10  s
+    epoch 2/5 done (82s)
+[S m1 plain seed 2] epoch 2: val macro-F1 0.6727 | val CE 1.4047 | per class 0.90 0.94 0.64 0.70 0.76 0.90 0.00 0.54
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 14:01:49: Train Epoch: 1 [  0  / 694  (0 %)] | Loss: 0.173077 | Elapsed: 0.08s
+WARNING:root: [*] Wed Dec 16 14:02:29 2026:    1    | Tr.loss: 0.283665 | Elapsed:   40.01  s
+    epoch 3/5 done (123s)
+[S m1 plain seed 2] epoch 3: val macro-F1 0.6283 | val CE 1.4827 | per class 0.76 0.93 0.53 0.67 0.96 0.89 0.00 0.29
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 14:02:31: Train Epoch: 1 [  0  / 694  (0 %)] | Loss: 0.254863 | Elapsed: 0.06s
+WARNING:root: [*] Wed Dec 16 14:03:11 2026:    1    | Tr.loss: 0.264315 | Elapsed:   39.78  s
+    epoch 4/5 done (164s)
+[S m1 plain seed 2] epoch 4: val macro-F1 0.6644 | val CE 1.8811 | per class 0.86 0.88 0.52 0.68 0.96 0.89 0.00 0.53
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 14:03:12: Train Epoch: 1 [  0  / 694  (0 %)] | Loss: 0.188090 | Elapsed: 0.06s
+WARNING:root: [*] Wed Dec 16 14:03:51 2026:    1    | Tr.loss: 0.261343 | Elapsed:   39.64  s
+    epoch 5/5 done (205s)
+[S m1 plain seed 2] epoch 5: val macro-F1 0.6569 | val CE 3.1370 | per class 0.86 0.88 0.52 0.62 0.95 0.91 0.00 0.52
+[S m3 plain seed 3] training reports 66,580, validation 8,718
+/tmp/nebula/nebula/models/attention.py:48: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.transformer_encoder = TransformerEncoder(encoder_layers, nLayers)
+WARNING:root: [!] Iniatialized TransformerEncoderChunksPE. Total trainable parameters: 3.3048e6
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 14:04:13: Train Epoch: 1 [  0  / 694  (0 %)] | Loss: 2.079687 | Elapsed: 0.10s
+WARNING:root: [*] Wed Dec 16 14:04:53 2026:    1    | Tr.loss: 0.723731 | Elapsed:   39.83  s
+    epoch 1/5 done (60s)
+[S m3 plain seed 3] epoch 1: val macro-F1 0.5673 | val CE 1.3855 | per class 0.85 0.94 0.08 0.57 0.84 0.79 0.00 0.47
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 14:05:15: Train Epoch: 1 [  0  / 694  (0 %)] | Loss: 0.284769 | Elapsed: 0.10s
+WARNING:root: [*] Wed Dec 16 14:05:55 2026:    1    | Tr.loss: 0.318106 | Elapsed:   39.62  s
+    epoch 2/5 done (122s)
+[S m3 plain seed 3] epoch 2: val macro-F1 0.5059 | val CE 1.7458 | per class 0.84 0.92 0.48 0.60 0.00 0.66 0.00 0.55
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 14:06:16: Train Epoch: 1 [  0  / 694  (0 %)] | Loss: 0.214564 | Elapsed: 0.09s
+WARNING:root: [*] Wed Dec 16 14:06:56 2026:    1    | Tr.loss: 0.253020 | Elapsed:   39.48  s
+    epoch 3/5 done (183s)
+[S m3 plain seed 3] epoch 3: val macro-F1 0.5375 | val CE 1.8709 | per class 0.82 0.92 0.62 0.61 0.00 0.77 0.01 0.55
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 14:07:17: Train Epoch: 1 [  0  / 694  (0 %)] | Loss: 0.166749 | Elapsed: 0.09s
+WARNING:root: [*] Wed Dec 16 14:07:57 2026:    1    | Tr.loss: 0.210837 | Elapsed:   39.54  s
+    epoch 4/5 done (244s)
+[S m3 plain seed 3] epoch 4: val macro-F1 0.4685 | val CE 2.4346 | per class 0.69 0.91 0.32 0.63 0.03 0.89 0.00 0.28
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 14:08:18: Train Epoch: 1 [  0  / 694  (0 %)] | Loss: 0.115745 | Elapsed: 0.10s
+WARNING:root: [*] Wed Dec 16 14:08:58 2026:    1    | Tr.loss: 0.182583 | Elapsed:   39.80  s
+    epoch 5/5 done (305s)
+[S m3 plain seed 3] epoch 5: val macro-F1 0.4862 | val CE 2.1397 | per class 0.70 0.94 0.30 0.66 0.02 0.89 0.00 0.38
+[S m1 plain seed 3] training reports 66,580, validation 8,718
+/tmp/nebula/nebula/models/attention.py:48: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.transformer_encoder = TransformerEncoder(encoder_layers, nLayers)
+WARNING:root: [!] Iniatialized TransformerEncoderChunksPE. Total trainable parameters: 5.3978e6
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 14:08:59: Train Epoch: 1 [  0  / 694  (0 %)] | Loss: 2.208153 | Elapsed: 0.06s
+WARNING:root: [*] Wed Dec 16 14:09:39 2026:    1    | Tr.loss: 0.680768 | Elapsed:   39.67  s
+    epoch 1/5 done (40s)
+[S m1 plain seed 3] epoch 1: val macro-F1 0.6629 | val CE 1.2632 | per class 0.86 0.94 0.48 0.70 0.92 0.86 0.00 0.54
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 14:09:40: Train Epoch: 1 [  0  / 694  (0 %)] | Loss: 0.259619 | Elapsed: 0.06s
+WARNING:root: [*] Wed Dec 16 14:10:20 2026:    1    | Tr.loss: 0.325681 | Elapsed:   39.98  s
+    epoch 2/5 done (81s)
+[S m1 plain seed 3] epoch 2: val macro-F1 0.6898 | val CE 1.7753 | per class 0.88 0.94 0.56 0.73 0.98 0.91 0.00 0.53
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 14:10:22: Train Epoch: 1 [  0  / 694  (0 %)] | Loss: 0.282982 | Elapsed: 0.06s
+WARNING:root: [*] Wed Dec 16 14:11:02 2026:    1    | Tr.loss: 0.286857 | Elapsed:   40.20  s
+    epoch 3/5 done (123s)
+[S m1 plain seed 3] epoch 3: val macro-F1 0.6912 | val CE 2.4314 | per class 0.86 0.92 0.63 0.75 0.92 0.91 0.00 0.55
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 14:11:03: Train Epoch: 1 [  0  / 694  (0 %)] | Loss: 0.267469 | Elapsed: 0.06s
+WARNING:root: [*] Wed Dec 16 14:11:43 2026:    1    | Tr.loss: 0.267476 | Elapsed:   39.73  s
+    epoch 4/5 done (164s)
+[S m1 plain seed 3] epoch 4: val macro-F1 0.6441 | val CE 2.4449 | per class 0.87 0.88 0.44 0.73 0.88 0.93 0.00 0.43
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 14:11:44: Train Epoch: 1 [  0  / 694  (0 %)] | Loss: 0.323886 | Elapsed: 0.07s
+WARNING:root: [*] Wed Dec 16 14:12:24 2026:    1    | Tr.loss: 0.259721 | Elapsed:   39.61  s
+    epoch 5/5 done (205s)
+[S m1 plain seed 3] epoch 5: val macro-F1 0.6263 | val CE 2.8467 | per class 0.77 0.95 0.54 0.75 0.82 0.91 0.00 0.27
+[S m3 plain seed 4] training reports 66,580, validation 8,718
+/tmp/nebula/nebula/models/attention.py:48: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.transformer_encoder = TransformerEncoder(encoder_layers, nLayers)
+WARNING:root: [!] Iniatialized TransformerEncoderChunksPE. Total trainable parameters: 3.3048e6
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 14:12:46: Train Epoch: 1 [  0  / 694  (0 %)] | Loss: 2.078408 | Elapsed: 0.10s
+WARNING:root: [*] Wed Dec 16 14:13:25 2026:    1    | Tr.loss: 0.725150 | Elapsed:   39.89  s
+    epoch 1/5 done (60s)
+[S m3 plain seed 4] epoch 1: val macro-F1 0.6011 | val CE 1.4230 | per class 0.79 0.95 0.62 0.62 0.57 0.87 0.00 0.40
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 14:13:47: Train Epoch: 1 [  0  / 694  (0 %)] | Loss: 0.337757 | Elapsed: 0.10s
+WARNING:root: [*] Wed Dec 16 14:14:26 2026:    1    | Tr.loss: 0.311303 | Elapsed:   39.55  s
+    epoch 2/5 done (121s)
+[S m3 plain seed 4] epoch 2: val macro-F1 0.5378 | val CE 1.5336 | per class 0.84 0.94 0.61 0.60 0.04 0.75 0.00 0.52
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 14:14:48: Train Epoch: 1 [  0  / 694  (0 %)] | Loss: 0.293481 | Elapsed: 0.10s
+WARNING:root: [*] Wed Dec 16 14:15:27 2026:    1    | Tr.loss: 0.234718 | Elapsed:   39.40  s
+    epoch 3/5 done (182s)
+[S m3 plain seed 4] epoch 3: val macro-F1 0.5694 | val CE 1.6960 | per class 0.80 0.95 0.63 0.70 0.01 0.89 0.00 0.58
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 14:15:49: Train Epoch: 1 [  0  / 694  (0 %)] | Loss: 0.127217 | Elapsed: 0.10s
+WARNING:root: [*] Wed Dec 16 14:16:28 2026:    1    | Tr.loss: 0.193693 | Elapsed:   39.41  s
+    epoch 4/5 done (243s)
+[S m3 plain seed 4] epoch 4: val macro-F1 0.5199 | val CE 2.2122 | per class 0.70 0.94 0.63 0.73 0.01 0.86 0.00 0.30
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 14:16:49: Train Epoch: 1 [  0  / 694  (0 %)] | Loss: 0.190841 | Elapsed: 0.09s
+WARNING:root: [*] Wed Dec 16 14:17:29 2026:    1    | Tr.loss: 0.166072 | Elapsed:   39.75  s
+    epoch 5/5 done (304s)
+[S m3 plain seed 4] epoch 5: val macro-F1 0.5223 | val CE 2.6418 | per class 0.71 0.94 0.62 0.72 0.02 0.90 0.00 0.27
+[S m1 plain seed 4] training reports 66,580, validation 8,718
+/tmp/nebula/nebula/models/attention.py:48: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.transformer_encoder = TransformerEncoder(encoder_layers, nLayers)
+WARNING:root: [!] Iniatialized TransformerEncoderChunksPE. Total trainable parameters: 5.3978e6
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 14:17:30: Train Epoch: 1 [  0  / 694  (0 %)] | Loss: 2.209799 | Elapsed: 0.07s
+WARNING:root: [*] Wed Dec 16 14:18:10 2026:    1    | Tr.loss: 0.647622 | Elapsed:   40.03  s
+    epoch 1/5 done (40s)
+[S m1 plain seed 4] epoch 1: val macro-F1 0.6898 | val CE 1.4478 | per class 0.87 0.94 0.61 0.74 0.93 0.89 0.00 0.53
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 14:18:12: Train Epoch: 1 [  0  / 694  (0 %)] | Loss: 0.169023 | Elapsed: 0.06s
+WARNING:root: [*] Wed Dec 16 14:18:52 2026:    1    | Tr.loss: 0.322186 | Elapsed:   39.85  s
+    epoch 2/5 done (81s)
+[S m1 plain seed 4] epoch 2: val macro-F1 0.6662 | val CE 1.4276 | per class 0.86 0.88 0.57 0.71 0.91 0.88 0.00 0.52
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 14:18:53: Train Epoch: 1 [  0  / 694  (0 %)] | Loss: 0.326574 | Elapsed: 0.06s
+WARNING:root: [*] Wed Dec 16 14:19:33 2026:    1    | Tr.loss: 0.278590 | Elapsed:   40.16  s
+    epoch 3/5 done (123s)
+[S m1 plain seed 4] epoch 3: val macro-F1 0.6159 | val CE 2.3816 | per class 0.76 0.94 0.51 0.66 0.91 0.90 0.00 0.24
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 14:19:35: Train Epoch: 1 [  0  / 694  (0 %)] | Loss: 0.161715 | Elapsed: 0.06s
+WARNING:root: [*] Wed Dec 16 14:20:14 2026:    1    | Tr.loss: 0.255882 | Elapsed:   39.76  s
+    epoch 4/5 done (164s)
+[S m1 plain seed 4] epoch 4: val macro-F1 0.6592 | val CE 2.4394 | per class 0.82 0.92 0.53 0.68 0.96 0.91 0.00 0.46
+WARNING:root: [*] Started epoch: 1
+WARNING:root: [*] 14:20:16: Train Epoch: 1 [  0  / 694  (0 %)] | Loss: 0.257698 | Elapsed: 0.06s
+WARNING:root: [*] Wed Dec 16 14:20:55 2026:    1    | Tr.loss: 0.233462 | Elapsed:   39.70  s
+    epoch 5/5 done (205s)
+[S m1 plain seed 4] epoch 5: val macro-F1 0.6935 | val CE 3.6105 | per class 0.87 0.95 0.63 0.70 0.96 0.91 0.00 0.53

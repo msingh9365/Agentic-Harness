@@ -1,0 +1,7 @@
+features 2856; January (75298, 2856) (1s)
+fold-9 validation macro-F1 0.5585 (15s)
+all-January model fitted (27s)
+set clean scored
+set random_20_prepend scored
+set random_100_prepend scored
+done

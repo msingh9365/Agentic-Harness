@@ -1,0 +1,29 @@
+{
+ "settings": {
+  "objective": "multiclass",
+  "n_estimators": 300,
+  "num_leaves": 31,
+  "learning_rate": 0.05,
+  "random_state": 0,
+  "class_weight": null
+ },
+ "n_features": 2856,
+ "fold9_val_macro_f1": 0.5585141902121529,
+ "fold9_val_f1_per_class": [
+  0.8183384126142839,
+  0.8640632723677706,
+  0.5106382978723404,
+  0.7597004765146358,
+  0.0,
+  0.8998519980266404,
+  0.0,
+  0.6155210643015521
+ ],
+ "sets": [
+  "clean",
+  "random_20_prepend",
+  "random_100_prepend"
+ ],
+ "seconds": 40.7,
+ "note": "single deterministic model; April scores written, evaluated only by fam_eval (April opening 38)"
+}
